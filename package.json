@@ -1,0 +1,13 @@
+{
+  "name": "masvie-maquette",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check:styles": "node scripts/check-styles.mjs",
+    "build": "npm run check:styles && tsc --noEmit && vite build"
+  },
+  "dependencies": {"react": "19.2.8", "react-dom": "19.2.8"},
+  "devDependencies": {"@types/react": "^19.2.0", "@types/react-dom": "^19.2.0", "postcss": "8.5.32", "typescript": "5.9.3", "vite": "7.3.7"}
+}

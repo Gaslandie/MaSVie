@@ -1,0 +1,42 @@
+@font-face {font-family: "Source Sans 3"; src: url("/fonts/source-sans-3-latin-400-700.woff2") format("woff2"); font-style: normal; font-weight: 400 700; font-display: swap}
+:root {
+  --bleu: #245f8d;
+  --ciel: #5bb1e0;
+  --vert: #91c151;
+  --encre: #162e3e;
+  --papier: #fff;
+  --brume: #f0f6f8;
+  --trait: #c8d7df;
+  --couleur-titre: var(--bleu);
+  --couleur-texte: var(--encre);
+  --couleur-action: var(--bleu);
+  --couleur-sur-action: var(--papier);
+  --couleur-focus: #964410;
+  --police: "Source Sans 3", sans-serif;
+  --page: clamp(3rem, 7vw, 5.75rem);
+  --section: clamp(2rem, 4vw, 3rem);
+  --sous-titre: 1.45rem;
+  --corps: 1.125rem;
+  --petit: .94rem;
+  --pas: .5rem;
+  --gouttiere: clamp(1rem, 5vw, 4.5rem);
+  --largeur: 76rem;
+  --lecture: 63ch;
+}
+
+:root {
+  --foret: #123f37;
+  --ivoire: #f7f3e9;
+  --azur-pale: #d9eff8;
+  --ombrage-photo: linear-gradient(90deg, #082e29 0%, #0b342fed 25%, #0c343367 54%, transparent 76%);
+}
+
+:root {
+  --cible-interactive: 2.75rem;
+  --espace-section: clamp(1.5rem, 3vw, 3rem);
+}
+
+:root {
+  --ombrage-photo-mobile: linear-gradient(to top, var(--foret) 0%, #123f37ed 26%, #123f3740 63%, transparent 88%);
+  --ombrage-reportage: linear-gradient(90deg, transparent 24%, #123f3760 40%, #123f37ed 57%, var(--foret) 72%);
+}

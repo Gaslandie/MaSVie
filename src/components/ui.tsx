@@ -1,0 +1,13 @@
+import type { ReactNode } from 'react'
+
+type TitleRole = 'page' | 'section' | 'subsection'
+export function Heading({ level, role, children }: {level: 1 | 2 | 3, role: TitleRole, children: ReactNode}) {
+  const Tag = ('h' + level) as 'h1' | 'h2' | 'h3'
+  return <Tag className={'heading heading-' + role}>{children}</Tag>
+}
+export function ActionLink({ href, children }: {href: string, children: ReactNode}) {
+  return <a className="action" href={href}>{children}<span aria-hidden="true">↗</span></a>
+}
+export function Button({ children, expanded, controls, onClick }: {children: ReactNode, expanded: boolean, controls: string, onClick: () => void}) {
+  return <button aria-expanded={expanded} aria-controls={controls} onClick={onClick}>{children}</button>
+}
