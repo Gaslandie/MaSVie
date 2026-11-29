@@ -3,6 +3,8 @@ import { flushSync } from 'react-dom'
 import { organisation as ong } from '../content/organisation'
 import { Heading } from '../components/ui'
 import { HomeHero, heroOptions } from '../components/HomeHero'
+import { HomeSections, sectionOptions } from '../components/HomeSections'
+import { PreviewChooser, previewNumber } from '../components/PreviewChooser'
 import '../styles/navigation.css'
 
 import equipe from '../assets/equipe.webp'
@@ -10,23 +12,30 @@ import carnet from '../assets/carnet.webp'
 import terrain from '../assets/terrain.webp'
 
 const options = ['Terrain', 'Carnet', 'Signature']
+const comparatifs = {
+  navigation: { titre: 'Maquettes MaSVie', choix: options, ancre: '' },
+  hero: { titre: 'Comparer les trois accueils', choix: heroOptions, ancre: '' },
+  sections: { titre: 'Comparer les deux sections', choix: sectionOptions, ancre: '#sections' },
+}
+export type PreviewKind = keyof typeof comparatifs
 const photos = [equipe, carnet, terrain]
 const rubriques = [
   ['accueil', 'Accueil'], ['organisation', 'Qui sommes-nous ?'], ['domaines', 'Domaines d’intervention'],
   ['projets', 'Projets et actions'], ['actualites', 'Actualités'], ['contact', 'Contact et partenariats'],
 ]
-const siege = 'Kagbelen Plateau, Conakry, République de Guinée'
-export function NavigationPreview({ preview }: { preview?: 'navigation' | 'hero' }) {
+const siege = [ong.siege.quartier, ong.siege.ville, ong.siege.pays].join(', ')
+export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const [search, setSearch] = useState(location.search)
   const params = new URLSearchParams(search)
-  const selection = preview && ['1','2','3'].includes(params.get('v') ?? '') ? Number(params.get('v')) : 1
+  const comparatif = preview && comparatifs[preview]
+  const selection = comparatif ? previewNumber(params, comparatif.choix) : 1
   const version = preview === 'navigation' ? selection : 1
-  const choices = preview === 'hero' ? heroOptions : options
   const current = rubriques.find(([id]) => id === params.get('rubrique')) ?? rubriques[0]
   const accueilHero = preview === 'hero' ? heroOptions[selection-1] : 'Reportage'
   const hero = current[0] === 'accueil' && preview !== 'navigation' ? accueilHero : null
-  const pageTitle = preview
-    ? `${current[1]} · Maquette ${choices[selection-1]} · ${ong.nom}`
+  const withHomeSections = !preview || preview === 'sections'
+  const pageTitle = comparatif
+    ? `${current[1]} · Maquette ${comparatif.choix[selection-1]} · ${ong.nom}`
     : `${current[1]} · ${ong.nom}`
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -87,25 +96,30 @@ export function NavigationPreview({ preview }: { preview?: 'navigation' | 'hero'
     accueil: ong.devise, organisation: ong.presentation, domaines: ong.domaines.join(' · '),
     projets: 'Aperçu de la rubrique', actualites: 'Aperçu de la rubrique', contact: siege,
   }
-  return <div className={'preview v' + version}>
+  return <div className={'preview v' + version + (comparatif?.ancre ? ' comparaison-sections' : '')}>
     <a className="skip" href="#contenu">Aller au contenu</a>
-    {preview && <div className="chooser">
-      <strong>{preview === 'hero' ? 'Comparer les trois accueils' : 'Maquettes MaSVie'}</strong>
-      <nav aria-label="Choisir la maquette">{choices.map((name,i)=><a key={name} aria-current={i+1 === selection ? 'page' : undefined} href={'?v='+(i+1)}>{i+1} · {name}</a>)}</nav>
-    </div>}
+    {comparatif && <PreviewChooser title={comparatif.titre} options={comparatif.choix} selected={selection} anchor={comparatif.ancre} />}
     <div className="site-sample">
     <header className="mock-head" onKeyDown={event=>{
       if(event.key === 'Escape' && open){setOpen(false);trigger.current?.focus()}
     }}>
-      <a className="signature" href={url('accueil')}><span className="logo-window"><img src="/logo-masvie.jpg" alt=""/></span><strong>{ong.nom}</strong></a>
-      {version===2 && <span className="mast-location">Kagbelen Plateau · Guinée</span>}
+      <a className="signature" href={url('accueil')}><span className="logo-window"><img src={ong.logo} alt=""/></span><strong>{ong.nom}</strong></a>
+      {version===2 && <span className="mast-location">{ong.siege.quartier} · Guinée</span>}
       <button className="toggle" ref={trigger} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-controls="navigation" aria-expanded={open} onClick={()=>setOpen(!open)}><span aria-hidden="true">{open?'×':'☰'}</span></button>
       <nav ref={navigation} onClick={selectMobileLink} id="navigation" aria-label="Rubriques" className={open?'opened':''}>{links()}</nav>
     </header>
     <main className={hero ? 'hero-stage' : 'mock-body'} id="contenu" tabIndex={-1}>
-      {hero ? <HomeHero variant={hero} actionsHref={url('projets')} contactHref={url('contact')} /> : <>
+      {hero ? <>
+        <HomeHero variant={hero} actionsHref={url('projets')} contactHref={url('contact')} />
+        {withHomeSections && <HomeSections
+          previewVariant={preview === 'sections' ? sectionOptions[selection-1] : undefined}
+          domainsHref={url('domaines')} aboutHref={url('organisation')}
+        />}
+      </> : <>
         <Heading level={1} role="subsection">{current[1]}</Heading>
-        {current[0]!=='accueil' && <p>{content[current[0]]}</p>}
+        {withHomeSections && current[0] === 'domaines'
+          ? <ul>{ong.accueil.domaines.map(d => <li key={d.id}><strong>{d.titre}</strong> — {d.objectif}</li>)}</ul>
+          : current[0] !== 'accueil' && <p>{content[current[0]]}</p>}
       </>}
     </main>
     <footer className="mock-foot">
@@ -118,7 +132,7 @@ export function NavigationPreview({ preview }: { preview?: 'navigation' | 'hero'
         </div>
       </div>
       <div className="directory">
-        <div className="foot-id">{version === 1 ? <a className="footer-logo" href={url('accueil')} aria-label={ong.nom + ' — Accueil'}><img src="/logo-masvie.jpg" alt={ong.nom} /></a> : <strong>MaSVie</strong>}<p>{ong.devise}</p></div>
+        <div className="foot-id">{version === 1 ? <a className="footer-logo" href={url('accueil')} aria-label={ong.nom + ' — Accueil'}><img src={ong.logo} alt={ong.nom} /></a> : <strong>MaSVie</strong>}<p>{ong.devise}</p></div>
         <nav aria-label="Pied de page">{links()}</nav>
         <div className="address"><strong>Siège social</strong><p>{siege}</p></div>
       </div>

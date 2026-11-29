@@ -17,6 +17,7 @@
   --section: clamp(2rem, 4vw, 3rem);
   --sous-titre: 1.45rem;
   --corps: 1.125rem;
+  --libelle-compact: 1rem;
   --petit: .94rem;
   --pas: .5rem;
   --gouttiere: clamp(1rem, 5vw, 4.5rem);
@@ -28,6 +29,7 @@
   --foret: #123f37;
   --ivoire: #f7f3e9;
   --azur-pale: #d9eff8;
+  --feuille-pale: color-mix(in srgb, var(--vert) 21%, var(--papier));
   --ombrage-photo: linear-gradient(90deg, #082e29 0%, #0b342fed 25%, #0c343367 54%, transparent 76%);
 }
 
@@ -39,4 +41,6 @@
 :root {
   --ombrage-photo-mobile: linear-gradient(to top, var(--foret) 0%, #123f37ed 26%, #123f3740 63%, transparent 88%);
   --ombrage-reportage: linear-gradient(90deg, transparent 24%, #123f3760 40%, #123f37ed 57%, var(--foret) 72%);
+  --fondu-reportage-mobile: linear-gradient(to bottom, transparent 69%, #123f3733 79%, #123f37cc 95%, var(--foret));
+  --titre-reportage-mobile: clamp(2.25rem, 1.75rem + 3.25vw, 3rem);
 }

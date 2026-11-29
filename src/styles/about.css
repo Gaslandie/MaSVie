@@ -1,0 +1,116 @@
+.preview.apercu-apropos {
+  min-height: auto;
+  padding-bottom: 0;
+  background: var(--papier);
+}
+.apercu-apropos .suite-accueil {
+  max-width: 92rem;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.apropos-interieur {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'titre' 'texte' 'annexe' 'lien';
+  align-items: start;
+  gap: 1.1rem;
+}
+
+.apropos-interieur > .heading {grid-area: titre}
+.apropos-texte {grid-area: texte; max-width: 54ch}
+.apropos-texte p {margin: 0; line-height: 1.45}
+.apropos-texte p + p {margin-top: .7rem}
+.apropos-lien {grid-area: lien; justify-self: start}
+.apropos-fiche, .apropos-photo, .apropos-citation {grid-area: annexe; margin: 0}
+
+/* Les deux repères institutionnels se lisent ensemble, même sur petit écran. */
+.apropos-reperes {background: var(--brume)}
+.apropos-fiche {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  align-content: center;
+  align-self: stretch;
+  gap: 1rem;
+  padding: clamp(1.15rem, 2.4vw, 2.2rem);
+  border-inline-start: .3rem solid var(--bleu);
+  background: var(--azur-pale);
+  color: var(--foret);
+}
+.apropos-fiche dt {font-size: var(--petit); font-weight: 600}
+.apropos-fiche dd {
+  margin: .2rem 0 0;
+  font-size: var(--corps);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+.apropos-fiche .apropos-annee {
+  font-size: calc(var(--section) * 1.35);
+  line-height: .96;
+  letter-spacing: -.04em;
+}
+@container suite (22rem <= width < 46rem) {
+  .apropos-fiche {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: clamp(1rem, 5vw, 2.5rem);
+  }
+}
+
+/* Une scène de rue accompagne la présentation de l’ONG. */
+.apropos-terrain {background: var(--ivoire)}
+.apropos-terrain .apropos-interieur {grid-template-areas: 'titre' 'annexe' 'texte' 'lien'}
+.apropos-photo {
+  height: auto;
+  aspect-ratio: 1.95;
+  object-position: center 41%;
+  border-end-end-radius: clamp(1.5rem, 3.5vw, 3.25rem);
+}
+
+/* La devise reste une seule citation, lisible dans l’ordre du document de l’ONG. */
+.apropos-devise {background: var(--feuille-pale)}
+.apropos-citation {
+  padding: clamp(1.15rem, 2.5vw, 2rem) clamp(1.15rem, 3vw, 2.5rem);
+  background: var(--foret);
+  color: var(--papier);
+}
+.apropos-citation figcaption {color: var(--vert); font-size: var(--petit); font-weight: 600}
+.apropos-citation blockquote {
+  margin: .45rem 0 0;
+  font-size: clamp(var(--sous-titre), 2.8vw, var(--section));
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+@container suite (min-width: 38rem) {
+  .apropos-devise .apropos-interieur {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-areas: 'titre texte' 'annexe annexe' 'lien lien';
+    column-gap: clamp(2rem, 5vw, 5rem);
+    row-gap: 1.5rem;
+    align-items: center;
+  }
+}
+
+@container suite (min-width: 46rem) {
+  .apropos-reperes .apropos-interieur, .apropos-terrain .apropos-interieur {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
+    grid-template-areas: 'titre annexe' 'texte annexe' 'lien annexe';
+    grid-template-rows: 1fr auto 1fr;
+    column-gap: clamp(2rem, 6vw, 6rem);
+  }
+  .apropos-reperes .heading, .apropos-terrain .heading {align-self: end}
+  .apropos-fiche {grid-template-columns: minmax(0, 1fr)}
+  .apropos-fiche dd:not(.apropos-annee) {font-size: var(--sous-titre)}
+  .apropos-fiche > div + div {
+    border-block-start: 1px solid color-mix(in srgb, var(--foret) 32%, var(--azur-pale));
+    padding-block-start: .85rem;
+  }
+  .apropos-terrain .apropos-interieur {
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    grid-template-areas: 'annexe titre' 'annexe texte' 'annexe lien';
+  }
+  .apropos-photo {align-self: center; aspect-ratio: 1.4}
+}

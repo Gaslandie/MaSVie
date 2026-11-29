@@ -1,0 +1,216 @@
+.comparaison-sections {
+  container: comparatif / inline-size;
+}
+
+.comparaison-sections .chooser {
+  background: var(--brume);
+  border-bottom: 1px solid var(--trait);
+}
+
+.comparaison-sections .chooser a {
+  font-weight: 600;
+}
+
+.comparaison-sections .skip:focus {
+  z-index: 5;
+}
+
+@container comparatif (max-width: 42rem) {
+  .comparaison-sections .chooser {justify-content: center}
+  .comparaison-sections .chooser strong {display: none}
+}
+
+@media (min-height: 34rem) {
+  @container comparatif (min-width: 21.5rem) {
+    .comparaison-sections .chooser {position: sticky; top: 0; z-index: 3}
+    .suite-accueil, .rubrique-apropos {scroll-margin-block-start: 4.5rem}
+  }
+}
+
+.suite-accueil {
+  --espace-rubrique: clamp(2.5rem, 5.5vw, 5rem);
+  container: suite / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--espace-section);
+  margin-block-start: var(--espace-section);
+}
+
+.suite-accueil section {
+  padding-block: var(--espace-rubrique);
+  border: 0;
+}
+
+.suite-interieur {
+  max-width: var(--largeur);
+  margin-inline: auto;
+  padding-inline: var(--gouttiere);
+}
+
+.suite-accueil .heading {color: var(--foret); text-wrap: balance}
+.suite-accueil .heading-section {line-height: 1.05}
+.suite-accueil .heading-subsection {line-height: 1.15; letter-spacing: -.02em}
+
+.liste-domaines {
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 .65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.description-domaine p, .approche-texte p {margin: 0; line-height: 1.45}
+.description-domaine p {margin-top: .45rem}
+.approche-texte p + p {margin-top: .65rem}
+.suite-accueil img {display: block; width: 100%; object-fit: cover}
+
+.suite-accueil .lien-rubrique {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-interactive);
+  max-width: 100%;
+  color: var(--foret);
+  font-weight: 700;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .25em;
+}
+
+.approche-texte .lien-rubrique {margin-top: .55rem}
+.approche-interieur {display: grid; gap: 1.15rem}
+
+@media (hover: hover) {
+  .suite-accueil .lien-rubrique:hover {text-decoration-color: currentColor; color: var(--bleu)}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .suite-accueil .lien-rubrique {transition: color .28s ease}
+}
+
+/* Sommaire : les intitulés et leurs objectifs se lisent ligne par ligne. */
+.sommaire .liste-domaines {border-top: 2px solid var(--foret)}
+.sommaire .domaine {
+  padding-block: clamp(.95rem, 1.7vw, 1.4rem);
+  border-bottom: 1px solid var(--trait);
+}
+.rubrique-approche.sommaire {background: var(--ivoire)}
+.sommaire .photo-approche {
+  height: auto;
+  aspect-ratio: 1.9;
+  object-position: center 35%;
+  border-start-start-radius: 2rem;
+}
+
+@container suite (min-width: 44rem) {
+  .sommaire .description-domaine {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr);
+    align-items: baseline;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+  .sommaire .description-domaine p {margin-top: 0}
+  .sommaire .approche-interieur {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    grid-template-areas: 'titre photo' 'texte photo';
+    column-gap: clamp(2rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+  .sommaire .approche-interieur > .heading {grid-area: titre; align-self: end}
+  .sommaire .approche-texte {grid-area: texte; align-self: start}
+  .sommaire .photo-approche {grid-area: photo; aspect-ratio: 1.45}
+}
+
+/* Mosaïque : la scène de collecte accompagne seulement le domaine qu’elle illustre. */
+.mosaique .liste-domaines {display: grid; gap: .65rem}
+.mosaique .domaine {background: var(--brume)}
+.mosaique .description-domaine {padding: clamp(1rem, 2.2vw, 1.8rem)}
+.mosaique .domaine-sante {background: var(--azur-pale)}
+.mosaique .domaine-education {background: var(--ivoire)}
+.mosaique .domaine-participation {background: var(--feuille-pale)}
+.mosaique .domaine-environnement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  background: var(--foret);
+  color: var(--papier);
+}
+.mosaique .domaine-environnement .heading {color: inherit}
+.mosaique .domaine-environnement .description-domaine {align-self: center}
+.mosaique .photo-domaine {height: 100%; min-height: 0; object-position: 47% 52%}
+.rubrique-approche.mosaique {
+  padding-top: 0;
+  padding-inline: var(--gouttiere);
+}
+.mosaique .approche-interieur {
+  max-width: calc(var(--largeur) - 2 * var(--gouttiere));
+  padding: clamp(1.7rem, 4.4vw, 4rem) clamp(1.25rem, 5vw, 4.5rem);
+  background: var(--foret);
+  color: var(--papier);
+  text-align: center;
+  justify-items: center;
+}
+.mosaique .approche-interieur .heading, .mosaique .approche-interieur .lien-rubrique {color: inherit}
+.mosaique .approche-interieur .lien-rubrique {text-decoration-color: var(--vert)}
+.mosaique .approche-interieur .lien-rubrique:focus-visible {outline-color: var(--papier)}
+.mosaique .approche-interieur .lien-rubrique:hover {color: var(--vert)}
+.mosaique .approche-texte p {max-width: 60ch}
+
+@container suite (max-width: 30rem) {
+  .mosaique .approche-interieur {text-align: start; justify-items: start}
+}
+@container suite (max-width: 21rem) {
+  .mosaique .domaine-environnement {grid-template-columns: minmax(0, 1fr)}
+  .mosaique .photo-domaine {height: 8.5rem}
+}
+@container suite (40rem <= width < 58rem) {
+  .mosaique .liste-domaines {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .mosaique .domaine-environnement {grid-row: span 2; display: flex; flex-direction: column}
+  .mosaique .photo-domaine {height: 10rem}
+}
+@container suite (min-width: 58rem) {
+  .mosaique .liste-domaines {grid-template-columns: repeat(3, minmax(0, 1fr))}
+  .mosaique .domaine-environnement {position: relative; grid-column: span 2}
+  .mosaique .domaine-environnement .description-domaine {grid-area: 1 / 2}
+  .mosaique .photo-domaine {position: absolute; grid-area: 1 / 1 / 2 / 2; inset: 0; object-position: center 42%}
+}
+
+/* Grand angle : un sujet photographié et quatre notices ouvertes sur la même page. */
+.rubrique-domaines.grand-angle {background: var(--ivoire)}
+.grand-angle .liste-domaines {display: grid; gap: 1.25rem clamp(1.25rem, 3vw, 2.75rem)}
+.grand-angle .domaine {
+  border-top: 1px solid var(--foret);
+  padding-top: 1rem;
+}
+.grand-angle .domaine-environnement {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: var(--papier);
+}
+.grand-angle .photo-domaine {
+  height: auto;
+  aspect-ratio: 1.95;
+  object-position: center 42%;
+}
+.grand-angle .domaine-environnement .description-domaine {
+  padding: clamp(1rem, 2vw, 1.6rem);
+  border-inline-start: .3rem solid var(--vert);
+}
+.rubrique-approche.grand-angle {background: var(--azur-pale)}
+.grand-angle .approche-texte p:first-child {font-size: var(--sous-titre); line-height: 1.3}
+
+@container suite (min-width: 42rem) {
+  .grand-angle .liste-domaines {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .grand-angle .domaine-environnement {grid-column: span 2; flex-direction: row; align-items: center}
+  .grand-angle .photo-domaine {width: 45%; align-self: stretch}
+  .grand-angle .domaine-environnement .description-domaine {border-inline-start: 0}
+  .grand-angle .approche-interieur {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .grand-angle .approche-interieur > .heading {max-width: 16ch}
+  .grand-angle .approche-texte {border-inline-start: .24rem solid var(--foret); padding-inline-start: clamp(1.5rem, 3vw, 3rem)}
+}
+@container suite (min-width: 61rem) {
+  .grand-angle .liste-domaines {grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr))}
+  .grand-angle .domaine-environnement {grid-column: auto; grid-row: span 2; flex-direction: column; align-items: stretch}
+  .grand-angle .photo-domaine {width: 100%; aspect-ratio: 1.85}
+  .grand-angle .domaine-environnement .description-domaine {border-inline-start: .3rem solid var(--vert)}
+}

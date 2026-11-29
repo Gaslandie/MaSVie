@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 
 type TitleRole = 'page' | 'section' | 'subsection'
-export function Heading({ level, role, children }: {level: 1 | 2 | 3, role: TitleRole, children: ReactNode}) {
+export function Heading({ level, role, id, children }: {level: 1 | 2 | 3, role: TitleRole, id?: string, children: ReactNode}) {
   const Tag = ('h' + level) as 'h1' | 'h2' | 'h3'
-  return <Tag className={'heading heading-' + role}>{children}</Tag>
+  return <Tag id={id} className={'heading heading-' + role}>{children}</Tag>
 }
 export function ActionLink({ href, children }: {href: string, children: ReactNode}) {
   return <a className="action" href={href}>{children}<span aria-hidden="true">↗</span></a>

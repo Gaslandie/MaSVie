@@ -9,12 +9,12 @@ export function StyleBoard() {
   const [details, setDetails] = useState(false)
   return <>
     <a className="skip" href="#contenu">Aller au contenu</a>
-    <header className="barre"><div className="marque"><img src="/logo-masvie.jpg" alt="" /><strong>{ong.nom}</strong></div>
+    <header className="barre"><div className="marque"><img src={ong.logo} alt="" /><strong>{ong.nom}</strong></div>
       <nav aria-label="Planche de styles"><a href="#palette">Palette</a><a href="#typographie">Typographie</a><a href="#interactions">Interactions</a></nav>
     </header>
     <main id="contenu">
       <div className="intro"><div><p>Identité visuelle · MaSVie</p><Heading level={1} role="page">Planche de styles</Heading><p className="devise">{ong.devise}</p></div>
-        <div className="embleme"><img src="/logo-masvie.jpg" alt="Logo de Ma Santé Ma Vie" /></div>
+        <div className="embleme"><img src={ong.logo} alt="Logo de Ma Santé Ma Vie" /></div>
       </div>
       <section id="palette"><Heading level={2} role="section">Palette</Heading><div className="nuancier">{couleurs.map(([nom, variable]) =>
         <div key={variable}><div className="teinte" style={{backgroundColor: 'var(' + variable + ')'}}/><strong>{nom}</strong><small>{getComputedStyle(document.documentElement).getPropertyValue(variable).trim().toUpperCase()}</small></div>)}</div></section>
