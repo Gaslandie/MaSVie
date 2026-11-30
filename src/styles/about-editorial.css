@@ -1,0 +1,26 @@
+.ed-proposition {padding-inline:var(--gouttiere); background:var(--papier)}
+.ed-proposition > * {max-width:68rem; margin-inline:auto}
+.ed-proposition p {line-height:1.55; max-width:62ch}
+.ed-proposition .ed-label {font-size:var(--petit); font-weight:700; margin:0 0 1rem; color:var(--bleu)}
+.ed-album, .ed-origines, .ed-questions {display:grid; gap:clamp(1.5rem,5vw,5rem); align-items:center}
+.ed-photos {position:relative; padding:0 12% 10% 0}
+.ed-photos img:first-child {aspect-ratio:1.25; border-radius:45% 45% 0 0}
+.ed-photos img:last-child {position:absolute; width:36%; right:0; bottom:0; aspect-ratio:.83; border:.4rem solid var(--papier); transform:rotate(3deg)}
+.ed-proposition:has(.ed-lettre) {background:var(--ivoire)}
+.ed-proposition .ed-lettre {max-width:44rem; border-inline-start:.35rem solid var(--vert); padding-inline-start:clamp(1rem,4vw,3.5rem)}
+.ed-lettre .ed-intro {font-size:clamp(1.45rem,3vw,2.15rem); line-height:1.23; color:var(--foret)}
+.ed-origines header {background:var(--foret); padding:clamp(1.6rem,4vw,4rem); color:var(--papier)}
+.ed-origines header :is(.heading,.ed-label) {color:var(--papier)}
+.ed-origines header p:last-child {margin:2rem 0 0}
+.ed-origines strong {display:block; font-size:clamp(4rem,9vw,8rem); line-height:1; color:var(--vert); letter-spacing:-.05em}
+.ed-origines h3 {margin:1em 0 .25em}
+.ed-origines h3 + p {margin-top:0}
+.ed-proposition:has(.ed-questions) {background:var(--azur-pale)}
+.ed-questions {align-items:start}
+.ed-questions details {border-block-start:1px solid var(--bleu); padding:.5rem 0}
+.ed-questions summary {padding:.65rem 0; cursor:pointer; color:var(--foret); font-weight:700; font-size:var(--sous-titre)}
+.ed-questions summary:focus-visible {outline:.2rem solid var(--couleur-focus)}
+.apercu-apropos .chooser {position:static}
+@container suite (min-width:46rem) {
+ .ed-album,.ed-origines,.ed-questions {grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}
+}

@@ -1,4 +1,4 @@
-.preview {min-height:100vh;background:var(--brume);padding-bottom:2rem;--marge:clamp(1.15rem,3.2vw,3.5rem)}
+.preview {min-height:100vh;background:var(--brume);--marge:clamp(1.15rem,3.2vw,3.5rem)}
 .preview a {color:inherit}
 .chooser {display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;max-width:92rem;margin:auto;padding:.7rem var(--marge);font-size:var(--petit)}
 .chooser nav {gap:.25rem}
@@ -13,10 +13,17 @@
 .mock-head nav a {padding:.5rem 0}
 .mock-head nav a[aria-current] {text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:.15em}
 .mock-head nav a:last-child,.feature-link {display:inline-flex;align-items:center;gap:1rem;border-radius:3rem;text-decoration:none;padding:.7rem 1.1rem;background:var(--foret);color:var(--papier)}
-.mock-head nav a:last-child::after {content:'↗'}
 .preview .toggle {display:none}
 .mock-body {padding:1.1rem var(--marge);max-width:none;border-block:1px solid var(--trait)}
 .mock-body .heading {font-size:var(--corps)}
+.page-en-construction {
+  display: grid;
+  place-items: center;
+  min-height: clamp(24rem, 65svh, 52rem);
+  padding-block: var(--espace-section);
+  text-align: center;
+}
+.page-en-construction .heading {color: var(--foret); text-wrap: balance}
 .feature {position:relative;isolation:isolate;overflow:hidden}
 .feature-copy {position:relative;padding:clamp(1.8rem,4vw,4.4rem)}
 .feature-name {font-weight:600;margin:0 0 .65rem}

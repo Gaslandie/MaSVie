@@ -44,3 +44,5 @@
   --fondu-reportage-mobile: linear-gradient(to bottom, transparent 69%, #123f3733 79%, #123f37cc 95%, var(--foret));
   --titre-reportage-mobile: clamp(2.25rem, 1.75rem + 3.25vw, 3rem);
 }
+
+:root {--intervalle-accueil: clamp(3.25rem, 6vw, 6rem)}

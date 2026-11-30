@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import { flushSync } from 'react-dom'
-import { organisation as ong } from '../content/organisation'
+import { organisation as ong, presentationRubriques } from '../content/organisation'
 import { Heading } from '../components/ui'
+import { SiteFooter } from '../components/SiteFooter'
 import { HomeHero, heroOptions } from '../components/HomeHero'
 import { HomeSections, sectionOptions } from '../components/HomeSections'
 import { PreviewChooser, previewNumber } from '../components/PreviewChooser'
+import { rubriqueHref, scrollToPageAnchor } from '../routes'
 import '../styles/navigation.css'
 
 import equipe from '../assets/equipe.webp'
@@ -23,6 +25,7 @@ const rubriques = [
   ['accueil', 'Accueil'], ['organisation', 'Qui sommes-nous ?'], ['domaines', 'Domaines d’intervention'],
   ['projets', 'Projets et actions'], ['actualites', 'Actualités'], ['contact', 'Contact et partenariats'],
 ]
+const pages = [...rubriques, ...presentationRubriques]
 const siege = [ong.siege.quartier, ong.siege.ville, ong.siege.pays].join(', ')
 export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const [search, setSearch] = useState(location.search)
@@ -30,9 +33,10 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const comparatif = preview && comparatifs[preview]
   const selection = comparatif ? previewNumber(params, comparatif.choix) : 1
   const version = preview === 'navigation' ? selection : 1
-  const current = rubriques.find(([id]) => id === params.get('rubrique')) ?? rubriques[0]
+  const current = pages.find(([id]) => id === params.get('rubrique')) ?? rubriques[0]
+  const isHome = current[0] === 'accueil'
   const accueilHero = preview === 'hero' ? heroOptions[selection-1] : 'Reportage'
-  const hero = current[0] === 'accueil' && preview !== 'navigation' ? accueilHero : null
+  const hero = isHome && preview !== 'navigation' ? accueilHero : null
   const withHomeSections = !preview || preview === 'sections'
   const pageTitle = comparatif
     ? `${current[1]} · Maquette ${comparatif.choix[selection-1]} · ${ong.nom}`
@@ -42,6 +46,7 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const navigation = useRef<HTMLElement>(null)
   useEffect(() => {
     document.title = pageTitle
+    scrollToPageAnchor()
   }, [pageTitle])
 
   useEffect(() => {
@@ -88,41 +93,36 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
       document.getElementById('contenu')?.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 380 })
     }
   }
-  const url = (id: string) => (preview ? '?v=' + selection + '&' : '?') + 'rubrique=' + id
-  function links(items = rubriques) {
-    return items.map(([id, label]) => <a href={url(id)} key={id} aria-current={current[0] === id ? 'page' : undefined}>{label}</a>)
-  }
-  const content: Record<string,string> = {
-    accueil: ong.devise, organisation: ong.presentation, domaines: ong.domaines.join(' · '),
-    projets: 'Aperçu de la rubrique', actualites: 'Aperçu de la rubrique', contact: siege,
+  const url = (id: string) => preview ? '?v=' + selection + '&rubrique=' + id : rubriqueHref(id)
+  function links(placement: 'header' | 'footer') {
+    return rubriques.map(([id, label]) => <a href={url(id)} key={id} aria-current={current[0] === id ? 'page' : undefined}>
+      {placement === 'header' && id === 'contact' ? 'Nous supporter' : label}
+    </a>)
   }
   return <div className={'preview v' + version + (comparatif?.ancre ? ' comparaison-sections' : '')}>
     <a className="skip" href="#contenu">Aller au contenu</a>
     {comparatif && <PreviewChooser title={comparatif.titre} options={comparatif.choix} selected={selection} anchor={comparatif.ancre} />}
     <div className="site-sample">
-    <header className="mock-head" onKeyDown={event=>{
+    <header id="haut" tabIndex={-1} className="mock-head" onKeyDown={event=>{
       if(event.key === 'Escape' && open){setOpen(false);trigger.current?.focus()}
     }}>
       <a className="signature" href={url('accueil')}><span className="logo-window"><img src={ong.logo} alt=""/></span><strong>{ong.nom}</strong></a>
       {version===2 && <span className="mast-location">{ong.siege.quartier} · Guinée</span>}
       <button className="toggle" ref={trigger} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-controls="navigation" aria-expanded={open} onClick={()=>setOpen(!open)}><span aria-hidden="true">{open?'×':'☰'}</span></button>
-      <nav ref={navigation} onClick={selectMobileLink} id="navigation" aria-label="Rubriques" className={open?'opened':''}>{links()}</nav>
+      <nav ref={navigation} onClick={selectMobileLink} id="navigation" aria-label="Rubriques" className={open?'opened':''}>{links('header')}</nav>
     </header>
-    <main className={hero ? 'hero-stage' : 'mock-body'} id="contenu" tabIndex={-1}>
+    <main className={hero ? 'hero-stage' : isHome ? 'mock-body' : 'page-en-construction'} id="contenu" tabIndex={-1}>
       {hero ? <>
         <HomeHero variant={hero} actionsHref={url('projets')} contactHref={url('contact')} />
         {withHomeSections && <HomeSections
           previewVariant={preview === 'sections' ? sectionOptions[selection-1] : undefined}
           domainsHref={url('domaines')} aboutHref={url('organisation')}
         />}
-      </> : <>
-        <Heading level={1} role="subsection">{current[1]}</Heading>
-        {withHomeSections && current[0] === 'domaines'
-          ? <ul>{ong.accueil.domaines.map(d => <li key={d.id}><strong>{d.titre}</strong> — {d.objectif}</li>)}</ul>
-          : current[0] !== 'accueil' && <p>{content[current[0]]}</p>}
-      </>}
+      </> : <Heading level={1} role="subsection">
+        {isHome ? current[1] : 'Cette page est en cours de construction.'}
+      </Heading>}
     </main>
-    <footer className="mock-foot">
+    {preview === 'navigation' ? <footer className="mock-foot">
       <div className="feature">
         <img className="field-photo" src={photos[version-1]} alt="" />
         <div className="feature-copy">
@@ -133,10 +133,10 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
       </div>
       <div className="directory">
         <div className="foot-id">{version === 1 ? <a className="footer-logo" href={url('accueil')} aria-label={ong.nom + ' — Accueil'}><img src={ong.logo} alt={ong.nom} /></a> : <strong>MaSVie</strong>}<p>{ong.devise}</p></div>
-        <nav aria-label="Pied de page">{links()}</nav>
+        <nav aria-label="Pied de page">{links('footer')}</nav>
         <div className="address"><strong>Siège social</strong><p>{siege}</p></div>
       </div>
-    </footer>
+    </footer> : <SiteFooter />}
     </div>
   </div>
 }

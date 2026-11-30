@@ -1,6 +1,7 @@
-import { organisation } from '../content/organisation'
+import { useEffect, useId, useRef, useState } from 'react'
+import { organisation, questionsFrequentes } from '../content/organisation'
 import { Heading } from './ui'
-import { HomeAbout } from './HomeAbout'
+import { AboutPanorama } from './AboutPanorama'
 import collecte from '../assets/collecte.webp'
 import duo from '../assets/duo.webp'
 import '../styles/sections.css'
@@ -20,7 +21,33 @@ interface HomeSectionsProps {
   aboutHref: string
 }
 
+function FaqQuestion({ question, reponse }: { question: string, reponse: string }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  return <div className="faq-question">
+    <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{question}</button>
+    <div className="faq-reponse" id={id} aria-hidden={!open}>
+      <div><p>{reponse}</p></div>
+    </div>
+  </div>
+}
+
 export function HomeSections({ previewVariant, domainsHref, aboutHref }: HomeSectionsProps) {
+  const sections = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (previewVariant || !sections.current || !('IntersectionObserver' in window) ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('section-apparue')
+          observer.unobserve(entry.target)
+        }
+      }
+    })
+    for (const section of Array.from(sections.current.children)) observer.observe(section)
+    return () => observer.disconnect()
+  }, [previewVariant])
   const { accueil } = organisation
   const styleDomaines = previewVariant ?? 'Grand angle'
   const styleApproche = previewVariant ?? 'Sommaire'
@@ -28,8 +55,8 @@ export function HomeSections({ previewVariant, domainsHref, aboutHref }: HomeSec
     ? [...accueil.domaines.filter(d => d.id === 'environnement'), ...accueil.domaines.filter(d => d.id !== 'environnement')]
     : accueil.domaines
 
-  return <div id="sections" className="suite-accueil" tabIndex={-1}>
-    {!previewVariant && <HomeAbout variant="Repères" href={aboutHref} />}
+  return <div ref={sections} id="sections" className="suite-accueil" tabIndex={-1}>
+    {!previewVariant && <AboutPanorama />}
     <section className={'rubrique-domaines ' + compositions[styleDomaines]} aria-labelledby="titre-domaines">
       <div className="suite-interieur">
         <Heading level={2} role="section" id="titre-domaines">{accueil.titreDomaines}</Heading>
@@ -60,5 +87,16 @@ export function HomeSections({ previewVariant, domainsHref, aboutHref }: HomeSec
             alt="Deux personnes souriantes devant un véhicule." />}
       </div>
     </section>
+    {!previewVariant && <section id="questions-frequentes" className="rubrique-faq" aria-labelledby="titre-faq">
+      <div className="suite-interieur">
+        <Heading level={2} role="section" id="titre-faq">Questions fréquentes</Heading>
+        <div className="faq-liste">
+          {questionsFrequentes.map(({ question, reponse }) =>
+            <FaqQuestion key={question} question={question} reponse={reponse} />
+          )}
+        </div>
+        <div className="faq-suite"><a href={aboutHref}>En savoir plus sur MaSVie</a></div>
+      </div>
+    </section>}
   </div>
 }

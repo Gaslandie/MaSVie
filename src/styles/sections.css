@@ -32,8 +32,8 @@
   container: suite / inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--espace-section);
-  margin-block-start: var(--espace-section);
+  row-gap: var(--intervalle-accueil);
+  margin-block-start: var(--intervalle-accueil);
 }
 
 .suite-accueil section {
@@ -82,6 +82,108 @@
 @media (prefers-reduced-motion: no-preference) {
   .suite-accueil .lien-rubrique {transition: color .28s ease}
 }
+
+/* Le texte ouvre la section. Seul le sommaire chevauche le bas de la photographie. */
+.suite-accueil .apropos-panorama {padding: 0}
+.panorama-introduction {
+  padding-block: clamp(1.4rem, 2.5vw, 2.5rem);
+  background: var(--ivoire);
+}
+.panorama-introduction p {max-width: 74ch; margin: .65rem 0 0; line-height: 1.5}
+.panorama-photo {height: auto; aspect-ratio: 3 / 2; object-position: center 42%}
+.panorama-liens {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0 clamp(.65rem, 2vw, 2rem);
+  width: min(32rem, calc(100% - 2 * var(--gouttiere)));
+  margin: -1.65rem auto 0;
+  padding: .5rem clamp(.75rem, 2vw, 1.75rem);
+  background: var(--ivoire);
+  color: var(--foret);
+}
+.panorama-liens a {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  min-height: var(--cible-interactive);
+  padding: .4rem .2rem;
+  font-size: var(--corps);
+  line-height: 1.25;
+  font-weight: 600;
+}
+.panorama-liens a::before {
+  content: '';
+  flex: 0 0 .37em;
+  height: .37em;
+  border-block-start: .1em solid currentColor;
+  border-inline-end: .1em solid currentColor;
+  transform: rotate(45deg);
+}
+.panorama-liens a:focus-visible, .panorama-liens a:hover {text-decoration: underline}
+@container suite (min-width: 40rem) {
+  .panorama-photo {aspect-ratio: 2.6}
+}
+@container suite (max-width: 20.5rem) {
+  .panorama-liens {grid-template-columns: 1fr}
+}
+
+.faq-liste {margin-block-start: clamp(1.5rem, 3vw, 2.5rem)}
+.faq-question {border-block-start: 1px solid var(--trait)}
+.faq-question button {
+  position: relative;
+  display: block;
+  min-height: var(--cible-interactive);
+  padding: 1.05rem .35rem 1.05rem 2.7rem;
+  font-size: var(--corps);
+  font-weight: 600;
+  line-height: 1.4;
+  width: 100%;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+.faq-question button::before, .faq-question button::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: .4rem;
+  top: 50%;
+  width: 1rem;
+  height: .13rem;
+  transform: translateY(-50%);
+  background: var(--bleu);
+}
+.faq-question button::after {transform: translateY(-50%) rotate(90deg)}
+.faq-question button[aria-expanded="true"]::after {transform: translateY(-50%) rotate(0deg)}
+.faq-reponse {display: grid; grid-template-rows: 0fr; opacity: 0}
+.faq-reponse[aria-hidden="false"] {grid-template-rows: 1fr; opacity: 1}
+.faq-reponse > div {min-height: 0; overflow: hidden}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-reponse {transition: grid-template-rows .34s ease, opacity .3s ease}
+  .faq-question button::after {transition: transform .32s ease}
+  .section-apparue {animation: apparition-section .55s ease-out}
+}
+@keyframes apparition-section {
+  from {opacity: .7; transform: translateY(.75rem)}
+  to {opacity: 1; transform: translateY(0)}
+}
+.faq-question p {margin: 0 0 1.25rem 2.7rem; max-width: var(--lecture)}
+.faq-suite {display: flex; justify-content: flex-end; margin-top: 1.3rem}
+.faq-suite a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-interactive);
+  padding: .6rem 1.35rem;
+  border: 1px solid var(--foret);
+  border-radius: 2rem;
+  color: var(--foret);
+  font-weight: 600;
+  text-decoration: none;
+}
+.faq-suite a:hover, .faq-suite a:focus-visible {text-decoration: underline}
 
 /* Sommaire : les intitulés et leurs objectifs se lisent ligne par ligne. */
 .sommaire .liste-domaines {border-top: 2px solid var(--foret)}

@@ -1,0 +1,15 @@
+.site-footer {background: var(--bleu); color: var(--papier); padding-top: clamp(2.4rem, 5vw, 5rem)}
+.footer-social {display: grid; justify-items: center; text-align: center}
+.footer-social .footer-logo {width: 5.5rem; border-radius: 50%; aspect-ratio: 1}
+.footer-social p {margin: 1.4rem 0 1rem; font-weight: 600}
+.footer-social ul {display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; padding: 0; margin: 0; list-style: none}
+.footer-social li {display: grid; justify-items: center; gap: .3rem; font-size: var(--petit)}
+.social-icone {display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--papier); color: var(--bleu)}
+.social-icone svg {display: block; width: 1.45rem; height: 1.45rem; fill: currentColor}
+.footer-rubriques {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 2rem; margin-block: clamp(2.4rem, 5vw, 4.5rem)}
+.footer-rubriques nav {display: flex; flex-direction: column; align-items: start; gap: 0; font-size: var(--libelle-compact)}
+.footer-rubriques strong {margin-bottom: .5rem}
+.footer-rubriques a {text-decoration: underline; min-block-size: 2rem; padding-block: .25rem}
+.footer-bas {border-top: 1px solid var(--ciel); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem}
+.footer-bas a {display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; width: var(--cible-interactive); height: var(--cible-interactive); text-decoration: none; font-size: var(--sous-titre)}
+.site-footer :focus-visible {outline-color: var(--papier)}

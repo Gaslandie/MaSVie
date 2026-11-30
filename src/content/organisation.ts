@@ -22,6 +22,7 @@ export const organisation = {
     // Identité, vision et implantation, d’après les sections 2, 3 et 17.
     aPropos: {
       titre: 'À propos de MaSVie',
+      introduction: `Créée en ${anneeCreation}, Ma Santé Ma Vie est une ONG guinéenne basée à ${siege.quartier}, à ${siege.ville}. Elle travaille avec les communautés dans les domaines de la santé, de l’éducation, de l’assistance sociale et de la protection de l’environnement. Les habitants participent à l’identification des besoins et à la réalisation des projets.`,
       identite: 'Ma Santé Ma Vie est une organisation non gouvernementale guinéenne.',
       implantation: `Son siège se trouve à ${siege.quartier}, à ${siege.ville}.`,
       conviction: 'Pour MaSVie, l’éducation, la participation citoyenne et la solidarité contribuent au bien-être des communautés.',
@@ -41,3 +42,26 @@ export const organisation = {
     approcheInclusive: 'Son approche accorde une attention particulière aux femmes, aux enfants, aux personnes en situation de handicap et aux communautés vulnérables.',
   },
 }
+
+export const presentationRubriques = [
+  ['vision', 'Vision'],
+  ['mission', 'Mission'],
+  ['devise', 'Devise'],
+  ['valeurs-fondamentales', 'Valeurs fondamentales'],
+] as const
+
+// Questions de l’accueil, d’après les sections 6, 8 et 9 de la présentation de MaSVie.
+export const questionsFrequentes = [
+  {
+    question: 'Dans quels domaines MaSVie intervient-elle ?',
+    reponse: 'MaSVie intervient dans la santé et l’hygiène, l’éducation, la protection de l’environnement, l’assistance sociale et la participation citoyenne.',
+  },
+  {
+    question: 'À qui s’adressent les actions de MaSVie ?',
+    reponse: 'Elles s’adressent à la population guinéenne, notamment aux enfants et aux jeunes, aux femmes et aux filles, aux personnes en situation de handicap ou de vulnérabilité et aux communautés rurales et périurbaines.',
+  },
+  {
+    question: 'Comment les habitants participent-ils aux projets ?',
+    reponse: organisation.accueil.approcheCourte,
+  },
+]
