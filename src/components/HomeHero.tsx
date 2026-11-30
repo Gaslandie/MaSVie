@@ -1,6 +1,8 @@
 import { organisation } from '../content/organisation'
 import { ActionLink, Heading } from './ui'
 import carnet from '../assets/carnet.webp'
+import carnet480 from '../assets/carnet-480.webp'
+import carnet800 from '../assets/carnet-800.webp'
 import portrait from '../assets/portrait-carnet.webp'
 import collecte from '../assets/collecte.webp'
 import duo from '../assets/duo.webp'
@@ -49,7 +51,9 @@ export function HomeHero({ variant, actionsHref, contactHref }: HeroProps) {
       {actions}
     </div>
     {reportage
-      ? <img className="reportage-photo" src={carnet} width="1280" height="853" fetchPriority="high"
+      ? <img className="reportage-photo" src={carnet}
+          srcSet={`${carnet480} 480w, ${carnet800} 800w, ${carnet} 1280w`}
+          sizes="(max-width: 36rem) 100vw, (max-width: 52rem) and (max-aspect-ratio: 4/3) 100vw, (min-width: 92rem) 66.24rem, 72vw" width="1280" height="853" fetchPriority="high"
           alt="Une femme en veste rouge consulte un carnet devant un camion." />
       : <div className="diptyque-photos">
           <img className="diptyque-portrait" src={portrait} width="667" height="1000" fetchPriority="high"

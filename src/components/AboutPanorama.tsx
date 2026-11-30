@@ -2,6 +2,8 @@ import { organisation, presentationRubriques } from '../content/organisation'
 import { Heading } from './ui'
 import { rubriqueHref } from '../routes'
 import equipe from '../assets/equipe.webp'
+import equipe480 from '../assets/equipe-480.webp'
+import equipe800 from '../assets/equipe-800.webp'
 
 export function AboutPanorama() {
   const { aPropos } = organisation.accueil
@@ -13,7 +15,9 @@ export function AboutPanorama() {
         <p>{aPropos.introduction}</p>
       </div>
     </header>
-    <img className="panorama-photo" src={equipe} width="1280" height="853" loading="lazy"
+    <img className="panorama-photo" src={equipe}
+      srcSet={`${equipe480} 480w, ${equipe800} 800w, ${equipe} 1280w`}
+      sizes="auto, (min-width: 92rem) 92rem, 100vw" width="1280" height="853" loading="lazy"
       alt="Cinq personnes posent dans une rue. Quatre portent des gilets de visibilité et tiennent des seaux ou un sac." />
     <nav className="panorama-liens" aria-label="Présentation de MaSVie">
       {presentationRubriques.map(([id, titre]) =>

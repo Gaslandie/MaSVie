@@ -3,7 +3,9 @@ import { organisation, questionsFrequentes } from '../content/organisation'
 import { Heading } from './ui'
 import { AboutPanorama } from './AboutPanorama'
 import collecte from '../assets/collecte.webp'
+import collecte400 from '../assets/collecte-400.webp'
 import duo from '../assets/duo.webp'
+import duo480 from '../assets/duo-480.webp'
 import '../styles/sections.css'
 
 export const sectionOptions = ['Sommaire', 'Mosaïque', 'Grand angle'] as const
@@ -63,7 +65,9 @@ export function HomeSections({ previewVariant, domainsHref, aboutHref }: HomeSec
         <ul className="liste-domaines" role="list">
           {domaines.map(domaine => <li key={domaine.id} className={'domaine domaine-' + domaine.id}>
             {styleDomaines !== 'Sommaire' && domaine.id === 'environnement' &&
-              <img className="photo-domaine" src={collecte} width="630" height="840" loading="lazy"
+              <img className="photo-domaine" src={collecte}
+                srcSet={`${collecte400} 400w, ${collecte} 630w`}
+                sizes="auto, (min-width: 61rem) 24rem, 100vw" width="630" height="840" loading="lazy"
                 alt="Des personnes en gilet de visibilité ramassent des déchets près d’un camion." />}
             <div className="description-domaine">
               <Heading level={3} role="subsection">{domaine.titre}</Heading>
@@ -83,7 +87,9 @@ export function HomeSections({ previewVariant, domainsHref, aboutHref }: HomeSec
           <a className="lien-rubrique" href={aboutHref}>Qui sommes-nous ?</a>
         </div>
         {styleApproche === 'Sommaire' &&
-          <img className="photo-approche" src={duo} width="930" height="620" loading="lazy"
+          <img className="photo-approche" src={duo}
+            srcSet={`${duo480} 480w, ${duo} 930w`}
+            sizes="auto, (min-width: 44rem) 26rem, 100vw" width="930" height="620" loading="lazy"
             alt="Deux personnes souriantes devant un véhicule." />}
       </div>
     </section>

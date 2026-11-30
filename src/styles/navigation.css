@@ -35,7 +35,6 @@
 .foot-id strong {font-size:clamp(2rem,4vw,4.4rem);line-height:1;letter-spacing:-.06em}
 .directory p {max-width:29ch;margin:.5rem 0 0}
 .directory nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1rem;align-items:start;font-size:1rem}
-.v1 .mock-head {border-top:.35rem solid var(--foret)}
 .v1 .feature {background:var(--foret);color:var(--papier)}
 .v1 .field-photo {position:absolute;inset:0 0 0 auto;width:76%;object-position:center 44%;z-index:-2}
 .v1 .feature::before {content:'';position:absolute;inset:0;background:var(--ombrage-photo);z-index:-1}
