@@ -263,6 +263,11 @@
   }
 }
 @media (max-width: 72rem) {
+  .v1 #navigation.opened a:last-child {
+    align-self: flex-start;
+    max-inline-size: 100%;
+    padding: .4rem .8rem;
+  }
   .v1 #navigation a:not(:last-child):active {background: var(--brume)}
   .v1 #navigation a:last-child:active {background: var(--bleu)}
 }

@@ -14,7 +14,7 @@ export const organisation = {
   contact: 'Contacter l’ONG',
   // Reformulations pour l’accueil, d’après la présentation générale et l’approche d’intervention.
   accueil: {
-    mission: 'Améliorer les conditions de vie',
+    mission: 'Améliorer\nles conditions\nde vie',
     missionCourte: 'En Guinée, Ma Santé Ma Vie agit avec les communautés pour la santé, l’éducation et la protection de l’environnement.',
     approche: 'Agir avec les communautés',
     approcheCourte: 'Ma Santé Ma Vie associe les populations à l’identification de leurs besoins et à la mise en œuvre des solutions.',

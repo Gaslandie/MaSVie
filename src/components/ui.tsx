@@ -5,8 +5,8 @@ export function Heading({ level, role, id, children }: {level: 1 | 2 | 3, role: 
   const Tag = ('h' + level) as 'h1' | 'h2' | 'h3'
   return <Tag id={id} className={'heading heading-' + role}>{children}</Tag>
 }
-export function ActionLink({ href, children }: {href: string, children: ReactNode}) {
-  return <a className="action" href={href}>{children}<span aria-hidden="true">↗</span></a>
+export function ActionLink({ href, children, showArrow = true }: {href: string, children: ReactNode, showArrow?: boolean}) {
+  return <a className="action" href={href}>{children}{showArrow && <span aria-hidden="true">↗</span>}</a>
 }
 export function Button({ children, expanded, controls, onClick }: {children: ReactNode, expanded: boolean, controls: string, onClick: () => void}) {
   return <button aria-expanded={expanded} aria-controls={controls} onClick={onClick}>{children}</button>

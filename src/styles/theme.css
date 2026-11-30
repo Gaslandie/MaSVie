@@ -40,9 +40,9 @@
 
 :root {
   --ombrage-photo-mobile: linear-gradient(to top, var(--foret) 0%, #123f37ed 26%, #123f3740 63%, transparent 88%);
-  --ombrage-reportage: linear-gradient(90deg, transparent 24%, #123f3760 40%, #123f37ed 57%, var(--foret) 72%);
-  --fondu-reportage-mobile: linear-gradient(to bottom, transparent 69%, #123f3733 79%, #123f37cc 95%, var(--foret));
-  --titre-reportage-mobile: clamp(2.25rem, 1.75rem + 3.25vw, 3rem);
+  --fond-panneau-reportage: color-mix(in srgb, var(--papier) 96%, transparent);
+  --titre-reportage: clamp(2.125rem, 14cqi, 4.4rem);
+  --titre-reportage-mobile: clamp(2.25rem, 1.9rem + 2vw, 3rem);
 }
 
 :root {--intervalle-accueil: clamp(3.25rem, 6vw, 6rem)}

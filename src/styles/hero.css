@@ -69,40 +69,66 @@
   .hero-actions .action {transition: filter .28s ease}
 }
 
-/* Une photo continue, avec le texte sur son côté le plus sombre. */
+/* Le panneau s'appuie sur le bord gauche de la photo de terrain. */
 .hero-reportage {
-  --hero-encre: var(--papier);
-  --hero-action: var(--vert);
-  --hero-sur-action: var(--encre);
-  display: grid;
-  grid-template-columns: 52% 48%;
-  align-items: center;
   position: relative;
   isolation: isolate;
-  min-height: clamp(29rem, 40vw, 39rem);
-  background: var(--foret);
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: clamp(32rem, 47vw, 52rem);
+  padding-block: clamp(2rem, 3.5vw, 3.5rem);
+  background: var(--brume);
 }
 .reportage-photo {
   position: absolute;
-  inset: 0 auto 0 0;
-  z-index: -2;
-  width: 72%;
-  height: 100%;
-  object-position: 42% 43%;
-}
-.hero-reportage::before {
-  content: '';
-  position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--ombrage-reportage);
+  width: 108%;
+  max-width: none;
+  height: 100%;
+  object-position: center 27%;
 }
 .hero-reportage .hero-texte {
-  grid-column: 2;
-  padding: clamp(2rem, 4.5vw, 4.5rem) var(--hero-inset) clamp(2rem, 4.5vw, 4.5rem) 0;
+  container-type: inline-size;
+  width: clamp(18.5rem, 31.5%, 38rem);
+  max-width: 100%;
+  padding: clamp(1.75rem, 3vw, 3.25rem) clamp(1.5rem, 2.65vw, 3.25rem);
+  background: var(--fond-panneau-reportage);
+  color: var(--couleur-texte);
 }
-.hero-reportage .heading-page {max-width: 12ch}
-.hero-reportage :focus-visible {outline-color: var(--papier)}
+.hero-reportage .heading-page {
+  color: var(--couleur-titre);
+  font-size: var(--titre-reportage);
+  line-height: 1.01;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  white-space: pre-line;
+  hyphens: manual;
+}
+.hero-reportage .hero-resume {
+  margin: 1.1rem 0 1.6rem;
+  font-size: clamp(1.125rem, 1rem + .32vw, 1.3rem);
+  line-height: 1.4;
+}
+.hero-reportage .action {
+  padding: .65rem clamp(.65rem, 5vw, 1.25rem);
+  border-radius: .2rem;
+  color: var(--couleur-sur-action);
+  background: var(--couleur-action);
+}
+.hero-reportage .action:hover {
+  background: var(--encre);
+}
+
+@media (min-width: 92rem) {
+  .preview:has(.hero-reportage) {container-type: inline-size}
+  .hero-reportage {
+    width: min(100cqi, 120rem);
+    margin-inline: calc(50% - min(50cqi, 60rem));
+  }
+}
 
 /* Deux tirages de hauteurs différentes accompagnent la présentation institutionnelle. */
 .hero-diptyque {
@@ -183,11 +209,6 @@
 .devise-bas .hero-resume {flex: 1 1 22rem; max-width: 52ch; margin: 0}
 
 @media (max-width: 52rem) {
-  .hero-reportage {min-height: 0}
-  .hero-reportage .heading-page {max-width: 18ch; font-size: var(--titre-reportage-mobile)}
-  .hero-reportage .hero-resume {margin: .75rem 0 1rem}
-  .hero-reportage .hero-actions {gap: .25rem .8rem}
-  .hero-reportage .hero-actions a {font-size: var(--libelle-compact)}
   .hero-diptyque {grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding-block: 2rem}
   .hero-diptyque .heading-page {max-width: 18ch}
   .diptyque-photos {grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr)}
@@ -198,29 +219,32 @@
   .devise-duo {order: 1; width: 100%; max-width: 28rem; height: clamp(5.8rem, 24vw, 9rem); margin: 1.1rem 0 0; border-radius: 2.5rem 0}
 }
 
-/* En portrait, le visage et le carnet restent dans le même cadre. */
-@media (max-width: 36rem), (max-width: 52rem) and (max-aspect-ratio: 4/3) {
-  .hero-reportage {grid-template-columns: minmax(0, 1fr)}
+/* Sur petit écran, la carte recouvre seulement le bas de la photo. */
+@media (max-width: 60rem) {
+  .hero-reportage {
+    --marge-reportage: min(var(--marge), 6vw);
+    min-height: 0;
+    padding-block: 0;
+    background: var(--papier);
+  }
   .reportage-photo {
     position: static;
     grid-area: 1 / 1;
     width: 100%;
-    height: auto;
-    max-height: 28rem;
-    object-position: center;
-  }
-  .hero-reportage::before {
-    position: static;
-    grid-area: 1 / 1;
-    align-self: stretch;
-    background: var(--fondu-reportage-mobile);
-    pointer-events: none;
+    height: clamp(13rem, 65vw, 28rem);
+    object-position: center 34%;
   }
   .hero-reportage .hero-texte {
     grid-area: 2 / 1;
-    margin-top: -.65rem;
-    padding: 0 var(--hero-inset) 1.5rem;
+    width: min(calc(100% - var(--marge-reportage)), 36rem);
+    margin-top: clamp(-3rem, -5vw, -1.4rem);
+    padding: clamp(1.25rem, 3.5vw, 2rem) var(--marge-reportage) 0;
   }
+  .hero-reportage .heading-page {
+    font-size: var(--titre-reportage-mobile);
+    white-space: normal;
+  }
+  .hero-reportage .hero-resume {margin: .8rem 0 1.2rem}
 }
 
 @media (max-width: 30rem) {

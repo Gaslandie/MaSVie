@@ -2,6 +2,8 @@
 
 Maquette du site institutionnel de l’ONG guinéenne Ma Santé Ma Vie, réalisée avec React, TypeScript et Vite. Le hero « Reportage » est suivi du panorama « À propos de MaSVie », des domaines d’intervention de « Grand angle » et de l’approche communautaire de « Sommaire ». La navigation reprend la version « Terrain ». Le pied de page rassemble le logo de MaSVie, les trois réseaux sociaux prévus et les liens du site.
 
+Le 30 novembre 2026, l’ouverture reprend le panneau clair posé sur la photo de la référence World Vision fournie. La photo et le texte viennent de MaSVie. L’entrée « Ce que nous faisons » d’UNICEF Guinée sert de référence pour l’appel à l’action. Le bouton de MaSVie ouvre la rubrique « Projets et actions » de la maquette. [World Vision](https://www.worldvision.org/sponsor-a-child) · [UNICEF Guinée](https://www.unicef.org/guinea/ce-que-nous-faisons)
+
 Dans le panorama, chaque lien ouvre une page distincte de la maquette (Vision, Mission, Devise ou Valeurs fondamentales). Les pages publiques hors accueil affichent le message de construction entre la navigation et le pied de page. La FAQ de l’accueil suit « Agir avec les communautés ». La photo panoramique, les accès thématiques au bas de l’image et la liste de questions s’inspirent des références du CICR fournies le 30 novembre 2026. [Présentation du CICR](https://www.icrc.org/en/about-international-committee-red-cross-icrc)
 
 [Voir le site sur GitHub Pages](https://gaslandie.github.io/MaSVie/)

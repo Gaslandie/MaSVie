@@ -18,6 +18,21 @@ interface HeroProps {
 
 export function HomeHero({ variant, actionsHref, contactHref }: HeroProps) {
   const { accueil } = organisation
+  if (variant === 'Reportage') {
+    return <div className="home-hero hero-reportage">
+      <img className="reportage-photo" src={carnet}
+        srcSet={`${carnet480} 480w, ${carnet800} 800w, ${carnet} 1280w`}
+        sizes="(max-width: 60rem) 100vw, (min-width: 120rem) 129.6rem, 108vw"
+        width="1280" height="853" fetchPriority="high"
+        alt="Devant un camion, une femme en veste rouge écrit dans un carnet pendant qu’une personne en gilet charge un sac." />
+      <div className="hero-texte">
+        <Heading level={1} role="page">{accueil.mission}</Heading>
+        <p className="hero-resume">{accueil.missionCourte}</p>
+        <ActionLink href={actionsHref} showArrow={false}>{organisation.actions}</ActionLink>
+      </div>
+    </div>
+  }
+
   const actions = <div className="hero-actions">
     <ActionLink href={actionsHref}>{organisation.actions}</ActionLink>
     <a className="hero-contact" href={contactHref}>{organisation.contact}</a>
@@ -43,23 +58,17 @@ export function HomeHero({ variant, actionsHref, contactHref }: HeroProps) {
     </div>
   }
 
-  const reportage = variant === 'Reportage'
-  return <div className={'home-hero ' + (reportage ? 'hero-reportage' : 'hero-diptyque')}>
+  return <div className="home-hero hero-diptyque">
     <div className="hero-texte">
-      <Heading level={1} role="page">{reportage ? accueil.mission : accueil.approche}</Heading>
-      <p className="hero-resume">{reportage ? accueil.missionCourte : accueil.approcheCourte}</p>
+      <Heading level={1} role="page">{accueil.approche}</Heading>
+      <p className="hero-resume">{accueil.approcheCourte}</p>
       {actions}
     </div>
-    {reportage
-      ? <img className="reportage-photo" src={carnet}
-          srcSet={`${carnet480} 480w, ${carnet800} 800w, ${carnet} 1280w`}
-          sizes="(max-width: 36rem) 100vw, (max-width: 52rem) and (max-aspect-ratio: 4/3) 100vw, (min-width: 92rem) 66.24rem, 72vw" width="1280" height="853" fetchPriority="high"
-          alt="Une femme en veste rouge consulte un carnet devant un camion." />
-      : <div className="diptyque-photos">
-          <img className="diptyque-portrait" src={portrait} width="667" height="1000" fetchPriority="high"
-            alt="Une femme souriante tient un carnet contre elle." />
-          <img className="diptyque-collecte" src={collecte} width="630" height="840"
-            alt="Des personnes en gilet de visibilité ramassent des déchets près d’un camion." />
-        </div>}
+    <div className="diptyque-photos">
+      <img className="diptyque-portrait" src={portrait} width="667" height="1000" fetchPriority="high"
+        alt="Une femme souriante tient un carnet contre elle." />
+      <img className="diptyque-collecte" src={collecte} width="630" height="840"
+        alt="Des personnes en gilet de visibilité ramassent des déchets près d’un camion." />
+    </div>
   </div>
 }
