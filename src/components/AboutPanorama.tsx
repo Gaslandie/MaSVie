@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { organisation, presentationRubriques } from '../content/organisation'
 import { Heading } from './ui'
 import { rubriqueHref } from '../routes'
@@ -5,7 +6,7 @@ import equipe from '../assets/equipe.webp'
 import equipe480 from '../assets/equipe-480.webp'
 import equipe800 from '../assets/equipe-800.webp'
 
-export function AboutPanorama() {
+export function AboutPanorama({ children }: {children?: ReactNode}) {
   const { aPropos } = organisation.accueil
 
   return <section id="a-propos" className="rubrique-apropos apropos-panorama" aria-labelledby="titre-apropos">
@@ -24,5 +25,6 @@ export function AboutPanorama() {
         <a key={id} href={rubriqueHref(id)}>{titre}</a>
       )}
     </nav>
+    {children}
   </section>
 }

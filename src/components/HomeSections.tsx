@@ -1,3 +1,4 @@
+import { News, Locations, TeamVoice, type HomeEdition } from './HomeEditions'
 import { useEffect, useId, useRef, useState } from 'react'
 import { organisation, questionsFrequentes } from '../content/organisation'
 import { Heading } from './ui'
@@ -18,6 +19,7 @@ const compositions: Record<SectionOption, string> = {
 }
 
 interface HomeSectionsProps {
+  edition?: HomeEdition
   previewVariant?: SectionOption
   domainsHref: string
   aboutHref: string
@@ -34,7 +36,7 @@ function FaqQuestion({ question, reponse }: { question: string, reponse: string 
   </div>
 }
 
-export function HomeSections({ previewVariant, domainsHref, aboutHref }: HomeSectionsProps) {
+export function HomeSections({ edition, previewVariant, domainsHref, aboutHref }: HomeSectionsProps) {
   const sections = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (previewVariant || !sections.current || !('IntersectionObserver' in window) ||
@@ -57,8 +59,14 @@ export function HomeSections({ previewVariant, domainsHref, aboutHref }: HomeSec
     ? [...accueil.domaines.filter(d => d.id === 'environnement'), ...accueil.domaines.filter(d => d.id !== 'environnement')]
     : accueil.domaines
 
-  return <div ref={sections} id="sections" className="suite-accueil" tabIndex={-1}>
-    {!previewVariant && <AboutPanorama />}
+  const news = edition && <News edition={edition} />
+  const locations = edition && <Locations />
+  return <div ref={sections} id="sections" className={'suite-accueil' + (edition ? ' edition-' + edition.id : '')} tabIndex={-1}>
+    {edition?.id === 'une' && news}
+    {!previewVariant && <AboutPanorama>{edition && <TeamVoice href={aboutHref} />}</AboutPanorama>}
+    {edition?.id === 'continuite' && news}
+    {edition?.id === 'territoires' && locations}
+    {edition?.id === 'journal' && <div className="ed-duet suite-interieur">{news}{locations}</div>}
     <section className={'rubrique-domaines ' + compositions[styleDomaines]} aria-labelledby="titre-domaines">
       <div className="suite-interieur">
         <Heading level={2} role="section" id="titre-domaines">{accueil.titreDomaines}</Heading>
@@ -82,7 +90,9 @@ export function HomeSections({ previewVariant, domainsHref, aboutHref }: HomeSec
       <div className="suite-interieur approche-interieur">
         <Heading level={2} role="section" id="titre-approche">{accueil.approche}</Heading>
         <div className="approche-texte">
-          <p>{accueil.approcheDepuisCreation}</p>
+          {edition ? <><Heading level={3} role="subsection">Identifier les besoins avec les habitants</Heading>
+            <p>{accueil.approcheCourte}</p>
+            <Heading level={3} role="subsection">Réaliser les projets ensemble</Heading></> : <p>{accueil.approcheDepuisCreation}</p>}
           <p>{accueil.approcheInclusive}</p>
           <a className="lien-rubrique" href={aboutHref}>Qui sommes-nous ?</a>
         </div>
@@ -93,6 +103,8 @@ export function HomeSections({ previewVariant, domainsHref, aboutHref }: HomeSec
             alt="Deux personnes souriantes devant un véhicule." />}
       </div>
     </section>
+    {(edition?.id === 'territoires' || edition?.id === 'carnet') && news}
+    {edition && edition.id !== 'territoires' && edition.id !== 'journal' && locations}
     {!previewVariant && <section id="questions-frequentes" className="rubrique-faq" aria-labelledby="titre-faq">
       <div className="suite-interieur">
         <Heading level={2} role="section" id="titre-faq">Questions fréquentes</Heading>

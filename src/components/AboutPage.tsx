@@ -1,3 +1,4 @@
+import { Pending } from './Pending'
 import type { ReactNode } from 'react'
 import { organisation as ong } from '../content/organisation'
 import { Heading } from './ui'
@@ -26,13 +27,6 @@ const stories = [
   [terrain, 'Des personnes cheminent dans une rue.'],
   [equipe, 'Un groupe dans une rue, avec du matériel de collecte.'],
 ]
-
-function Pending({ subject }: {subject: string}) {
-  return <p className="ap-pending">
-    <strong>{subject}</strong>
-    <span>informations à fournir par la cliente</span>
-  </p>
-}
 
 function Chapter({ index, children }: {index: number, children: ReactNode}) {
   const [id, title] = chapters[index]

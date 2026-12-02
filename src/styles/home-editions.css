@@ -1,0 +1,37 @@
+.ed-voice {margin-top:2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:1.3rem;align-items:center}
+.ed-voice .ap-pending,.ed-places .ap-pending,.ed-story .ap-pending {margin:.6rem 0}
+.ed-news {background:var(--brume)}
+.ed-news .ed-feature {margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:var(--gouttiere);align-items:center}
+.ed-feature figure {margin:0;position:relative}
+.ed-feature img {height:clamp(13rem,24vw,22rem);object-position:center 44%}
+.ed-feature figcaption {position:absolute;bottom:0;left:0;background:var(--papier);color:var(--encre);padding:.2rem .65rem;font-size:var(--petit)}
+.ed-places {background:var(--ivoire)}
+.ed-places .suite-interieur {display:grid;grid-template-columns:1fr 1fr;gap:.8rem 2rem;align-items:center}
+.ed-places a {grid-column:2}
+[class*="edition-"] .approche-texte .heading:not(:first-child) {margin-top:1rem}
+.edition-une .ed-feature {display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.edition-une .ed-feature figure,.edition-une .ed-story {grid-area:1/1}
+.edition-une .ed-feature img {height:26rem}
+.edition-une .ed-story {z-index:1;justify-self:end;align-self:end;max-width:27rem;background:var(--papier);padding:1.5rem;margin:2rem}
+.ed-duet {width:100%;display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem}
+.ed-duet section {padding:clamp(1.2rem,3vw,2.5rem)}
+.ed-duet section .suite-interieur {display:block;padding:0}
+.ed-duet .ed-feature {display:block}
+.ed-duet .ed-story {margin-top:1rem}
+.ed-duet .ed-places .ap-pending {margin-top:2rem}
+.edition-territoires .ed-places {border-block:1px solid var(--trait)}
+.edition-territoires .ed-places .suite-interieur {grid-template-columns:1.2fr 1fr auto}
+.edition-territoires .ed-places a {grid-column:auto}
+.edition-territoires .ed-story {grid-column:1;grid-row:1}
+.edition-territoires .ed-feature figure {grid-column:2}
+.edition-carnet .ed-news {background:var(--ivoire)}
+.edition-carnet .ed-feature {grid-template-columns:1fr 1.2fr}
+.edition-carnet .ed-feature figure {border:.55rem solid var(--papier);transform:rotate(-2deg)}
+.edition-carnet .ed-voice {background:var(--feuille-pale);padding-block:1rem}
+@media(max-width:52rem){
+  .ed-voice,.ed-duet,.ed-news .ed-feature,.ed-places .suite-interieur,.edition-territoires .ed-places .suite-interieur {display:block}
+  .ed-voice > *, .ed-feature .ed-story {margin-top:1rem}
+  .edition-une .ed-story {margin:0;max-width:none}
+  .edition-une .ed-feature img {height:15rem}
+  .ed-duet section + section {margin-top:1rem}
+}

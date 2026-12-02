@@ -14,8 +14,11 @@ import equipe from '../assets/equipe.webp'
 import carnet from '../assets/carnet.webp'
 import terrain from '../assets/terrain.webp'
 
+import { homeEdition, homeOptions } from '../components/HomeEditions'
+
 const options = ['Terrain', 'Carnet', 'Signature']
 const comparatifs = {
+  accueil: { titre: 'Comparer les cinq accueils', choix: homeOptions, ancre: '' },
   presentation: { titre: 'Comparer les pages À propos', choix: aboutPageOptions, ancre: '' },
   navigation: { titre: 'Maquettes MaSVie', choix: options, ancre: '' },
   hero: { titre: 'Comparer les trois accueils', choix: heroOptions, ancre: '' },
@@ -42,7 +45,7 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const aboutVariant = preview === 'presentation' ? aboutPageOptions[selection - 1] : 'Album de terrain'
   const accueilHero = preview === 'hero' ? heroOptions[selection-1] : 'Reportage'
   const hero = isHome && preview !== 'navigation' ? accueilHero : null
-  const withHomeSections = !preview || preview === 'sections'
+  const withHomeSections = !preview || preview === 'sections' || preview === 'accueil'
   const pageTitle = comparatif
     ? `${current[1]} · Maquette ${comparatif.choix[selection-1]} · ${ong.nom}`
     : `${current[1]} · ${ong.nom}`
@@ -98,7 +101,7 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
       document.getElementById('contenu')?.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 380 })
     }
   }
-  const url = (id: string) => preview && preview !== 'presentation' ? '?v=' + selection + '&rubrique=' + id : rubriqueHref(id)
+  const url = (id: string) => preview && preview !== 'presentation' && preview !== 'accueil' ? '?v=' + selection + '&rubrique=' + id : rubriqueHref(id)
   function links(placement: 'header' | 'footer') {
     return rubriques.map(([id, label]) => <a href={url(id)} key={id} aria-current={current[0] === id ? 'page' : undefined}>
       {placement === 'header' && id === 'contact' ? 'Nous supporter' : label}
@@ -121,6 +124,7 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
         <HomeHero variant={hero} actionsHref={url('projets')} contactHref={url('contact')} />
         {withHomeSections && <HomeSections
           previewVariant={preview === 'sections' ? sectionOptions[selection-1] : undefined}
+          edition={preview === 'sections' ? undefined : homeEdition(selection)}
           domainsHref={url('domaines')} aboutHref={url('organisation')}
         />}
       </> : <Heading level={1} role="subsection">
