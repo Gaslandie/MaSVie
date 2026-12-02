@@ -19,6 +19,7 @@ export function scrollToPageAnchor() {
 
 // Ces adresses disposent aussi d’un index.html pour les ouvertures directes sur un hébergement statique.
 export const sitePages = new Map<string, PreviewKind | 'styles' | 'about'>([
+  ['maquettes/page-a-propos', 'presentation'],
   ['styles', 'styles'],
   ['maquettes', 'navigation'],
   ['maquettes/hero', 'hero'],

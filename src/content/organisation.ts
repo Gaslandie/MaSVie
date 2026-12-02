@@ -9,6 +9,9 @@ export const organisation = {
   siege,
   devise: 'Hygiène – Éducation – Humanisme – Développement',
   presentation: `Ma Santé Ma Vie, en abrégé « MaSVie », est une organisation non gouvernementale guinéenne créée en ${anneeCreation}. Elle œuvre pour l’amélioration des conditions de vie des populations à travers des actions dans les domaines de l’éducation, de la santé, de l’hygiène, de la protection de l’environnement, de l’assistance sociale et du développement communautaire.`,
+  // Présentation de MaSVie, sections 4 et 5.
+  missionDetail: 'MaSVie conçoit des projets pour améliorer la santé et l’hygiène, favoriser l’éducation, protéger l’environnement et soutenir les personnes vulnérables. Elle encourage la paix, la participation des habitants et le développement durable en Guinée.',
+  valeurs: ['Respect de la dignité humaine', 'Solidarité et entraide', 'Égalité et non-discrimination', 'Participation communautaire', 'Transparence et redevabilité', 'Engagement citoyen', 'Protection de l’environnement', 'Respect des droits humains', 'Professionnalisme et intégrité'],
   domaines: ['Éducation', 'Santé communautaire et hygiène', 'Protection de l’environnement et développement durable'],
   actions: 'Découvrir nos actions',
   contact: 'Contacter l’ONG',

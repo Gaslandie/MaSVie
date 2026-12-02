@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { organisation as ong, presentationRubriques } from '../content/organisation'
 import { Heading } from '../components/ui'
 import { SiteFooter } from '../components/SiteFooter'
+import { AboutPage, aboutPageOptions } from '../components/AboutPage'
 import { HomeHero, heroOptions } from '../components/HomeHero'
 import { HomeSections, sectionOptions } from '../components/HomeSections'
 import { PreviewChooser, previewNumber } from '../components/PreviewChooser'
@@ -15,6 +16,7 @@ import terrain from '../assets/terrain.webp'
 
 const options = ['Terrain', 'Carnet', 'Signature']
 const comparatifs = {
+  presentation: { titre: 'Comparer les pages À propos', choix: aboutPageOptions, ancre: '' },
   navigation: { titre: 'Maquettes MaSVie', choix: options, ancre: '' },
   hero: { titre: 'Comparer les trois accueils', choix: heroOptions, ancre: '' },
   sections: { titre: 'Comparer les deux sections', choix: sectionOptions, ancre: '#sections' },
@@ -33,8 +35,11 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const comparatif = preview && comparatifs[preview]
   const selection = comparatif ? previewNumber(params, comparatif.choix) : 1
   const version = preview === 'navigation' ? selection : 1
-  const current = pages.find(([id]) => id === params.get('rubrique')) ?? rubriques[0]
+  const rubrique = preview === 'presentation' ? 'organisation' : params.get('rubrique')
+  const current = pages.find(([id]) => id === rubrique) ?? rubriques[0]
   const isHome = current[0] === 'accueil'
+  const isAbout = current[0] === 'organisation'
+  const aboutVariant = preview === 'presentation' ? aboutPageOptions[selection - 1] : 'Album de terrain'
   const accueilHero = preview === 'hero' ? heroOptions[selection-1] : 'Reportage'
   const hero = isHome && preview !== 'navigation' ? accueilHero : null
   const withHomeSections = !preview || preview === 'sections'
@@ -71,7 +76,7 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
 
   function selectMobileLink(event: ReactMouseEvent<HTMLElement>) {
     const link = event.target instanceof Element ? event.target.closest('a') : null
-    if (!link || !open || version !== 1 || !trigger.current?.offsetWidth ||
+    if (!link || link.pathname !== location.pathname || !open || version !== 1 || !trigger.current?.offsetWidth ||
         event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
 
     event.preventDefault()
@@ -93,7 +98,7 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
       document.getElementById('contenu')?.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 380 })
     }
   }
-  const url = (id: string) => preview ? '?v=' + selection + '&rubrique=' + id : rubriqueHref(id)
+  const url = (id: string) => preview && preview !== 'presentation' ? '?v=' + selection + '&rubrique=' + id : rubriqueHref(id)
   function links(placement: 'header' | 'footer') {
     return rubriques.map(([id, label]) => <a href={url(id)} key={id} aria-current={current[0] === id ? 'page' : undefined}>
       {placement === 'header' && id === 'contact' ? 'Nous supporter' : label}
@@ -111,8 +116,8 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
       <button className="toggle" ref={trigger} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-controls="navigation" aria-expanded={open} onClick={()=>setOpen(!open)}><span aria-hidden="true">{open?'×':'☰'}</span></button>
       <nav ref={navigation} onClick={selectMobileLink} id="navigation" aria-label="Rubriques" className={open?'opened':''}>{links('header')}</nav>
     </header>
-    <main className={hero ? 'hero-stage' : isHome ? 'mock-body' : 'page-en-construction'} id="contenu" tabIndex={-1}>
-      {hero ? <>
+    <main className={isAbout ? 'about-page' : hero ? 'hero-stage' : isHome ? 'mock-body' : 'page-en-construction'} id="contenu" tabIndex={-1}>
+      {isAbout ? <AboutPage variant={aboutVariant} /> : hero ? <>
         <HomeHero variant={hero} actionsHref={url('projets')} contactHref={url('contact')} />
         {withHomeSections && <HomeSections
           previewVariant={preview === 'sections' ? sectionOptions[selection-1] : undefined}

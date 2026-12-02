@@ -12,6 +12,8 @@
   --couleur-action: var(--bleu);
   --couleur-sur-action: var(--papier);
   --couleur-focus: #964410;
+  --texte-a-fournir: #642781;
+  --fond-a-fournir: #f3e6fa;
   --police: "Source Sans 3", sans-serif;
   --page: clamp(3rem, 7vw, 5.75rem);
   --section: clamp(2rem, 4vw, 3rem);

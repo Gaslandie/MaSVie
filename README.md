@@ -4,7 +4,7 @@ Maquette du site institutionnel de l’ONG guinéenne Ma Santé Ma Vie, réalis�
 
 Le 30 novembre 2026, l’ouverture reprend le panneau clair posé sur la photo de la référence World Vision fournie. La photo et le texte viennent de MaSVie. L’entrée « Ce que nous faisons » d’UNICEF Guinée sert de référence pour l’appel à l’action. Le bouton de MaSVie ouvre la rubrique « Projets et actions » de la maquette. [World Vision](https://www.worldvision.org/sponsor-a-child) · [UNICEF Guinée](https://www.unicef.org/guinea/ce-que-nous-faisons)
 
-Dans le panorama, chaque lien ouvre une page distincte de la maquette (Vision, Mission, Devise ou Valeurs fondamentales). Les pages publiques hors accueil affichent le message de construction entre la navigation et le pied de page. La FAQ de l’accueil suit « Agir avec les communautés ». La photo panoramique, les accès thématiques au bas de l’image et la liste de questions s’inspirent des références du CICR fournies le 30 novembre 2026. [Présentation du CICR](https://www.icrc.org/en/about-international-committee-red-cross-icrc)
+Dans le panorama, chaque lien ouvre une page distincte de la maquette (Vision, Mission, Devise ou Valeurs fondamentales). La rubrique « Qui sommes-nous ? » utilise la composition « Album de terrain ». Les mentions violettes indiquent à la cliente où compléter l’histoire, les chiffres et l’équipe. La FAQ de l’accueil suit « Agir avec les communautés ». La photo panoramique, les accès thématiques au bas de l’image et la liste de questions s’inspirent des références du CICR fournies le 30 novembre 2026. [Présentation du CICR](https://www.icrc.org/en/about-international-committee-red-cross-icrc)
 
 [Voir le site sur GitHub Pages](https://gaslandie.github.io/MaSVie/)
 
@@ -24,11 +24,13 @@ Ouvrir l’adresse locale affichée dans le terminal. La maquette fonctionne san
 | Chemin | Contenu |
 | --- | --- |
 | `/` | Accueil retenu et accès aux rubriques |
+| `/?rubrique=organisation` | Page « Qui sommes-nous ? » accessible depuis le menu et le pied de page |
 | `/styles` | Couleurs, typographie et composants |
 | `/maquettes` | Comparatif des navigations et pieds de page |
 | `/maquettes/hero` | Comparatif des trois ouvertures de l’accueil |
 | `/maquettes/sections` | Trois propositions pour les domaines d’intervention et l’approche communautaire, après le hero Reportage |
 | `/maquettes/a-propos` | Huit maquettes de la section « À propos de MaSVie » présentée seule |
+| `/maquettes/page-a-propos` | Comparatif des cinq compositions de la page « Qui sommes-nous ? » |
 
 ## Vérifier et compiler
 
