@@ -1,0 +1,15 @@
+.welcome-notice {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--trait);
+  border-radius: .75rem;
+  color: var(--couleur-texte);
+  background: var(--papier);
+}
+.welcome-notice::backdrop {background: color-mix(in srgb, var(--encre) 65%, transparent)}
+.welcome-notice strong {color: var(--texte-a-fournir); background: var(--fond-a-fournir)}
+.welcome-notice form {margin-top: 1.25rem}
+html:has(.welcome-notice[open]) {overflow: hidden}

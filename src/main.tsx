@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+import { WelcomeNotice } from './components/WelcomeNotice'
 import { createRoot } from 'react-dom/client'
 import './styles/theme.css'
 import './styles/board.css'
@@ -8,11 +10,15 @@ import { sitePages } from './routes'
 const path = location.pathname.slice(import.meta.env.BASE_URL.length)
 const page = sitePages.get(path.replace(/(^|\/)index\.html$/, '').replace(/\/$/, ''))
 const root = createRoot(document.getElementById('root')!)
+function renderPage(content: ReactNode) {
+  root.render(<>{content}<WelcomeNotice /></>)
+}
+
 if (page === 'about') {
-  import('./pages/AboutPreview').then(({ AboutPreview }) => root.render(<AboutPreview />))
+  import('./pages/AboutPreview').then(({ AboutPreview }) => renderPage(<AboutPreview />))
 } else if (page === 'styles') {
   document.title = 'Planche de styles · MaSVie'
-  root.render(<StyleBoard />)
+  renderPage(<StyleBoard />)
 } else {
-  root.render(<NavigationPreview preview={page} />)
+  renderPage(<NavigationPreview preview={page} />)
 }
