@@ -11,5 +11,5 @@
 }
 .welcome-notice::backdrop {background: color-mix(in srgb, var(--encre) 65%, transparent)}
 .welcome-notice strong {color: var(--texte-a-fournir); background: var(--fond-a-fournir)}
-.welcome-notice form {margin-top: 1.25rem}
+.welcome-notice form {display: flex; justify-content: center; margin-top: 1.25rem}
 html:has(.welcome-notice[open]) {overflow: hidden}
