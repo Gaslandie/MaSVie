@@ -77,10 +77,7 @@
 .approche-interieur {display: grid; gap: 1.15rem}
 
 @media (hover: hover) {
-  .suite-accueil .lien-rubrique:hover {text-decoration-color: currentColor; color: var(--bleu)}
-}
-@media (prefers-reduced-motion: no-preference) {
-  .suite-accueil .lien-rubrique {transition: color .28s ease}
+  .suite-accueil .lien-rubrique:hover {text-decoration-thickness: .14em; color: var(--bleu)}
 }
 
 /* Le texte ouvre la section. Seul le sommaire chevauche le bas de la photographie. */
@@ -121,7 +118,7 @@
   border-inline-end: .1em solid currentColor;
   transform: rotate(45deg);
 }
-.panorama-liens a:focus-visible, .panorama-liens a:hover {text-decoration: underline}
+.panorama-liens a:focus-visible {text-decoration-line: underline}
 @container suite (min-width: 40rem) {
   .panorama-photo {aspect-ratio: 2.6}
 }
@@ -161,14 +158,11 @@
 .faq-reponse {display: grid; grid-template-rows: 0fr; opacity: 0}
 .faq-reponse[aria-hidden="false"] {grid-template-rows: 1fr; opacity: 1}
 .faq-reponse > div {min-height: 0; overflow: hidden}
-@media (prefers-reduced-motion: no-preference) {
-  .faq-reponse {transition: grid-template-rows .34s ease, opacity .3s ease}
-  .faq-question button::after {transition: transform .32s ease}
-  .section-apparue {animation: apparition-section .55s ease-out}
-}
-@keyframes apparition-section {
-  from {opacity: .7; transform: translateY(.75rem)}
-  to {opacity: 1; transform: translateY(0)}
+.faq-reponse {transition: grid-template-rows var(--transition-volet), opacity var(--transition-volet)}
+.faq-question button::after {transition: transform var(--transition-volet)}
+.faq-question button:active {background-color: var(--brume)}
+@media (hover: hover) {
+  .faq-question button:hover {background-color: var(--brume)}
 }
 .faq-question p {margin: 0 0 1.25rem 2.7rem; max-width: var(--lecture)}
 .faq-suite {display: flex; justify-content: flex-end; margin-top: 1.3rem}
@@ -183,7 +177,11 @@
   font-weight: 600;
   text-decoration: none;
 }
-.faq-suite a:hover, .faq-suite a:focus-visible {text-decoration: underline}
+.faq-suite a:focus-visible {text-decoration-line: underline}
+.faq-suite a:active {background-color: var(--feuille-pale)}
+@media (hover: hover) {
+  .faq-suite a:hover {background-color: var(--feuille-pale); text-decoration-line: underline}
+}
 
 /* Sommaire : les intitulés et leurs objectifs se lisent ligne par ligne. */
 .sommaire .liste-domaines {border-top: 2px solid var(--foret)}

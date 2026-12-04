@@ -26,7 +26,7 @@ export function TeamVoice({ href }: {href: string}) {
 }
 
 export function News({ edition }: {edition: HomeEdition}) {
-  return <section id="actualites-accueil" className="ed-news"><div className="suite-interieur">
+  return <section data-apparition="" id="actualites-accueil" className="ed-news"><div className="suite-interieur">
     <Heading level={2} role="section">Actualités</Heading>
     <div className="ed-feature"><figure><img src={edition.photo} alt="" loading="lazy"/><figcaption>Photo d’illustration</figcaption></figure>
       <div className="ed-story"><Heading level={3} role="subsection">Action à la une</Heading>
@@ -37,7 +37,7 @@ export function News({ edition }: {edition: HomeEdition}) {
 }
 
 export function Locations() {
-  return <section id="lieux-accueil" className="ed-places"><div className="suite-interieur">
+  return <section data-apparition="" id="lieux-accueil" className="ed-places"><div className="suite-interieur">
     <Heading level={2} role="section">Où nous intervenons</Heading>
     <Pending subject="Localités confirmées et action menée dans chacune" />
     <a className="lien-rubrique" href={rubriqueHref('projets')}>Découvrir nos projets et actions</a>

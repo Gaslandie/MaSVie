@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import { flushSync } from 'react-dom'
-import { organisation as ong, presentationRubriques } from '../content/organisation'
+import { organisation as ong } from '../content/organisation'
 import { Heading } from '../components/ui'
 import { SiteFooter } from '../components/SiteFooter'
 import { AboutPage, aboutPageOptions } from '../components/AboutPage'
+import { DomainPage } from '../components/DomainPage'
 import { HomeHero, heroOptions } from '../components/HomeHero'
+import { PagePublique } from '../components/RubriquePages'
+import { SiteNavigation } from '../components/SiteNavigation'
 import { HomeSections, sectionOptions } from '../components/HomeSections'
 import { PreviewChooser, previewNumber } from '../components/PreviewChooser'
-import { rubriqueHref, scrollToPageAnchor } from '../routes'
+import { pagesPubliques, rubriques, rubriqueHref, scrollToPageAnchor } from '../routes'
+import { useSectionReveal } from '../hooks/useSectionReveal'
 import '../styles/navigation.css'
 
 import equipe from '../assets/equipe.webp'
@@ -26,11 +30,6 @@ const comparatifs = {
 }
 export type PreviewKind = keyof typeof comparatifs
 const photos = [equipe, carnet, terrain]
-const rubriques = [
-  ['accueil', 'Accueil'], ['organisation', 'Qui sommes-nous ?'], ['domaines', 'Domaines d’intervention'],
-  ['projets', 'Projets et actions'], ['actualites', 'Actualités'], ['contact', 'Contact et partenariats'],
-]
-const pages = [...rubriques, ...presentationRubriques]
 const siege = [ong.siege.quartier, ong.siege.ville, ong.siege.pays].join(', ')
 export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const [search, setSearch] = useState(location.search)
@@ -39,8 +38,10 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const selection = comparatif ? previewNumber(params, comparatif.choix) : 1
   const version = preview === 'navigation' ? selection : 1
   const rubrique = preview === 'presentation' ? 'organisation' : params.get('rubrique')
-  const current = pages.find(([id]) => id === rubrique) ?? rubriques[0]
+  const current = pagesPubliques.find(([id]) => id === rubrique) ?? rubriques[0]
   const isHome = current[0] === 'accueil'
+  const publicSite = !preview
+  const isDomain = current[0] === 'domaines'
   const isAbout = current[0] === 'organisation'
   const aboutVariant = preview === 'presentation' ? aboutPageOptions[selection - 1] : 'Album de terrain'
   const accueilHero = preview === 'hero' ? heroOptions[selection-1] : 'Reportage'
@@ -50,6 +51,7 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
     ? `${current[1]} · Maquette ${comparatif.choix[selection-1]} · ${ong.nom}`
     : `${current[1]} · ${ong.nom}`
   const [open, setOpen] = useState(false)
+  const main = useSectionReveal(pageTitle, preview !== 'sections')
   const trigger = useRef<HTMLButtonElement>(null)
   const navigation = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -84,22 +86,15 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
 
     event.preventDefault()
     if (link.href !== location.href) history.pushState(null, '', link.href)
-    function showDestination() {
-      flushSync(() => {
-        setSearch(location.search)
-        setOpen(false)
-      })
-      document.getElementById('contenu')?.focus({ preventScroll: true })
-      window.scrollTo(0, 0)
-    }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      showDestination()
-    } else if (document.startViewTransition) {
-      document.startViewTransition(showDestination)
-    } else {
-      showDestination()
-      document.getElementById('contenu')?.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 380 })
-    }
+    flushSync(() => {
+      setSearch(location.search)
+      setOpen(false)
+    })
+    const target = link.hash ? document.getElementById(link.hash.slice(1)) : null
+    const focusTarget = target?.hasAttribute('tabindex') ? target : main.current
+    focusTarget?.focus({ preventScroll: true })
+    if (link.hash) scrollToPageAnchor()
+    else window.scrollTo(0, 0)
   }
   const url = (id: string) => preview && preview !== 'presentation' && preview !== 'accueil' ? '?v=' + selection + '&rubrique=' + id : rubriqueHref(id)
   function links(placement: 'header' | 'footer') {
@@ -107,20 +102,28 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
       {placement === 'header' && id === 'contact' ? 'Nous supporter' : label}
     </a>)
   }
-  return <div className={'preview v' + version + (comparatif?.ancre ? ' comparaison-sections' : '')}>
+  return <div className={'preview v' + version + (comparatif?.ancre ? ' comparaison-sections' : '')}
+    id={publicSite ? 'haut' : undefined} tabIndex={publicSite ? -1 : undefined}>
     <a className="skip" href="#contenu">Aller au contenu</a>
     {comparatif && <PreviewChooser title={comparatif.titre} options={comparatif.choix} selected={selection} anchor={comparatif.ancre} />}
     <div className="site-sample">
-    <header id="haut" tabIndex={-1} className="mock-head" onKeyDown={event=>{
+    <header id={publicSite ? undefined : 'haut'} tabIndex={-1} className="mock-head" onKeyDown={event=>{
       if(event.key === 'Escape' && open){setOpen(false);trigger.current?.focus()}
     }}>
-      <a className="signature" href={url('accueil')}><span className="logo-window"><img src={ong.logo} alt=""/></span><strong>{ong.nom}</strong></a>
+      <a className="signature" href={url('accueil')} aria-label={ong.nom + ' — Accueil'} aria-current={isHome ? 'page' : undefined}>
+        <span className="logo-window"><img src={ong.logo} alt=""/></span><strong>{publicSite ? 'MaSVie' : ong.nom}</strong>
+        {publicSite && <span className="site-signature">{ong.nom}<br />ONG guinéenne</span>}
+      </a>
       {version===2 && <span className="mast-location">{ong.siege.quartier} · Guinée</span>}
-      <button className="toggle" ref={trigger} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-controls="navigation" aria-expanded={open} onClick={()=>setOpen(!open)}><span aria-hidden="true">{open?'×':'☰'}</span></button>
-      <nav ref={navigation} onClick={selectMobileLink} id="navigation" aria-label="Rubriques" className={open?'opened':''}>{links('header')}</nav>
+      <button type="button" className="toggle" ref={trigger} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-controls="navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>
+        <span className="menu-icone" aria-hidden="true"><span /></span>
+      </button>
+      <nav ref={navigation} onClick={selectMobileLink} id="navigation" aria-label="Rubriques" className={open?'opened':''}>
+        {publicSite ? <SiteNavigation current={current[0]} key={open ? 'ouvert' : 'ferme'} /> : links('header')}
+      </nav>
     </header>
-    <main className={isAbout ? 'about-page' : hero ? 'hero-stage' : isHome ? 'mock-body' : 'page-en-construction'} id="contenu" tabIndex={-1}>
-      {isAbout ? <AboutPage variant={aboutVariant} /> : hero ? <>
+    <main ref={main} className={publicSite ? 'contenu-public ' + (isHome ? 'accueil-contenu' : 'rubrique-contenu') : isDomain ? 'interventions' : isAbout ? 'about-page' : hero ? 'hero-stage' : isHome ? 'mock-body' : 'page-en-construction'} id="contenu" tabIndex={-1}>
+      {publicSite ? <PagePublique id={current[0]} /> : isDomain ? <DomainPage /> : isAbout ? <AboutPage variant={aboutVariant} /> : hero ? <>
         <HomeHero variant={hero} actionsHref={url('projets')} contactHref={url('contact')} />
         {withHomeSections && <HomeSections
           previewVariant={preview === 'sections' ? sectionOptions[selection-1] : undefined}
@@ -145,7 +148,7 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
         <nav aria-label="Pied de page">{links('footer')}</nav>
         <div className="address"><strong>Siège social</strong><p>{siege}</p></div>
       </div>
-    </footer> : <SiteFooter />}
+    </footer> : <SiteFooter showDomains={publicSite} />}
     </div>
   </div>
 }

@@ -9,7 +9,11 @@
 .footer-rubriques {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 2rem; margin-block: clamp(2.4rem, 5vw, 4.5rem)}
 .footer-rubriques nav {display: flex; flex-direction: column; align-items: start; gap: 0; font-size: var(--libelle-compact)}
 .footer-rubriques strong {margin-bottom: .5rem}
-.footer-rubriques a {text-decoration: underline; min-block-size: 2rem; padding-block: .25rem}
+.footer-rubriques a {text-decoration-line: underline; min-block-size: 2rem; padding-block: .25rem}
 .footer-bas {border-top: 1px solid var(--ciel); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem}
 .footer-bas a {display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; width: var(--cible-interactive); height: var(--cible-interactive); text-decoration: none; font-size: var(--sous-titre)}
 .site-footer :focus-visible {outline-color: var(--papier)}
+.footer-bas a:active {background-color: var(--encre)}
+@media (hover: hover) {
+  .footer-bas a:hover {background-color: var(--encre)}
+}

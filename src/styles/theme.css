@@ -1,4 +1,5 @@
 @font-face {font-family: "Source Sans 3"; src: url("/fonts/source-sans-3-latin-400-700.woff2") format("woff2"); font-style: normal; font-weight: 400 700; font-display: swap}
+@font-face {font-family: "Plus Jakarta Sans"; src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); font-style: normal; font-weight: 200 800; font-display: swap}
 :root {
   --bleu: #245f8d;
   --ciel: #5bb1e0;
@@ -12,6 +13,7 @@
   --couleur-action: var(--bleu);
   --couleur-sur-action: var(--papier);
   --couleur-focus: #964410;
+  --fond-survol-menu: color-mix(in srgb, currentColor 10%, transparent);
   --texte-a-fournir: #642781;
   --fond-a-fournir: #f3e6fa;
   --police: "Source Sans 3", sans-serif;
@@ -48,3 +50,55 @@
 }
 
 :root {--intervalle-accueil: clamp(3.25rem, 6vw, 6rem)}
+
+:root {
+  --transition-interaction: 180ms ease-out;
+  --transition-volet: 280ms ease-out;
+  --animation-apparition: 550ms ease-out;
+  --deplacement-apparition: 12px;
+  --opacite-apparition: .7;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-interaction: 0s;
+    --transition-volet: 0s;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .section-apparue {animation: apparition-section var(--animation-apparition)}
+}
+@keyframes apparition-section {
+  from {opacity: var(--opacite-apparition); transform: translateY(var(--deplacement-apparition))}
+  to {opacity: 1; transform: translateY(0)}
+}
+
+.site-public {
+  --police: "Plus Jakarta Sans", sans-serif;
+  --site-primaire: var(--bleu);
+  --site-accent: var(--vert);
+  --site-accent-clair: color-mix(in srgb, var(--vert) 48%, var(--papier));
+  --site-fond-doux: #f4f5f6;
+  --site-fond-galerie: #e8ebe6;
+  --site-texte-secondaire: #44545b;
+  --site-trait: color-mix(in srgb, var(--bleu) 17%, var(--papier));
+  --site-panneau: rgb(23 23 25 / 74%);
+  --site-commande-photo: rgb(28 32 34 / 75%);
+  --site-ombre: 0 .75rem 2rem rgb(18 45 57 / 14%);
+  --site-largeur: min(84%, 100rem);
+  --site-hauteur-entete: 6.125rem;
+  --site-espace: clamp(4.7rem, 8vw, 6.875rem);
+  --site-decoupe: clamp(1.5rem, 2.6vw, 2.375rem);
+  --site-rayon-panneau: 1.25rem;
+  --site-titre-page: clamp(2.25rem, 4.15vw, 4rem);
+  --site-titre-section: clamp(2.125rem, 3.3vw, 3.25rem);
+  --site-sous-titre: clamp(1.5rem, 2vw, 1.75rem);
+}
+@media (max-width: 75rem) {
+  .site-public {--site-largeur: 90%}
+}
+@media (max-width: 62rem) {
+  .site-public {--site-hauteur-entete: 5.125rem}
+}
+@media (max-width: 36rem) {
+  .site-public {--site-largeur: 88%; --site-hauteur-entete: 5.375rem; --site-espace: 3.75rem; --site-rayon-panneau: .94rem}
+}

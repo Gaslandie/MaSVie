@@ -2,6 +2,41 @@
 const anneeCreation = 2020
 const siege = { quartier: 'Kagbelen Plateau', ville: 'Conakry', pays: 'République de Guinée' }
 
+// Les cinq regroupements suivent le cahier des charges (§ 2).
+// Les priorités sont tirées de la présentation de MaSVie (§ 4, 6 et 7).
+export const domainesIntervention = [
+  {
+    id: 'sante',
+    titre: 'Santé communautaire et hygiène',
+    objectif: 'Sensibiliser les populations à la prévention des maladies et aux bonnes pratiques d’hygiène.',
+    description: 'MaSVie souhaite aider les populations à prévenir les maladies et à adopter de bonnes pratiques d’hygiène. En milieu rural, elle encourage la construction et l’utilisation de latrines.',
+  },
+  {
+    id: 'education',
+    titre: 'Éducation et inclusion scolaire',
+    objectif: 'Favoriser l’alphabétisation et accompagner la scolarisation des enfants en difficulté ou en situation de handicap.',
+    description: 'MaSVie souhaite favoriser l’alphabétisation et la formation. L’un de ses objectifs est d’accompagner la scolarisation des enfants en difficulté ou en situation de handicap.',
+  },
+  {
+    id: 'assistance',
+    titre: 'Assistance sociale et humanitaire',
+    objectif: 'Apporter un soutien aux personnes vulnérables et aux personnes en situation difficile.',
+    description: 'MaSVie a pour objectif d’apporter une assistance sociale et humanitaire aux personnes vulnérables. Cela concerne notamment les personnes en situation de handicap et celles qui traversent une situation difficile.',
+  },
+  {
+    id: 'environnement',
+    titre: 'Environnement et développement durable',
+    objectif: 'Contribuer à la protection de l’environnement, à la restauration des écosystèmes et au reboisement.',
+    description: 'MaSVie souhaite protéger les milieux naturels. Parmi ses objectifs figurent la restauration des écosystèmes et la participation à des activités de reboisement.',
+  },
+  {
+    id: 'participation',
+    titre: 'Participation citoyenne et gouvernance',
+    objectif: 'Encourager les communautés à participer au développement local et promouvoir la bonne gouvernance.',
+    description: 'MaSVie souhaite que les habitants puissent contribuer aux décisions qui concernent le développement de leur communauté. Elle encourage aussi les acteurs locaux à rendre compte de leurs actions.',
+  },
+] as const
+
 export const organisation = {
   nom: 'Ma Santé Ma Vie',
   logo: import.meta.env.BASE_URL + 'logo-masvie.jpg',
@@ -33,25 +68,17 @@ export const organisation = {
     },
     // Regroupements pour l’accueil, d’après les domaines et objectifs (sections 6 et 7).
     titreDomaines: 'Nos domaines d’intervention',
-    domaines: [
-      { id: 'sante', titre: 'Santé communautaire et hygiène', objectif: 'Sensibiliser les populations à la prévention des maladies et aux bonnes pratiques d’hygiène.' },
-      { id: 'education', titre: 'Éducation et inclusion scolaire', objectif: 'Favoriser l’alphabétisation et accompagner la scolarisation des enfants en difficulté ou en situation de handicap.' },
-      { id: 'assistance', titre: 'Assistance sociale et humanitaire', objectif: 'Apporter un soutien aux personnes vulnérables et aux personnes en situation difficile.' },
-      { id: 'environnement', titre: 'Environnement et développement durable', objectif: 'Contribuer à la protection de l’environnement, à la restauration des écosystèmes et au reboisement.' },
-      { id: 'participation', titre: 'Participation citoyenne et gouvernance', objectif: 'Encourager les communautés à participer au développement local et promouvoir la bonne gouvernance.' },
-    ],
+    domaines: domainesIntervention,
     // Présentation générale et approche d’intervention (sections 2 et 9).
     approcheDepuisCreation: `Créée en ${anneeCreation}, Ma Santé Ma Vie associe les populations à l’identification de leurs besoins et à la mise en œuvre des solutions.`,
     approcheInclusive: 'Son approche accorde une attention particulière aux femmes, aux enfants, aux personnes en situation de handicap et aux communautés vulnérables.',
+    participation: [
+      { titre: 'Identifier les besoins', texte: 'Les habitants participent à l’identification des besoins de leur communauté.' },
+      { titre: 'Réaliser les projets ensemble', texte: 'MaSVie associe les populations à la mise en œuvre des solutions.' },
+      { titre: 'Favoriser l’inclusion', texte: 'L’ONG accorde une attention particulière aux femmes, aux enfants et aux personnes en situation de handicap ou de vulnérabilité.' },
+    ],
   },
 }
-
-export const presentationRubriques = [
-  ['vision', 'Vision'],
-  ['mission', 'Mission'],
-  ['devise', 'Devise'],
-  ['valeurs-fondamentales', 'Valeurs fondamentales'],
-] as const
 
 // Questions de l’accueil, d’après les sections 6, 8 et 9 de la présentation de MaSVie.
 export const questionsFrequentes = [

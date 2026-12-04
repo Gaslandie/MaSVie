@@ -1,0 +1,57 @@
+.interventions {max-width: none; padding: 0}
+.interventions-cadre {max-width: var(--largeur); margin-inline: auto; padding-inline: var(--gouttiere)}
+.interventions-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  background: var(--foret);
+  color: var(--papier);
+}
+.interventions-intro .interventions-cadre {
+  align-self: center;
+  margin-inline: 0;
+  padding-block: clamp(2.2rem, 6vw, 6rem);
+}
+.interventions-intro .heading {max-width: 14ch; color: inherit; font-size: clamp(2.65rem, 5.6vw, 5.5rem); line-height: 1; text-wrap: balance}
+.interventions-intro p {max-width: 39ch; font-size: clamp(1.1rem, 1.65vw, 1.45rem); margin: 1.25rem 0 0}
+.interventions figure {position: relative; margin: 0; min-width: 0}
+.interventions-photo-hero {min-height: 19rem}
+.interventions-photo-hero img {position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%}
+.interventions-etiquette {
+  position: absolute;
+  inset: .65rem auto auto .65rem;
+  max-width: calc(100% - 1.3rem);
+  padding: .2rem .6rem;
+  background: var(--fond-a-fournir);
+  color: var(--texte-a-fournir);
+  font-size: var(--petit);
+  line-height: 1.35;
+  font-weight: 600;
+}
+.interventions-textes section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 1.25rem clamp(2rem, 5.5vw, 5.5rem);
+  padding-block: clamp(2rem, 4.5vw, 4rem);
+}
+.interventions-textes section:nth-child(even) .interventions-recit {grid-column: 2; grid-row: 1}
+.interventions-textes section:nth-child(even) figure {grid-column: 1; grid-row: 1}
+.interventions-textes section:last-child {border: 0}
+.interventions .interventions-textes .heading {font-size: clamp(1.7rem, 3.2vw, 3rem)}
+.interventions-textes .heading {text-wrap: balance}
+.interventions-textes p {margin: .8rem 0 0; max-width: 50ch}
+.interventions-image {position: relative; overflow: hidden}
+.interventions-photo img {display: block; width: 100%; height: auto; object-fit: cover}
+.interventions-textes section:not(#environnement) img {aspect-ratio: 3 / 2}
+#education .interventions-photo img {object-position: center 31%}
+#environnement .interventions-photo {width: min(100%, 17.5rem); justify-self: center}
+.interventions-photo figcaption {font-size: var(--petit); line-height: 1.4; margin-top: .55rem}
+.interventions-photo figcaption span {display: block; font-weight: 600}
+.interventions-terrain {background: var(--brume); padding-block: var(--espace-section)}
+.interventions-terrain .ap-pending {margin: .85rem 0 0}
+@media (max-width: 48rem) {
+  .interventions-intro, .interventions-textes section {grid-template-columns: minmax(0, 1fr)}
+  .interventions-photo-hero {min-height: 0; aspect-ratio: 2.2}
+  .interventions-textes section:nth-child(even) .interventions-recit,
+  .interventions-textes section:nth-child(even) figure {grid-column: auto; grid-row: auto}
+}

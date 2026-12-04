@@ -6,9 +6,16 @@ main,.barre {max-width:var(--largeur); margin:auto; padding-inline:var(--gouttie
 .marque {gap:var(--pas)}
 .marque img {width:3.7rem}
 nav a {color:inherit; text-decoration:none}
-a {color:var(--couleur-action); text-underline-offset:.23em}
-a:hover {text-decoration:underline}
+a {
+  color:var(--couleur-action);
+  text-underline-offset:.23em;
+  transition: color var(--transition-interaction), background-color var(--transition-interaction), text-decoration-color var(--transition-interaction);
+}
+@media (hover: hover) {
+  a:hover {text-decoration-line:underline; text-decoration-thickness:.14em}
+}
 :focus-visible {outline:3px solid var(--couleur-focus); outline-offset:4px}
+#contenu:focus-visible, #haut:focus-visible {outline-offset:-3px}
 .skip {position:absolute; transform:translateY(-150%); background:var(--papier)}
 .skip:focus {transform:none}
 .intro {display:grid; grid-template-columns:3fr 1fr; align-items:center; gap:2rem; padding:clamp(1.4rem,4vw,3.7rem); background:var(--brume); border-left:.45rem solid var(--vert)}
@@ -30,9 +37,11 @@ small {display:block}
 .note {margin-bottom:1.5rem}
 .action,button {display:inline-flex; gap:1.5rem; align-items:center; min-height:2.75rem; padding:.6rem 1.2rem; font:inherit; font-weight:600; cursor:pointer}
 .action {background:var(--couleur-action); color:var(--couleur-sur-action); text-decoration:none}
-.action:hover {background:var(--encre)}
-button {background:var(--papier); border:1px solid var(--couleur-action); color:var(--couleur-action)}
-button:hover {background:var(--brume)}
+button {background:var(--papier); border:1px solid var(--couleur-action); color:var(--couleur-action); transition:background-color var(--transition-interaction)}
+@media (hover: hover) {
+  .action:hover {background-color:var(--encre)}
+  button:hover {background-color:var(--brume)}
+}
 #actions,#contact {margin-top:2rem}
 #actions button {margin-top:.8rem}
 @media(max-width:40rem){

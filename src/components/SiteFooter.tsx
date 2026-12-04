@@ -1,5 +1,5 @@
-import { organisation, presentationRubriques } from '../content/organisation'
-import { rubriqueHref } from '../routes'
+import { domainesIntervention, organisation } from '../content/organisation'
+import { presentationRubriques, rubriqueHref } from '../routes'
 import '../styles/footer.css'
 
 const reseaux = [
@@ -8,7 +8,7 @@ const reseaux = [
   { nom: 'TikTok', trace: 'M14 2h3.3a5.2 5.2 0 0 0 4.5 4.6V10a8.6 8.6 0 0 1-4.5-1.5v7.4a6.6 6.6 0 1 1-7.8-6.5v3.5a3.2 3.2 0 1 0 4.5 3V2Z' },
 ]
 
-export function SiteFooter() {
+export function SiteFooter({ showDomains = false }: {showDomains?: boolean}) {
   return <footer id="pied-de-page" className="site-footer">
     <div className="suite-interieur">
       <div className="footer-social">
@@ -26,6 +26,9 @@ export function SiteFooter() {
           <a href={rubriqueHref('organisation')}>Qui sommes-nous ?</a>
           {presentationRubriques.map(([id, titre]) => <a key={id} href={rubriqueHref(id)}>{titre}</a>)}
         </nav>
+        {showDomains && <nav aria-label="Nos domaines d’intervention"><strong>Nos domaines d’intervention</strong>
+          {domainesIntervention.map(d => <a key={d.id} href={rubriqueHref('domaines') + '#' + d.id}>{d.titre}</a>)}
+        </nav>}
         <nav aria-label="Nos actions"><strong>Nos actions</strong>
           <a href={rubriqueHref('domaines')}>Domaines d’intervention</a>
           <a href={rubriqueHref('projets')}>Projets et actions</a>

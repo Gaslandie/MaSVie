@@ -10,9 +10,9 @@
 .logo-window {width:3.2rem;height:3.2rem;position:relative;overflow:hidden;border-radius:50%;background:var(--papier);flex:none}
 .logo-window img {width:185%;max-width:none;position:absolute;top:-25%;left:-42%}
 .mock-head nav {gap:clamp(.75rem,1.4vw,1.8rem);font-size:1rem;font-weight:600}
-.mock-head nav a {padding:.5rem 0}
-.mock-head nav a[aria-current] {text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:.15em}
-.mock-head nav a:last-child,.feature-link {display:inline-flex;align-items:center;gap:1rem;border-radius:3rem;text-decoration:none;padding:.7rem 1.1rem;background:var(--foret);color:var(--papier)}
+.mock-head nav > a {padding:.5rem 0}
+.mock-head nav > a[aria-current] {text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:.15em}
+.mock-head nav > a:last-child,.feature-link {display:inline-flex;align-items:center;gap:1rem;border-radius:3rem;text-decoration:none;padding:.7rem 1.1rem;background:var(--foret);color:var(--papier)}
 .preview .toggle {display:none}
 .mock-body {padding:1.1rem var(--marge);max-width:none;border-block:1px solid var(--trait)}
 .mock-body .heading {font-size:var(--corps)}
@@ -44,7 +44,7 @@
 .v2 .signature {font-size:clamp(2rem,4vw,4rem);line-height:1;letter-spacing:-.06em}
 .mast-location {font-size:var(--petit);font-weight:600}
 .v2 .mock-head nav {width:100%;border-top:2px solid var(--encre);justify-content:space-between;padding:.5rem 0}
-.v2 .mock-head nav a:last-child {background:transparent;color:var(--encre)}
+.v2 .mock-head nav > a:last-child {background:transparent;color:var(--encre)}
 .v2 .mock-foot {display:grid;grid-template-columns:1.65fr 1fr;background:var(--ivoire)}
 .v2 .feature {display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
 .v2 .field-photo {min-height:20rem;object-position:42% center}
@@ -55,7 +55,7 @@
 .v2 .directory nav {padding-block:.75rem;border-block:1px solid var(--trait)}
 .v3 .mock-head {margin:0 var(--marge);border-radius:3rem;background:var(--encre);color:var(--papier);padding:.65rem 1rem}
 .v3 .site-sample {padding-top:1rem}
-.v3 .mock-head nav a:last-child {background:var(--azur-pale);color:var(--encre)}
+.v3 .mock-head nav > a:last-child {background:var(--azur-pale);color:var(--encre)}
 .v3 .mock-body {margin-top:1rem}
 .v3 .mock-foot {padding:var(--marge);background:var(--azur-pale)}
 .v3 .feature {display:flex;flex-direction:row-reverse;background:var(--bleu);color:var(--papier);border-radius:1.5rem}
@@ -63,6 +63,19 @@
 .v3 .feature-copy {flex:1}
 .v3 .feature-link {background:var(--papier);color:var(--bleu)}
 .v3 .directory {padding:2rem 0 0}
+.menu-icone {display: grid; place-items: center; width: 1.15rem; height: 1.15rem}
+.menu-icone::before, .menu-icone::after, .menu-icone > span {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: .125rem;
+  background: currentColor;
+  transition: transform var(--transition-interaction), opacity var(--transition-interaction);
+}
+.menu-icone::before {content: ''; transform: translateY(-.32rem)}
+.menu-icone::after {content: ''; transform: translateY(.32rem)}
+.toggle[aria-expanded="true"] .menu-icone::before {transform: rotate(45deg)}
+.toggle[aria-expanded="true"] .menu-icone::after {transform: rotate(-45deg)}
+.toggle[aria-expanded="true"] .menu-icone > span {opacity: 0}
 @media(max-width:72rem){
 .preview .toggle {
   display: inline-flex;
@@ -78,10 +91,11 @@
   font-size: 1.55rem;
   line-height: 1;
 }
+.preview .toggle:active {background-color: var(--fond-survol-menu)}
 .mock-head,.v2 .mock-head,.v3 .mock-head {flex-wrap:wrap;padding-block:.75rem}
 .mock-head nav,.v2 .mock-head nav {display:none}
 .mock-head nav.opened {display:flex;flex-direction:column;align-items:stretch;width:100%;gap:.2rem}
-.mock-head nav a {padding:.65rem}
+.mock-head nav > a {padding:.65rem}
 .mast-location {margin-left:auto}
 .v3 .mock-head {border-radius:1.6rem}
 }
@@ -125,12 +139,11 @@
   display: block;
   transform: translate(-13.7%, -17.7%);
 }
-.v1 #navigation a {
+.v1 #navigation > a {
   position: relative;
   text-decoration: none;
-  transition: color .28s ease, background-color .28s ease;
 }
-.v1 #navigation a:not(:last-child)::before {
+.v1 #navigation > a:not(:last-child)::before {
   content: '';
   position: absolute;
   inset: auto 0 .25rem;
@@ -138,39 +151,29 @@
   background: var(--foret);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform .28s ease-out;
+  transition: transform var(--transition-interaction);
 }
-.v1 #navigation a[aria-current]::before,
-.v1 #navigation a:focus-visible::before {transform: scaleX(1)}
-.v1 #navigation a:last-child[aria-current] {text-decoration: underline}
+.v1 #navigation > a[aria-current]::before,
+.v1 #navigation > a:focus-visible::before {transform: scaleX(1)}
+.v1 #navigation > a:last-child[aria-current] {text-decoration: underline}
 @media (hover: hover) {
-  .v1 #navigation a:not(:last-child):hover {color: var(--foret)}
-  .v1 #navigation a:not(:last-child):hover::before {transform: scaleX(1)}
-  .v1 #navigation a:last-child:hover {background: var(--bleu)}
+  .preview .toggle:hover {background-color: var(--fond-survol-menu)}
+  .v1 #navigation > a:not(:last-child):hover {color: var(--foret)}
+  .v1 #navigation > a:not(:last-child):hover::before {transform: scaleX(1)}
+  .v1 #navigation > a:last-child:hover {background: var(--bleu)}
 }
-@media (prefers-reduced-motion: reduce) {
-  .v1 #navigation a, .v1 #navigation a:not(:last-child)::before {transition: none}
-}
-
 .v1 .directory nav a {
   justify-self: start;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: .24em;
-  transition: text-decoration-color .28s ease;
 }
-.v1 .feature-link {
-  text-decoration: none;
-  transition: background-color .28s ease;
-}
-.v1 .footer-logo {transition: box-shadow .28s ease}
+.v1 .feature-link {text-decoration: none}
+.v1 .footer-logo {transition: box-shadow var(--transition-interaction)}
 @media (hover: hover) {
   .v1 .directory nav a:hover {text-decoration-color: currentColor}
   .v1 .feature-link:hover {background-color: var(--papier)}
   .v1 .footer-logo:hover {box-shadow: 0 0 0 3px var(--vert)}
-}
-@media (prefers-reduced-motion: reduce) {
-  .v1 .mock-foot a, .v1 .directory nav a {transition: none}
 }
 
 .preview {overflow-wrap: anywhere}
@@ -256,18 +259,12 @@
   .v1 .toggle {margin-inline-start: auto; flex-shrink: 0}
 }
 
-@media (max-width: 72rem) and (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root), ::view-transition-new(root) {
-    animation-duration: 380ms;
-    animation-timing-function: ease-in-out;
-  }
-}
 @media (max-width: 72rem) {
-  .v1 #navigation.opened a:last-child {
+  .v1 #navigation.opened > a:last-child {
     align-self: flex-start;
     max-inline-size: 100%;
     padding: .4rem .8rem;
   }
-  .v1 #navigation a:not(:last-child):active {background: var(--brume)}
-  .v1 #navigation a:last-child:active {background: var(--bleu)}
+  .v1 #navigation > a:not(:last-child):active {background: var(--brume)}
+  .v1 #navigation > a:last-child:active {background: var(--bleu)}
 }

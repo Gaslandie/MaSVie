@@ -61,13 +61,9 @@
 .home-hero img {display: block; object-fit: cover}
 
 @media (hover: hover) {
-  .hero-actions .action:hover {filter: brightness(1.1); text-decoration: underline}
-  .hero-contact:hover {text-decoration-thickness: .14em}
+  .home-hero .action:hover {background-color: var(--encre)}
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-actions .action {transition: filter .28s ease}
-}
+.home-hero .action:active {background-color: var(--encre)}
 
 /* Le panneau s'appuie sur le bord gauche de la photo de terrain. */
 .hero-reportage {
@@ -117,9 +113,6 @@
   border-radius: .2rem;
   color: var(--couleur-sur-action);
   background: var(--couleur-action);
-}
-.hero-reportage .action:hover {
-  background: var(--encre);
 }
 
 @media (min-width: 92rem) {
@@ -231,7 +224,7 @@
     position: static;
     grid-area: 1 / 1;
     width: 100%;
-    height: clamp(13rem, 65vw, 28rem);
+    height: min(clamp(13rem, 65vw, 28rem), 54svh);
     object-position: center 34%;
   }
   .hero-reportage .hero-texte {

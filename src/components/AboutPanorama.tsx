@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import { organisation, presentationRubriques } from '../content/organisation'
+import { organisation } from '../content/organisation'
 import { Heading } from './ui'
-import { rubriqueHref } from '../routes'
+import { presentationRubriques, rubriqueHref } from '../routes'
 import equipe from '../assets/equipe.webp'
 import equipe480 from '../assets/equipe-480.webp'
 import equipe800 from '../assets/equipe-800.webp'
@@ -9,7 +9,7 @@ import equipe800 from '../assets/equipe-800.webp'
 export function AboutPanorama({ children }: {children?: ReactNode}) {
   const { aPropos } = organisation.accueil
 
-  return <section id="a-propos" className="rubrique-apropos apropos-panorama" aria-labelledby="titre-apropos">
+  return <section data-apparition="" id="a-propos" className="rubrique-apropos apropos-panorama" aria-labelledby="titre-apropos">
     <header className="panorama-introduction">
       <div className="suite-interieur">
         <Heading level={2} role="section" id="titre-apropos">{aPropos.titre}</Heading>

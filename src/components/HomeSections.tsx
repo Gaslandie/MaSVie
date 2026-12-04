@@ -1,5 +1,5 @@
 import { News, Locations, TeamVoice, type HomeEdition } from './HomeEditions'
-import { useEffect, useId, useRef, useState } from 'react'
+import { FaqQuestion } from './FaqQuestion'
 import { organisation, questionsFrequentes } from '../content/organisation'
 import { Heading } from './ui'
 import { AboutPanorama } from './AboutPanorama'
@@ -25,33 +25,7 @@ interface HomeSectionsProps {
   aboutHref: string
 }
 
-function FaqQuestion({ question, reponse }: { question: string, reponse: string }) {
-  const [open, setOpen] = useState(false)
-  const id = useId()
-  return <div className="faq-question">
-    <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{question}</button>
-    <div className="faq-reponse" id={id} aria-hidden={!open}>
-      <div><p>{reponse}</p></div>
-    </div>
-  </div>
-}
-
 export function HomeSections({ edition, previewVariant, domainsHref, aboutHref }: HomeSectionsProps) {
-  const sections = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (previewVariant || !sections.current || !('IntersectionObserver' in window) ||
-        matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('section-apparue')
-          observer.unobserve(entry.target)
-        }
-      }
-    })
-    for (const section of Array.from(sections.current.children)) observer.observe(section)
-    return () => observer.disconnect()
-  }, [previewVariant])
   const { accueil } = organisation
   const styleDomaines = previewVariant ?? 'Grand angle'
   const styleApproche = previewVariant ?? 'Sommaire'
@@ -61,13 +35,13 @@ export function HomeSections({ edition, previewVariant, domainsHref, aboutHref }
 
   const news = edition && <News edition={edition} />
   const locations = edition && <Locations />
-  return <div ref={sections} id="sections" className={'suite-accueil' + (edition ? ' edition-' + edition.id : '')} tabIndex={-1}>
+  return <div id="sections" className={'suite-accueil' + (edition ? ' edition-' + edition.id : '')} tabIndex={-1}>
     {edition?.id === 'une' && news}
     {!previewVariant && <AboutPanorama>{edition && <TeamVoice href={aboutHref} />}</AboutPanorama>}
     {edition?.id === 'continuite' && news}
     {edition?.id === 'territoires' && locations}
     {edition?.id === 'journal' && <div className="ed-duet suite-interieur">{news}{locations}</div>}
-    <section className={'rubrique-domaines ' + compositions[styleDomaines]} aria-labelledby="titre-domaines">
+    <section data-apparition="" className={'rubrique-domaines ' + compositions[styleDomaines]} aria-labelledby="titre-domaines">
       <div className="suite-interieur">
         <Heading level={2} role="section" id="titre-domaines">{accueil.titreDomaines}</Heading>
         <ul className="liste-domaines" role="list">
@@ -86,7 +60,7 @@ export function HomeSections({ edition, previewVariant, domainsHref, aboutHref }
         <a className="lien-rubrique" href={domainsHref}>Tous les domaines d’intervention</a>
       </div>
     </section>
-    <section className={'rubrique-approche ' + compositions[styleApproche]} aria-labelledby="titre-approche">
+    <section data-apparition="" className={'rubrique-approche ' + compositions[styleApproche]} aria-labelledby="titre-approche">
       <div className="suite-interieur approche-interieur">
         <Heading level={2} role="section" id="titre-approche">{accueil.approche}</Heading>
         <div className="approche-texte">
@@ -105,7 +79,7 @@ export function HomeSections({ edition, previewVariant, domainsHref, aboutHref }
     </section>
     {(edition?.id === 'territoires' || edition?.id === 'carnet') && news}
     {edition && edition.id !== 'territoires' && edition.id !== 'journal' && locations}
-    {!previewVariant && <section id="questions-frequentes" className="rubrique-faq" aria-labelledby="titre-faq">
+    {!previewVariant && <section data-apparition="" id="questions-frequentes" className="rubrique-faq" aria-labelledby="titre-faq">
       <div className="suite-interieur">
         <Heading level={2} role="section" id="titre-faq">Questions fréquentes</Heading>
         <div className="faq-liste">

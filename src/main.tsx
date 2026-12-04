@@ -3,6 +3,7 @@ import { WelcomeNotice } from './components/WelcomeNotice'
 import { createRoot } from 'react-dom/client'
 import './styles/theme.css'
 import './styles/board.css'
+import './styles/site.css'
 import { StyleBoard } from './pages/StyleBoard'
 import { NavigationPreview } from './pages/NavigationPreview'
 import { sitePages } from './routes'
@@ -11,7 +12,8 @@ const path = location.pathname.slice(import.meta.env.BASE_URL.length)
 const page = sitePages.get(path.replace(/(^|\/)index\.html$/, '').replace(/\/$/, ''))
 const root = createRoot(document.getElementById('root')!)
 function renderPage(content: ReactNode) {
-  root.render(<>{content}<WelcomeNotice /></>)
+  const screen = <>{content}<WelcomeNotice /></>
+  root.render(!page || page === 'styles' ? <div className="site-public">{screen}</div> : screen)
 }
 
 if (page === 'about') {

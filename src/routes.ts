@@ -1,5 +1,25 @@
 import type { PreviewKind } from './pages/NavigationPreview'
 
+export const rubriques = [
+  ['accueil', 'Accueil'], ['organisation', 'Qui sommes-nous ?'], ['domaines', 'Domaines d’intervention'],
+  ['projets', 'Projets et actions'], ['actualites', 'Actualités'], ['contact', 'Contact et partenariats'],
+] as const
+
+export const presentationRubriques = [
+  ['vision', 'Vision'],
+  ['mission', 'Mission'],
+  ['devise', 'Devise'],
+  ['valeurs-fondamentales', 'Valeurs fondamentales'],
+] as const
+
+export const pagesPubliques = [...rubriques, ...presentationRubriques] as const
+export type RubriqueId = typeof pagesPubliques[number][0]
+export type RepereId = typeof presentationRubriques[number][0]
+
+export function titreRubrique(id: RubriqueId) {
+  return pagesPubliques.find(([key]) => key === id)![1]
+}
+
 export function rubriqueHref(id: string) {
   return import.meta.env.BASE_URL + '?rubrique=' + id
 }
