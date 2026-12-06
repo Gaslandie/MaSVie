@@ -20,6 +20,13 @@ const slides = [
     lien: 'Découvrir ce domaine', href: rubriqueHref('domaines') + '#environnement' },
 ]
 
+function FlecheDiaporama({ precedente = false }: { precedente?: boolean }) {
+  return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="1em" height="1em"
+    fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 12h16 M14 6l6 6-6 6" transform={precedente ? 'rotate(180 12 12)' : undefined} />
+  </svg>
+}
+
 export function HomeCarousel() {
   const [slide, setSlide] = useState({ index: 0, previous: -1 })
   const [paused, setPaused] = useState(false)
@@ -117,8 +124,12 @@ export function HomeCarousel() {
         <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>
       </button>}
       <div className="diapo-fleches">
-        <button type="button" aria-label="Image précédente" onClick={() => advance(-1)}>←</button>
-        <button type="button" aria-label="Image suivante" onClick={() => advance(1)}>→</button>
+        <button type="button" aria-label="Image précédente" onClick={() => advance(-1)}>
+          <FlecheDiaporama precedente />
+        </button>
+        <button type="button" aria-label="Image suivante" onClick={() => advance(1)}>
+          <FlecheDiaporama />
+        </button>
       </div>
     </div>
     <EtiquetteImageTemporaire />
