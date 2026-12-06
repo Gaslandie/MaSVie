@@ -12,7 +12,9 @@ Le 6 décembre 2026, la liste de projets d’Action contre la Faim et la fiche I
 
 Pour « Actualités », les articles mis en avant par Action contre la Faim et le compte rendu de Solthis à Conakry ont été consultés le 6 décembre 2026. MaSVie reprend la mise en avant d’une nouvelle et les repères de date et de lieu qui permettent de situer un récit. [À la une, Action contre la Faim](https://www.actioncontrelafaim.org/actualites/a-la-une/) · [Compte rendu de Solthis](https://solthis.org/fr/sante-afrique-actu/cloture-projet-ruche/)
 
-Le 6 décembre 2026, la page de contact de Solthis et les conseils de validation du W3C ont servi à situer le siège et à relier chaque erreur au champ concerné. Le plan local de Kagbelen Plateau a été dessiné à partir des routes et du centre du quartier dans OpenStreetMap. La carte Google Maps se charge à la demande. [Contact de Solthis](https://solthis.org/fr/lecontact/) · [Validation des formulaires, W3C](https://www.w3.org/WAI/tutorials/forms/validation/) · [Quartier sur OpenStreetMap](https://www.openstreetmap.org/node/8887918108) · [Données cartographiques et licence](https://www.openstreetmap.org/copyright)
+Le 6 décembre 2026, la page de contact de Solthis et les conseils de validation du W3C ont servi à situer le siège et à relier chaque erreur au champ concerné. Google Maps se charge à la demande, au niveau du quartier. [Contact de Solthis](https://solthis.org/fr/lecontact/) · [Validation des formulaires, W3C](https://www.w3.org/WAI/tutorials/forms/validation/)
+
+Les adresses e-mail et les numéros de téléphone proviennent de la section 17 de la présentation de MaSVie. Les liens ouvrent la messagerie ou l’application d’appel du visiteur, avec l’indicatif international pour les numéros. Ces formats ont été vérifiés le 6 décembre 2026. [Liens de contact, MDN](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/a) · [Format des liens téléphoniques, RFC 3966](https://www.rfc-editor.org/rfc/rfc3966)
 
 [Voir le site sur GitHub Pages](https://gaslandie.github.io/MaSVie/)
 
@@ -37,7 +39,7 @@ Ouvrir l’adresse locale affichée dans le terminal. La maquette fonctionne san
 | `/?rubrique=vision`, `mission`, `devise`, `valeurs-fondamentales` | Les quatre rubriques de présentation accessibles depuis « Qui sommes-nous ? » |
 | `/?rubrique=projets` | Une action à découvrir, les fiches de terrain et le contact pour les projets. Les actions documentées sont regroupées dans `src/content/projets.ts`. |
 | `/?rubrique=actualites` | À la une, dernières actualités et modèle d’article. Les publications validées dans `src/content/actualites.ts` alimentent aussi l’accueil. Chaque article s’ouvre et se partage avec `?rubrique=actualites&article=identifiant`. |
-| `/?rubrique=contact` | Formulaire de démonstration pour les questions et les partenariats, adresse du siège, plan du quartier et carte interactive. Les saisies sont vérifiées dans le navigateur. |
+| `/?rubrique=contact` | E-mails et téléphones de MaSVie, formulaire de démonstration, adresse du siège et accès à Google Maps. Les saisies du formulaire sont vérifiées dans le navigateur. |
 | `/styles` | Couleurs, typographie et composants |
 | `/maquettes` | Comparatif des navigations et pieds de page |
 | `/maquettes/accueil` | Cinq compositions antérieures de l’accueil |

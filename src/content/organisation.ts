@@ -2,7 +2,7 @@
 const anneeCreation = 2020
 const siege = {
   quartier: 'Kagbelen Plateau', commune: 'Kagbelen', ville: 'Conakry', pays: 'République de Guinée',
-  // Centre du quartier, d’après le nœud OpenStreetMap 8887918108.
+  // Centre du quartier pour Google Maps. L’entrée du siège reste à préciser.
   centreQuartier: '9.7256386,-13.5018969',
 }
 
@@ -46,6 +46,11 @@ export const organisation = {
   logo: import.meta.env.BASE_URL + 'logo-masvie.jpg',
   anneeCreation,
   siege,
+  // Présentation de MaSVie, § 17. Les numéros sont donnés pour l’ONG.
+  coordonnees: {
+    courriels: ['djeinaboukonkola@gmail.com', 'saliou.diallo.oury@gmail.com'],
+    telephones: ['+224 628 991 669', '+224 624 808 002'],
+  },
   devise: 'Hygiène – Éducation – Humanisme – Développement',
   presentation: `Ma Santé Ma Vie, en abrégé « MaSVie », est une organisation non gouvernementale guinéenne créée en ${anneeCreation}. Elle œuvre pour l’amélioration des conditions de vie des populations à travers des actions dans les domaines de l’éducation, de la santé, de l’hygiène, de la protection de l’environnement, de l’assistance sociale et du développement communautaire.`,
   // Présentation de MaSVie, sections 4 et 5.

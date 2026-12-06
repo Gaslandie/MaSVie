@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ActionLink, Button, Heading } from '../components/ui'
 import { domainesIntervention, organisation as ong } from '../content/organisation'
+import { rubriqueHref } from '../routes'
 
 const couleurs = [
   ['Bleu MaSVie', '--bleu'], ['Bleu ciel', '--ciel'], ['Vert feuille', '--vert'], ['Encre', '--encre'],
@@ -26,7 +27,7 @@ export function StyleBoard() {
       <section id="interactions"><Heading level={2} role="section">Interactions</Heading><p>Liens de démonstration vers les exemples de cette planche.</p>
         <div className="liens"><ActionLink href="#actions">{ong.actions}</ActionLink><a href="#contact">{ong.contact}</a></div>
         <div id="actions"><Heading level={3} role="subsection">Projets et actions</Heading><Button expanded={details} controls="domaines" onClick={()=>setDetails(!details)}>{details ? 'Masquer les domaines' : 'Voir les domaines d’intervention'}</Button><ul id="domaines" hidden={!details}>{domainesIntervention.map(d=><li key={d.id}>{d.titre}</li>)}</ul></div>
-        <div id="contact"><Heading level={3} role="subsection">Contact et partenariats</Heading><p>Emplacement prévu pour les coordonnées validées par MaSVie.</p></div></section>
+        <div id="contact"><Heading level={3} role="subsection">Contact et partenariats</Heading><p><a href={rubriqueHref('contact') + '#titre-coordonnees'}>Voir les coordonnées de MaSVie</a></p></div></section>
     </main>
   </>
 }

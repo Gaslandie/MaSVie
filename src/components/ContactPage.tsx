@@ -1,12 +1,11 @@
 import { useState, type FormEvent } from 'react'
-import carteQuartier from '../assets/carte-kagbelen.webp'
 import { organisation } from '../content/organisation'
 import { Pending } from './Pending'
 import { RubriqueHero } from './RubriqueHero'
 import { Heading } from './ui'
 import '../styles/contact.css'
 
-const { siege } = organisation
+const { siege, coordonnees } = organisation
 const vueQuartier = 'https://www.google.com/maps/@?' + new URLSearchParams({
   api: '1', map_action: 'map', center: siege.centreQuartier, zoom: '15',
 })
@@ -17,20 +16,14 @@ const carteInteractive = 'https://maps.google.com/maps?' + new URLSearchParams({
 function CarteQuartier() {
   const [ouverte, setOuverte] = useState(false)
   return <div className="contact-carte">
-    <div id="carte-quartier">
-      {ouverte
-        ? <iframe title={'Carte Google Maps du quartier de ' + siege.quartier}
-            src={carteInteractive} referrerPolicy="no-referrer"
-            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />
-        : <figure>
-            <img src={carteQuartier} width="900" height="550" loading="lazy"
-              alt={'Plan du quartier de ' + siege.quartier + ', dans la commune de ' + siege.commune + '.'} />
-            <figcaption>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">les contributeurs OpenStreetMap<span className="lecteur-seul"> (nouvel onglet)</span></a></figcaption>
-          </figure>}
-    </div>
     <button type="button" aria-controls="carte-quartier" aria-expanded={ouverte} onClick={() => setOuverte(!ouverte)}>
-      {ouverte ? 'Revenir au plan du quartier' : 'Afficher la carte interactive Google Maps'}
+      {ouverte ? 'Masquer Google Maps' : 'Afficher Google Maps'}
     </button>
+    <div id="carte-quartier" hidden={!ouverte}>
+      {ouverte && <iframe title={'Carte Google Maps du quartier de ' + siege.quartier}
+        src={carteInteractive} referrerPolicy="no-referrer"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />}
+    </div>
     <a className="site-lien" href={vueQuartier} target="_blank" rel="noopener noreferrer">
       Ouvrir dans Google Maps <span className="lecteur-seul">(nouvel onglet)</span><span aria-hidden="true">↗</span>
     </a>
@@ -70,7 +63,7 @@ function FormulaireContact() {
     }
   }
 
-  return <form className="contact-formulaire" method="post" noValidate onSubmit={verifier} onChange={reprendre}>
+  return <form className="contact-formulaire" aria-labelledby="titre-formulaire" method="post" noValidate onSubmit={verifier} onChange={reprendre}>
     <p className="contact-note" id="contact-mode">Formulaire de démonstration. Votre message reste dans ce navigateur.</p>
     <div className="contact-champ">
       <label htmlFor="contact-motif">Votre demande</label>
@@ -110,15 +103,30 @@ export function ContactPage() {
     <div className="site-largeur contact-disposition">
       <section aria-labelledby="titre-coordonnees" data-apparition="">
         <Heading level={2} role="section" id="titre-coordonnees">Contacter MaSVie</Heading>
+        <dl className="contact-direct">
+          <div>
+            <dt>Par e-mail</dt>
+            {coordonnees.courriels.map(courriel =>
+              <dd key={courriel}><a href={'mailto:' + courriel}>{courriel}</a></dd>
+            )}
+          </div>
+          <div>
+            <dt>Par téléphone</dt>
+            {coordonnees.telephones.map(numero =>
+              <dd key={numero}><a href={'tel:' + numero.replaceAll(' ', '')}>{numero}</a></dd>
+            )}
+          </div>
+        </dl>
+        <Heading level={3} role="subsection" id="titre-formulaire">Formulaire de contact</Heading>
         <FormulaireContact />
       </section>
       <aside className="contact-siege" aria-labelledby="titre-siege" data-apparition="">
         <Heading level={2} role="subsection" id="titre-siege">Siège de l’ONG</Heading>
         <address>{siege.quartier}, commune de {siege.commune}<br />{siege.ville}, {siege.pays}</address>
         <CarteQuartier />
-        <div className="contact-coordonnees">
-          <Heading level={3} role="subsection" id="titre-partenariats">Coordonnées et partenariats</Heading>
-          <Pending subject="L’adresse e-mail, le téléphone et la personne à contacter pour un partenariat." />
+        <div className="contact-partenariats">
+          <Heading level={3} role="subsection" id="titre-partenariats">Partenariats</Heading>
+          <Pending subject="La personne à contacter pour un partenariat." />
           <a className="site-lien" href={import.meta.env.BASE_URL + '#questions-frequentes'}>Questions fréquentes <span aria-hidden="true">→</span></a>
         </div>
       </aside>
