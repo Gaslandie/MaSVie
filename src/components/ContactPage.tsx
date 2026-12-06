@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react'
 import { organisation } from '../content/organisation'
-import { Pending } from './Pending'
 import { RubriqueHero } from './RubriqueHero'
 import { Heading } from './ui'
 import '../styles/contact.css'
@@ -101,32 +100,30 @@ export function ContactPage() {
   return <article className="rubrique-contact">
     <RubriqueHero id="contact" introduction="Une question sur les actions de MaSVie, une proposition de partenariat ou une visite au siège de l’ONG&nbsp;?" />
     <div className="site-largeur contact-disposition">
-      <section aria-labelledby="titre-coordonnees" data-apparition="">
-        <Heading level={2} role="section" id="titre-coordonnees">Contacter MaSVie</Heading>
-        <dl className="contact-direct">
-          <div>
-            <dt>Par e-mail</dt>
-            {coordonnees.courriels.map(courriel =>
-              <dd key={courriel}><a href={'mailto:' + courriel}>{courriel}</a></dd>
-            )}
-          </div>
-          <div>
-            <dt>Par téléphone</dt>
-            {coordonnees.telephones.map(numero =>
-              <dd key={numero}><a href={'tel:' + numero.replaceAll(' ', '')}>{numero}</a></dd>
-            )}
-          </div>
-        </dl>
-        <Heading level={3} role="subsection" id="titre-formulaire">Formulaire de contact</Heading>
+      <section data-apparition="">
+        <Heading level={2} role="section" id="titre-formulaire">Contacter MaSVie</Heading>
         <FormulaireContact />
       </section>
       <aside className="contact-siege" aria-labelledby="titre-siege" data-apparition="">
         <Heading level={2} role="subsection" id="titre-siege">Siège de l’ONG</Heading>
         <address>{siege.quartier}, commune de {siege.commune}<br />{siege.ville}, {siege.pays}</address>
         <CarteQuartier />
-        <div className="contact-partenariats">
+        <div className="contact-partenariats" id="titre-coordonnees">
           <Heading level={3} role="subsection" id="titre-partenariats">Partenariats</Heading>
-          <Pending subject="La personne à contacter pour un partenariat." />
+          <dl className="contact-direct">
+            <div>
+              <dt>Par e-mail</dt>
+              {coordonnees.courriels.map(courriel =>
+                <dd key={courriel}><a href={'mailto:' + courriel}>{courriel}</a></dd>
+              )}
+            </div>
+            <div>
+              <dt>Par téléphone</dt>
+              {coordonnees.telephones.map(numero =>
+                <dd key={numero}><a href={'tel:' + numero.replaceAll(' ', '')}>{numero}</a></dd>
+              )}
+            </div>
+          </dl>
           <a className="site-lien" href={import.meta.env.BASE_URL + '#questions-frequentes'}>Questions fréquentes <span aria-hidden="true">→</span></a>
         </div>
       </aside>
