@@ -1,6 +1,7 @@
 import { domainesIntervention, organisation, questionsFrequentes } from '../content/organisation'
-import { presentationRubriques, rubriqueHref } from '../routes'
-import { ActionLink, Heading } from './ui'
+import { actualiteALaUne, uneAFournir } from '../content/actualites'
+import { actualiteHref, presentationRubriques, rubriqueHref } from '../routes'
+import { ActionLink, DateEnFrancais, Heading } from './ui'
 import { HomeCarousel } from './HomeCarousel'
 import { FaqQuestion } from './FaqQuestion'
 import { EtiquetteImageTemporaire, InterventionPhoto } from './InterventionPhoto'
@@ -60,7 +61,10 @@ export function HomePage() {
           </article>
           <article id="actualites-accueil">
             <Heading level={3} role="subsection">Actualités</Heading>
-            <Pending subject="Action à la une · Titre, localité, date et récit de terrain" />
+            {actualiteALaUne ? <>
+              <p><DateEnFrancais date={actualiteALaUne.date} /></p>
+              <a href={actualiteHref(actualiteALaUne.id)}>{actualiteALaUne.titre}</a>
+            </> : <Pending subject={uneAFournir} />}
             <ActionLink href={rubriqueHref('actualites')}>Toutes les actualités</ActionLink>
           </article>
           <article>

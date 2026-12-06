@@ -1,5 +1,15 @@
 import type { ReactNode } from 'react'
 
+export function DateEnFrancais({ date }: { date: string }) {
+  const [annee, mois, jour] = date.split('-')
+  const libelle = mois
+    ? new Date(Date.UTC(Number(annee), Number(mois) - 1, Number(jour ?? 1))).toLocaleDateString('fr', {
+        timeZone: 'UTC', year: 'numeric', month: 'long', day: jour ? 'numeric' : undefined,
+      })
+    : annee
+  return <time dateTime={date}>{libelle}</time>
+}
+
 type TitleRole = 'page' | 'section' | 'subsection'
 export function Heading({ level, role, id, children }: {level: 1 | 2 | 3, role: TitleRole, id?: string, children: ReactNode}) {
   const Tag = ('h' + level) as 'h1' | 'h2' | 'h3'

@@ -1,0 +1,52 @@
+.contact-disposition {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 2.5rem clamp(2rem, 5.5vw, 6rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.contact-disposition section {padding: 0; border: 0}
+.contact-disposition .heading {color: var(--site-primaire)}
+.contact-formulaire {display: grid; gap: 1.35rem; margin-top: 1.5rem}
+.contact-formulaire .contact-note {
+  margin: 0;
+  padding: .7rem 1rem;
+  border-inline-start: .24rem solid var(--texte-a-fournir);
+  background: var(--fond-a-fournir);
+  color: var(--texte-a-fournir);
+  font-size: 1rem;
+}
+.contact-identite {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem}
+.contact-champ {display: flex; flex-direction: column; align-items: stretch; gap: .4rem; min-width: 0}
+.contact-champ label {font-weight: 600}
+.contact-champ label span, .contact-aide {color: var(--site-texte-secondaire); font-size: var(--petit); font-weight: 400}
+.contact-champ :is(input, select, textarea) {
+  display: block; width: 100%; min-width: 0; min-height: var(--cible-interactive);
+  padding: .65rem .8rem; border: 1px solid var(--site-texte-secondaire); border-radius: .25rem;
+  background: var(--papier); color: var(--encre); font: inherit; line-height: 1.45;
+}
+.contact-champ select {padding-inline-end: 1.7rem}
+.contact-champ textarea {resize: vertical}
+.contact-champ [aria-invalid="true"] {border: 2px solid var(--couleur-erreur)}
+.contact-champ .contact-erreur {margin: 0; color: var(--couleur-erreur); font-size: 1rem; font-weight: 550}
+.contact-aide, .contact-retour {margin: 0}
+.contact-retour:not(:empty) {padding: .75rem 1rem; background: var(--feuille-pale); color: var(--foret)}
+.contact-retour:empty {margin-top: -1.35rem}
+.contact-siege {padding: clamp(1.2rem, 2.6vw, 2.35rem); background: var(--site-fond-doux); border-top: .2rem solid var(--site-primaire)}
+.contact-siege address {margin: .75rem 0 1.1rem; font-style: normal}
+.contact-carte figure {margin: 0}
+.contact-carte img, .contact-carte iframe {
+  display: block; border: 0; width: 100%; height: auto; aspect-ratio: 900 / 550; border-radius: .25rem;
+}
+.contact-carte iframe {min-height: 16rem}
+.contact-carte figcaption {margin-top: .3rem; font-size: .85rem; color: var(--site-texte-secondaire)}
+.contact-carte button {margin-top: .8rem; border-radius: .25rem; font-size: 1rem; text-align: start}
+.contact-carte .site-lien {display: flex; width: fit-content}
+.contact-coordonnees {margin-top: 1.3rem; padding-top: 1.3rem; border-top: 1px solid var(--site-trait)}
+.contact-coordonnees .site-lien {margin-top: .65rem}
+@media (max-width: 54rem) {
+  .contact-disposition {grid-template-columns: minmax(0, 1fr)}
+}
+@media (max-width: 36rem) {
+  .contact-identite {grid-template-columns: minmax(0, 1fr)}
+}

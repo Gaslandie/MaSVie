@@ -25,3 +25,5 @@ export const photosTerrain = {
 } as const
 
 export type PhotoTerrain = keyof typeof photosTerrain
+
+export type PhotoLegendee = { image: PhotoTerrain; legende: string }

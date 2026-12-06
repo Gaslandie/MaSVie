@@ -13,6 +13,7 @@
   --couleur-action: var(--bleu);
   --couleur-sur-action: var(--papier);
   --couleur-focus: #964410;
+  --couleur-erreur: #862e25;
   --fond-survol-menu: color-mix(in srgb, currentColor 10%, transparent);
   --texte-a-fournir: #642781;
   --fond-a-fournir: #f3e6fa;

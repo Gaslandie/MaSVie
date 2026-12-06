@@ -1,6 +1,10 @@
 // Présentation de l’ONG, sections 2 et 17.
 const anneeCreation = 2020
-const siege = { quartier: 'Kagbelen Plateau', ville: 'Conakry', pays: 'République de Guinée' }
+const siege = {
+  quartier: 'Kagbelen Plateau', commune: 'Kagbelen', ville: 'Conakry', pays: 'République de Guinée',
+  // Centre du quartier, d’après le nœud OpenStreetMap 8887918108.
+  centreQuartier: '9.7256386,-13.5018969',
+}
 
 // Les cinq regroupements suivent le cahier des charges (§ 2).
 // Les priorités sont tirées de la présentation de MaSVie (§ 4, 6 et 7).

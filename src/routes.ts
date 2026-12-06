@@ -24,6 +24,10 @@ export function rubriqueHref(id: string) {
   return import.meta.env.BASE_URL + '?rubrique=' + id
 }
 
+export function actualiteHref(id: string) {
+  return rubriqueHref('actualites') + '&article=' + encodeURIComponent(id)
+}
+
 // Le chargement de la police peut encore déplacer les titres après le premier rendu.
 export function scrollToPageAnchor() {
   const hash = location.hash

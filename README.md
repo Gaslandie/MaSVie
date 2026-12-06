@@ -8,6 +8,12 @@ L’accueil est la référence visuelle de toutes les rubriques du site. Elles p
 
 Le 4 décembre 2026, la navigation de CC2II et la présentation des domaines d’Action contre la Faim ont servi à vérifier deux choix pour MaSVie. Le menu conserve le même ordre sur toutes les pages et chaque domaine possède un lien direct. [Navigation cohérente, W3C](https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html) · [Domaines d’expertise, Action contre la Faim](https://www.actioncontrelafaim.org/notre-expertise/)
 
+Le 6 décembre 2026, la liste de projets d’Action contre la Faim et la fiche IMPULSE de Solthis en Guinée ont servi de références pour « Projets et actions ». Chaque action documentée de MaSVie présente son lieu et sa période avant l’ouverture de la fiche qui détaille les publics et les activités. [Projets, Action contre la Faim](https://www.actioncontrelafaim.org/projet/) · [IMPULSE, Solthis](https://solthis.org/fr/projets-afrique/impulse/)
+
+Pour « Actualités », les articles mis en avant par Action contre la Faim et le compte rendu de Solthis à Conakry ont été consultés le 6 décembre 2026. MaSVie reprend la mise en avant d’une nouvelle et les repères de date et de lieu qui permettent de situer un récit. [À la une, Action contre la Faim](https://www.actioncontrelafaim.org/actualites/a-la-une/) · [Compte rendu de Solthis](https://solthis.org/fr/sante-afrique-actu/cloture-projet-ruche/)
+
+Le 6 décembre 2026, la page de contact de Solthis et les conseils de validation du W3C ont servi à situer le siège et à relier chaque erreur au champ concerné. Le plan local de Kagbelen Plateau a été dessiné à partir des routes et du centre du quartier dans OpenStreetMap. La carte Google Maps se charge à la demande. [Contact de Solthis](https://solthis.org/fr/lecontact/) · [Validation des formulaires, W3C](https://www.w3.org/WAI/tutorials/forms/validation/) · [Quartier sur OpenStreetMap](https://www.openstreetmap.org/node/8887918108) · [Données cartographiques et licence](https://www.openstreetmap.org/copyright)
+
 [Voir le site sur GitHub Pages](https://gaslandie.github.io/MaSVie/)
 
 ## Lancer la maquette
@@ -29,8 +35,9 @@ Ouvrir l’adresse locale affichée dans le terminal. La maquette fonctionne san
 | `/?rubrique=organisation` | Page « Qui sommes-nous ? » accessible depuis le menu et le pied de page |
 | `/?rubrique=domaines` | Les cinq domaines d’intervention, leurs objectifs et les informations de terrain à fournir par la cliente |
 | `/?rubrique=vision`, `mission`, `devise`, `valeurs-fondamentales` | Les quatre rubriques de présentation accessibles depuis « Qui sommes-nous ? » |
-| `/?rubrique=projets`, `actualites` | Les éléments attendus pour documenter les actions et publier les actualités |
-| `/?rubrique=contact` | Le siège de l’ONG, les coordonnées et les modalités de partenariat à fournir |
+| `/?rubrique=projets` | Une action à découvrir, les fiches de terrain et le contact pour les projets. Les actions documentées sont regroupées dans `src/content/projets.ts`. |
+| `/?rubrique=actualites` | À la une, dernières actualités et modèle d’article. Les publications validées dans `src/content/actualites.ts` alimentent aussi l’accueil. Chaque article s’ouvre et se partage avec `?rubrique=actualites&article=identifiant`. |
+| `/?rubrique=contact` | Formulaire de démonstration pour les questions et les partenariats, adresse du siège, plan du quartier et carte interactive. Les saisies sont vérifiées dans le navigateur. |
 | `/styles` | Couleurs, typographie et composants |
 | `/maquettes` | Comparatif des navigations et pieds de page |
 | `/maquettes/accueil` | Cinq compositions antérieures de l’accueil |

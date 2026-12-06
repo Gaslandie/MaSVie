@@ -1,0 +1,66 @@
+.rubrique-actualites .rubrique-chapeau {max-width: 68ch}
+.actu-une, .actu-archives {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border: 0;
+}
+.actu-manchette {
+  background: var(--site-fond-doux);
+  border-radius: .4rem;
+}
+.actu-manchette.avec-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+}
+.actu-manchette-texte {min-width: 0; padding: clamp(1.5rem, 3.5vw, 3.25rem)}
+.actu-manchette-texte .heading, .actu-archives .heading, .actu-projets .heading {color: var(--site-primaire)}
+.actu-manchette-texte .heading-subsection {font-weight: 550}
+.actu-manchette-texte .ap-pending {max-width: 40ch}
+.actu-manchette-texte .action {margin-top: 1.25rem}
+.actu-photo {position: relative; margin: 0; min-width: 0}
+.actu-photo img {display: block; width: 100%; height: auto}
+.actu-manchette .actu-photo img {aspect-ratio: 3 / 2; object-fit: cover; border-radius: .4rem}
+.actu-photo figcaption {font-size: var(--petit); color: var(--site-texte-secondaire)}
+.actu-manchette .actu-photo figcaption:not(:has(.interventions-etiquette)) {padding: .5rem 1rem}
+.actu-photo .interventions-etiquette {inset: auto auto .8rem .8rem}
+.actu-reperes {margin: .85rem 0; font-size: var(--petit); color: var(--site-texte-secondaire)}
+
+.actu-archives {border-top: 1px solid var(--site-trait)}
+.actu-archives .ap-pending {max-width: 55ch}
+.actu-archives ul {margin: 1.5rem 0 0; padding: 0; list-style: none}
+.actu-archives li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+  gap: .5rem 2.5rem;
+  align-items: baseline;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--site-trait);
+}
+.actu-archives li p {margin: .5rem 0 0}
+.actu-archives li .actu-reperes {margin: 0}
+.actu-archives li a {color: inherit}
+.actu-projets {padding-block: clamp(2rem, 4vw, 3.5rem); background: var(--site-fond-doux)}
+.actu-projets > div {display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem}
+
+.actu-lecture {max-width: 46rem; padding-block: clamp(2.25rem, 5vw, 4.5rem)}
+.actu-lecture > p {max-width: none; margin: 1.1rem 0}
+.actu-lecture .actu-reperes, .actu-lecture > .ap-pending {margin-top: 0}
+.actu-intro {font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.55}
+.actu-lecture .actu-photo {margin-block: 1.75rem}
+.actu-lecture .actu-photo figcaption {margin-top: .45rem}
+.actu-modele {margin: 1.5rem 0}
+.actu-modele > div {padding-block: 1rem; border-top: 1px solid var(--site-trait)}
+.actu-modele dt {color: var(--site-primaire); font-weight: 650}
+.actu-modele dd {margin: .35rem 0 0}
+.actu-retour {margin-top: 1.2rem}
+.actu-partage {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem;
+  margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--site-trait);
+}
+.actu-partage button {border-radius: .2rem; font-size: 1rem}
+.actu-partage label {display: grid; gap: .4rem; flex-basis: 100%}
+.actu-partage input {width: 100%; min-height: var(--cible-interactive); padding: .5rem; font: inherit; color: var(--encre)}
+@media (max-width: 52rem) {
+  .actu-manchette.avec-photo, .actu-archives li {grid-template-columns: minmax(0, 1fr)}
+  .actu-manchette-texte {padding: clamp(1.1rem, 4vw, 2rem)}
+}

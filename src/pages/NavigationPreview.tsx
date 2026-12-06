@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { organisation as ong } from '../content/organisation'
+import { lectureActualite } from '../content/actualites'
 import { Heading } from '../components/ui'
 import { SiteFooter } from '../components/SiteFooter'
 import { AboutPage, aboutPageOptions } from '../components/AboutPage'
@@ -47,9 +48,10 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const accueilHero = preview === 'hero' ? heroOptions[selection-1] : 'Reportage'
   const hero = isHome && preview !== 'navigation' ? accueilHero : null
   const withHomeSections = !preview || preview === 'sections' || preview === 'accueil'
+  const lecture = publicSite && current[0] === 'actualites' ? lectureActualite(params) : undefined
   const pageTitle = comparatif
     ? `${current[1]} · Maquette ${comparatif.choix[selection-1]} · ${ong.nom}`
-    : `${current[1]} · ${ong.nom}`
+    : `${lecture?.titre ?? current[1]} · ${ong.nom}`
   const [open, setOpen] = useState(false)
   const main = useSectionReveal(pageTitle, preview !== 'sections')
   const trigger = useRef<HTMLButtonElement>(null)
@@ -123,7 +125,7 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
       </nav>
     </header>
     <main ref={main} className={publicSite ? 'contenu-public ' + (isHome ? 'accueil-contenu' : 'rubrique-contenu') : isDomain ? 'interventions' : isAbout ? 'about-page' : hero ? 'hero-stage' : isHome ? 'mock-body' : 'page-en-construction'} id="contenu" tabIndex={-1}>
-      {publicSite ? <PagePublique id={current[0]} /> : isDomain ? <DomainPage /> : isAbout ? <AboutPage variant={aboutVariant} /> : hero ? <>
+      {publicSite ? <PagePublique id={current[0]} lecture={lecture} /> : isDomain ? <DomainPage /> : isAbout ? <AboutPage variant={aboutVariant} /> : hero ? <>
         <HomeHero variant={hero} actionsHref={url('projets')} contactHref={url('contact')} />
         {withHomeSections && <HomeSections
           previewVariant={preview === 'sections' ? sectionOptions[selection-1] : undefined}
