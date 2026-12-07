@@ -18,3 +18,15 @@ export type ActionTerrain = {
 
 // Fiches validées par MaSVie et photographies autorisées pour l’action concernée.
 export const actionsTerrain: readonly ActionTerrain[] = []
+
+export const perspectives = [
+  'Renforcer sa présence dans les régions et préfectures de la Guinée ;',
+  'Développer des programmes intégrés d’éducation, de santé et d’environnement ;',
+  'Accroître l’accès des communautés à l’information et aux services sociaux de base ;',
+  'Renforcer les capacités de son personnel et de ses bénévoles ;',
+  'Développer des partenariats techniques et financiers durables ;',
+  'Mettre en place des antennes locales opérationnelles ;',
+  'Améliorer ses mécanismes de suivi, d’évaluation et de redevabilité ;',
+  'Promouvoir davantage la participation des femmes et des jeunes ;',
+  'Contribuer à la réalisation des Objectifs de développement durable.',
+]

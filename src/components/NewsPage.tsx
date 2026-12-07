@@ -122,7 +122,7 @@ export function NewsPage({ lecture }: { lecture?: LectureActualite }) {
     </section>}
     <aside className="actu-projets" aria-labelledby="titre-suite" data-apparition="">
       <div className="site-largeur">
-        <Heading level={2} role="subsection" id="titre-suite">Projets et actions</Heading>
+        <Heading level={2} role="section" id="titre-suite">Projets et actions</Heading>
         <ActionLink href={rubriqueHref('projets')}>Découvrir nos projets et actions</ActionLink>
       </div>
     </aside>

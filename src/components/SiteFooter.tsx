@@ -24,7 +24,7 @@ export function SiteFooter({ showDomains = false }: {showDomains?: boolean}) {
       <div className="footer-rubriques">
         <nav aria-label="Notre organisation"><strong>Notre organisation</strong>
           <a href={rubriqueHref('organisation')}>Qui sommes-nous ?</a>
-          {presentationRubriques.map(([id, titre]) => <a key={id} href={rubriqueHref(id)}>{titre}</a>)}
+          {presentationRubriques.map(([id, titre]) => <a key={id} href={rubriqueHref('organisation') + '#' + id}>{titre}</a>)}
         </nav>
         {showDomains && <nav aria-label="Nos domaines d’intervention"><strong>Nos domaines d’intervention</strong>
           {domainesIntervention.map(d => <a key={d.id} href={rubriqueHref('domaines') + '#' + d.id}>{d.titre}</a>)}
@@ -35,7 +35,7 @@ export function SiteFooter({ showDomains = false }: {showDomains?: boolean}) {
           <a href={rubriqueHref('actualites')}>Actualités</a>
         </nav>
         <nav aria-label="Contact et partenariats"><strong>Contact et partenariats</strong>
-          <a href={rubriqueHref('contact')}>Nous supporter</a>
+          <a href={rubriqueHref('contact') + '#titre-partenariats'}>Nous supporter</a>
           <a href={import.meta.env.BASE_URL + '#questions-frequentes'}>Questions fréquentes</a>
         </nav>
       </div>

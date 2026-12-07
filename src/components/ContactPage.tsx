@@ -105,22 +105,27 @@ export function ContactPage() {
         <FormulaireContact />
       </section>
       <aside className="contact-siege" aria-labelledby="titre-siege" data-apparition="">
-        <Heading level={2} role="subsection" id="titre-siege">Siège de l’ONG</Heading>
-        <address>{siege.quartier}, commune de {siege.commune}<br />{siege.ville}, {siege.pays}</address>
+        <Heading level={2} role="section" id="titre-siege">Siège social</Heading>
+        <address>Quartier {siege.quartier}, commune de {siege.commune},<br />{siege.ville}, {siege.pays}</address>
         <CarteQuartier />
+        <dl className="contact-direct">
+          <div><dt>Zone d’intervention</dt><dd>{coordonnees.zoneIntervention}</dd></div>
+          <div><dt>Bénéficiaires</dt><dd>{coordonnees.beneficiaires}</dd></div>
+          <div><dt>Représentation légale</dt><dd>{coordonnees.representationLegale}</dd></div>
+        </dl>
         <div className="contact-partenariats" id="titre-coordonnees">
           <Heading level={3} role="subsection" id="titre-partenariats">Partenariats</Heading>
           <dl className="contact-direct">
             <div>
-              <dt>Par e-mail</dt>
+              <dt>Courriels</dt>
               {coordonnees.courriels.map(courriel =>
                 <dd key={courriel}><a href={'mailto:' + courriel}>{courriel}</a></dd>
               )}
             </div>
             <div>
-              <dt>Par téléphone</dt>
-              {coordonnees.telephones.map(numero =>
-                <dd key={numero}><a href={'tel:' + numero.replaceAll(' ', '')}>{numero}</a></dd>
+              <dt>Téléphone</dt>
+              {coordonnees.telephones.map(({ libelle, lien }) =>
+                <dd key={lien}><a href={lien}>{libelle}</a></dd>
               )}
             </div>
           </dl>

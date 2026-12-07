@@ -12,12 +12,10 @@ export const presentationRubriques = [
   ['valeurs-fondamentales', 'Valeurs fondamentales'],
 ] as const
 
-export const pagesPubliques = [...rubriques, ...presentationRubriques] as const
-export type RubriqueId = typeof pagesPubliques[number][0]
-export type RepereId = typeof presentationRubriques[number][0]
+export type RubriqueId = typeof rubriques[number][0]
 
 export function titreRubrique(id: RubriqueId) {
-  return pagesPubliques.find(([key]) => key === id)![1]
+  return rubriques.find(([key]) => key === id)![1]
 }
 
 export function rubriqueHref(id: string) {

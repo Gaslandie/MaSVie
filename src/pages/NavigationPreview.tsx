@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { organisation as ong } from '../content/organisation'
 import { lectureActualite } from '../content/actualites'
@@ -11,7 +11,7 @@ import { PagePublique } from '../components/RubriquePages'
 import { SiteNavigation } from '../components/SiteNavigation'
 import { HomeSections, sectionOptions } from '../components/HomeSections'
 import { PreviewChooser, previewNumber } from '../components/PreviewChooser'
-import { pagesPubliques, rubriques, rubriqueHref, scrollToPageAnchor } from '../routes'
+import { rubriques, rubriqueHref, scrollToPageAnchor } from '../routes'
 import { useSectionReveal } from '../hooks/useSectionReveal'
 import '../styles/navigation.css'
 
@@ -39,7 +39,7 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const selection = comparatif ? previewNumber(params, comparatif.choix) : 1
   const version = preview === 'navigation' ? selection : 1
   const rubrique = preview === 'presentation' ? 'organisation' : params.get('rubrique')
-  const current = pagesPubliques.find(([id]) => id === rubrique) ?? rubriques[0]
+  const current = rubriques.find(([id]) => id === rubrique) ?? rubriques[0]
   const isHome = current[0] === 'accueil'
   const publicSite = !preview
   const isDomain = current[0] === 'domaines'
@@ -58,8 +58,19 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const navigation = useRef<HTMLElement>(null)
   useEffect(() => {
     document.title = pageTitle
-    scrollToPageAnchor()
   }, [pageTitle])
+  useEffect(scrollToPageAnchor, [])
+
+  const previousSearch = useRef(search)
+  useLayoutEffect(() => {
+    if (previousSearch.current === search) return
+    previousSearch.current = search
+    if (!publicSite || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+    const animation = main.current?.animate?.([{ opacity: .35 }, { opacity: 1 }], {
+      duration: 200, easing: 'ease-out',
+    })
+    return () => animation?.cancel()
+  }, [main, publicSite, search])
 
   useEffect(() => {
     if (!open) return
@@ -74,17 +85,23 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   }, [open])
   useEffect(() => {
     function restoreLocation() {
-      setSearch(location.search)
-      setOpen(false)
+      // Le contenu doit être en place quand le navigateur restaure le défilement.
+      flushSync(() => {
+        setSearch(location.search)
+        setOpen(false)
+      })
     }
     window.addEventListener('popstate', restoreLocation)
     return () => window.removeEventListener('popstate', restoreLocation)
   }, [])
 
-  function selectMobileLink(event: ReactMouseEvent<HTMLElement>) {
-    const link = event.target instanceof Element ? event.target.closest('a') : null
-    if (!link || link.pathname !== location.pathname || !open || version !== 1 || !trigger.current?.offsetWidth ||
-        event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+  function selectLink(event: ReactMouseEvent<HTMLElement>) {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+    if (!publicSite && (!open || version !== 1 || !trigger.current?.offsetWidth)) return
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self') || link.origin !== location.origin) return
+    if (link.pathname.replace(/\/index\.html$/, '/') !== location.pathname.replace(/\/index\.html$/, '/')) return
+    if (!open && link.hash && link.search === location.search) return
 
     event.preventDefault()
     if (link.href !== location.href) history.pushState(null, '', link.href)
@@ -93,10 +110,13 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
       setOpen(false)
     })
     const target = link.hash ? document.getElementById(link.hash.slice(1)) : null
-    const focusTarget = target?.hasAttribute('tabindex') ? target : main.current
-    focusTarget?.focus({ preventScroll: true })
-    if (link.hash) scrollToPageAnchor()
-    else window.scrollTo(0, 0)
+    if (target && target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.tabIndex = -1
+    const destination = target ?? main.current
+    destination?.focus({ preventScroll: true })
+    if (target) {
+      target.scrollIntoView()
+      scrollToPageAnchor()
+    } else window.scrollTo(0, 0)
   }
   const url = (id: string) => preview && preview !== 'presentation' && preview !== 'accueil' ? '?v=' + selection + '&rubrique=' + id : rubriqueHref(id)
   function links(placement: 'header' | 'footer') {
@@ -108,7 +128,7 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
     id={publicSite ? 'haut' : undefined} tabIndex={publicSite ? -1 : undefined}>
     <a className="skip" href="#contenu">Aller au contenu</a>
     {comparatif && <PreviewChooser title={comparatif.titre} options={comparatif.choix} selected={selection} anchor={comparatif.ancre} />}
-    <div className="site-sample">
+    <div className="site-sample" onClick={publicSite ? selectLink : undefined}>
     <header id={publicSite ? undefined : 'haut'} tabIndex={-1} className="mock-head" onKeyDown={event=>{
       if(event.key === 'Escape' && open){setOpen(false);trigger.current?.focus()}
     }}>
@@ -120,8 +140,8 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
       <button type="button" className="toggle" ref={trigger} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-controls="navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>
         <span className="menu-icone" aria-hidden="true"><span /></span>
       </button>
-      <nav ref={navigation} onClick={selectMobileLink} id="navigation" aria-label="Rubriques" className={open?'opened':''}>
-        {publicSite ? <SiteNavigation current={current[0]} key={open ? 'ouvert' : 'ferme'} /> : links('header')}
+      <nav ref={navigation} onClick={publicSite ? undefined : selectLink} id="navigation" aria-label="Rubriques" className={open?'opened':''}>
+        {publicSite ? <SiteNavigation current={current[0]} /> : links('header')}
       </nav>
     </header>
     <main ref={main} className={publicSite ? 'contenu-public ' + (isHome ? 'accueil-contenu' : 'rubrique-contenu') : isDomain ? 'interventions' : isAbout ? 'about-page' : hero ? 'hero-stage' : isHome ? 'mock-body' : 'page-en-construction'} id="contenu" tabIndex={-1}>

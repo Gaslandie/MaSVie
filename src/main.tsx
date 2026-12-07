@@ -6,10 +6,16 @@ import './styles/board.css'
 import './styles/site.css'
 import { StyleBoard } from './pages/StyleBoard'
 import { NavigationPreview } from './pages/NavigationPreview'
-import { sitePages } from './routes'
+import { presentationRubriques, rubriqueHref, sitePages } from './routes'
 
 const path = location.pathname.slice(import.meta.env.BASE_URL.length)
 const page = sitePages.get(path.replace(/(^|\/)index\.html$/, '').replace(/\/$/, ''))
+if (!page) {
+  const rubrique = new URLSearchParams(location.search).get('rubrique')
+  if (presentationRubriques.some(([id]) => id === rubrique)) {
+    history.replaceState(history.state, '', rubriqueHref('organisation') + '#' + rubrique)
+  }
+}
 const root = createRoot(document.getElementById('root')!)
 function renderPage(content: ReactNode) {
   const screen = <>{content}<WelcomeNotice /></>

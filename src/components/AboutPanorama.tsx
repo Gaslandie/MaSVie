@@ -22,7 +22,7 @@ export function AboutPanorama({ children }: {children?: ReactNode}) {
       alt="Cinq personnes posent dans une rue. Quatre portent des gilets de visibilité et tiennent des seaux ou un sac." />
     <nav className="panorama-liens" aria-label="Présentation de MaSVie">
       {presentationRubriques.map(([id, titre]) =>
-        <a key={id} href={rubriqueHref(id)}>{titre}</a>
+        <a key={id} href={rubriqueHref('organisation') + '#' + id}>{titre}</a>
       )}
     </nav>
     {children}

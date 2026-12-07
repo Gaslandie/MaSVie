@@ -1,5 +1,5 @@
 import { photosTerrain, type PhotoLegendee } from '../content/photos-terrain'
-import { actionsTerrain, type ActionTerrain } from '../content/projets'
+import { actionsTerrain, perspectives, type ActionTerrain } from '../content/projets'
 import { rubriqueHref } from '../routes'
 import { EtiquetteImageTemporaire } from './InterventionPhoto'
 import { Pending } from './Pending'
@@ -89,6 +89,13 @@ export function ProjectsPage() {
         <a className="site-lien" href={rubriqueHref('domaines')}>Explorer les cinq domaines <span aria-hidden="true">→</span></a>
       </div>
     </section>}
+    <section id="perspectives" className="projets-perspectives" aria-labelledby="titre-perspectives" data-apparition="">
+      <div className="site-largeur">
+        <Heading level={2} role="section" id="titre-perspectives">Perspectives de développement</Heading>
+        <p>Dans les prochaines années, MaSVie ambitionne de&nbsp;:</p>
+        <ul role="list">{perspectives.map(ambition => <li key={ambition}>{ambition}</li>)}</ul>
+      </div>
+    </section>
     <section className="projets-contact" aria-labelledby="echanger-projet" data-apparition="">
       <div className="site-largeur">
         <div>

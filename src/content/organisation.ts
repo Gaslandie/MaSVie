@@ -41,6 +41,8 @@ export const domainesIntervention = [
   },
 ] as const
 
+const champsAction = 'Elle œuvre pour l’amélioration des conditions de vie des populations à travers des actions dans les domaines de l’éducation, de la santé, de l’hygiène, de la protection de l’environnement, de l’assistance sociale et du développement communautaire.'
+
 export const organisation = {
   nom: 'Ma Santé Ma Vie',
   logo: import.meta.env.BASE_URL + 'logo-masvie.jpg',
@@ -48,13 +50,65 @@ export const organisation = {
   siege,
   // Présentation de MaSVie, § 17. Les numéros sont donnés pour l’ONG.
   coordonnees: {
+    zoneIntervention: 'Territoire national, avec possibilité d’ouverture d’antennes à l’extérieur de la Guinée.',
+    beneficiaires: 'Populations guinéennes, notamment les enfants, les femmes, les personnes vulnérables et les communautés rurales.',
+    representationLegale: 'Mme Djeinabou Konkola Barry et M. Saliou Diallo',
     courriels: ['djeinaboukonkola@gmail.com', 'saliou.diallo.oury@gmail.com'],
-    telephones: ['+224 628 991 669', '+224 624 808 002'],
+    telephones: [
+      { libelle: '+224 628 991 669', lien: 'tel:+224628991669' },
+      { libelle: '624 80 80 02', lien: 'tel:+224624808002' },
+    ],
+  },
+  vision: {
+    introduction: 'La vision de MaSVie est de contribuer à l’émergence d’une Guinée dans laquelle toutes les populations, sans distinction d’origine sociale, de religion, d’ethnie, de sexe, d’âge ou de situation de handicap, bénéficient :',
+    objectifs: [
+      'D’un meilleur accès à la santé et à l’hygiène ;',
+      'D’une éducation et d’une formation de qualité ;',
+      'D’un environnement sain et durable ;',
+      'D’une protection sociale adaptée ;',
+      'D’un cadre de vie fondé sur la paix, la solidarité et la dignité humaine.',
+    ],
   },
   devise: 'Hygiène – Éducation – Humanisme – Développement',
-  presentation: `Ma Santé Ma Vie, en abrégé « MaSVie », est une organisation non gouvernementale guinéenne créée en ${anneeCreation}. Elle œuvre pour l’amélioration des conditions de vie des populations à travers des actions dans les domaines de l’éducation, de la santé, de l’hygiène, de la protection de l’environnement, de l’assistance sociale et du développement communautaire.`,
+  deviseDetails: [
+    { mot: 'Hygiène', extrait: 'Vulgariser les bonnes pratiques d’hygiène et de santé.' },
+    { mot: 'Éducation', extrait: 'Favoriser l’éducation, l’alphabétisation et la formation.' },
+    { mot: 'Humanisme', extrait: 'Respect de la dignité humaine.' },
+    { mot: 'Développement', extrait: 'Renforcer la participation des communautés au développement local.' },
+  ],
+  champsAction,
+  presentation: `Ma Santé Ma Vie, en abrégé « MaSVie », est une organisation non gouvernementale guinéenne créée en ${anneeCreation}. ${champsAction}`,
   // Présentation de MaSVie, sections 4 et 5.
   missionDetail: 'MaSVie conçoit des projets pour améliorer la santé et l’hygiène, favoriser l’éducation, protéger l’environnement et soutenir les personnes vulnérables. Elle encourage la paix, la participation des habitants et le développement durable en Guinée.',
+  objectifs: [
+    'Vulgariser les bonnes pratiques d’hygiène et de santé ;',
+    'Sensibiliser les populations sur la prévention des maladies ;',
+    'Apporter une assistance sociale et humanitaire aux personnes vulnérables ;',
+    'Soutenir les personnes handicapées et les personnes en situation difficile ;',
+    'Participer à la restauration des écosystèmes et aux activités de reboisement ;',
+    'Promouvoir la construction et l’utilisation des latrines en milieu rural ;',
+    'Rechercher et promouvoir des solutions adaptées aux problèmes sociaux, économiques et environnementaux ;',
+    'Renforcer la participation des communautés au développement local ;',
+    'Développer des partenariats avec les institutions publiques, les collectivités, les ONG et les organisations nationales et internationales ;',
+    'Contribuer à la promotion de la bonne gouvernance et de la redevabilité.',
+  ],
+  beneficiaires: [
+    'Aux enfants et aux jeunes ;',
+    'Aux femmes et aux filles ;',
+    'Aux personnes vivant avec un handicap ;',
+    'Aux personnes en situation de vulnérabilité ;',
+    'Aux communautés rurales et périurbaines ;',
+    'Aux collectivités locales et services déconcentrés de l’État.',
+  ],
+  approches: [
+    { nom: 'Communautaire', description: 'en associant les populations à l’identification des besoins et à la mise en œuvre des solutions ;' },
+    { nom: 'Participative', description: 'en favorisant l’implication des bénéficiaires et des acteurs locaux ;' },
+    { nom: 'Inclusive', description: 'en accordant une attention particulière aux femmes, aux enfants, aux personnes handicapées et aux groupes vulnérables ;' },
+    { nom: 'Préventive', description: 'notamment dans les domaines de la santé, de l’hygiène, de l’environnement et des conflits ;' },
+    { nom: 'Éducative', description: 'à travers la formation, l’information et la sensibilisation ;' },
+    { nom: 'Partenariale', description: 'par la collaboration avec les autorités, les collectivités, les ONG et les partenaires techniques et financiers ;' },
+    { nom: 'Durable', description: 'en recherchant des solutions adaptées aux réalités locales et susceptibles d’être maintenues par les communautés.' },
+  ],
   valeurs: ['Respect de la dignité humaine', 'Solidarité et entraide', 'Égalité et non-discrimination', 'Participation communautaire', 'Transparence et redevabilité', 'Engagement citoyen', 'Protection de l’environnement', 'Respect des droits humains', 'Professionnalisme et intégrité'],
   domaines: ['Éducation', 'Santé communautaire et hygiène', 'Protection de l’environnement et développement durable'],
   actions: 'Découvrir nos actions',

@@ -92,6 +92,8 @@
   --site-rayon-panneau: 1.25rem;
   --site-titre-page: clamp(2.25rem, 4.15vw, 4rem);
   --site-titre-section: clamp(2.125rem, 3.3vw, 3.25rem);
+  --site-corps: clamp(1rem, 1.2vw, 1.0625rem);
+  --site-interligne: 1.65;
   --site-sous-titre: clamp(1.5rem, 2vw, 1.75rem);
 }
 @media (max-width: 75rem) {

@@ -3,37 +3,26 @@
 .accueil-trois {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem}
 .accueil-tete {margin-bottom: clamp(2rem, 4.3vw, 3.75rem)}
 
-.accueil-diaporama {
-  position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; padding: 0;
+.accueil-hero {
+  position: relative; isolation: isolate; display: grid; padding: 0;
   min-height: clamp(40.625rem, calc(100svh - 9.0625rem), 56.25rem);
-  background: var(--encre); color: var(--papier); touch-action: pan-y pinch-zoom;
+  background: var(--encre); color: var(--papier);
 }
-.accueil-diapos-images {position: absolute; z-index: -1; inset: 0; overflow: hidden}
-.accueil-diapos-images img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover}
-.accueil-diapos-images [data-photo="0"] {object-position: 50% 72%}
-.accueil-diapos-images [data-photo="1"] {object-position: 50% 43%}
-.accueil-diapos-images [data-photo="3"] {object-position: 50% 48%}
-.accueil-diapo-contenu {align-self: center; padding-block: 3.15rem 1rem}
-.accueil-diapo-carte {width: min(100%, 50rem); padding: 2.375rem 2.75rem; background: var(--site-panneau); border-radius: var(--site-rayon-panneau); box-shadow: var(--site-ombre)}
-.accueil-diapo-carte .heading-page {font-size: clamp(2.125rem, 3.5vw, 3.625rem); font-weight: 300; line-height: 1.12; color: var(--papier); white-space: pre-line}
-.accueil-diapo-carte strong {display: block; max-width: 41rem; font-weight: 700; text-wrap: balance}
-.accueil-diapo-carte .action, .accueil-contact .action {background: var(--site-accent); color: var(--encre); margin-block-start: 1.625rem}
-.accueil-diapo-commandes {display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-bottom: 1.875rem}
-.diapo-fleches {grid-column: 2; display: flex; gap: 1.125rem}
-.accueil-diapo-commandes button {display: grid; place-items: center; width: 3.625rem; height: 3.625rem; min-height: var(--cible-interactive); padding: 0; border: 0; border-radius: 50%; background: var(--site-commande-photo); color: var(--papier); font-size: 1.875rem; font-weight: 400; line-height: 1}
-.accueil-diapo-commandes .diapo-lecture {width: var(--cible-interactive); height: var(--cible-interactive); justify-self: start; font-size: 1.1rem}
-.accueil-diaporama > .interventions-etiquette {inset: auto 3% .5rem auto; font-size: .78rem; border-radius: .15rem}
-.accueil-diaporama :focus-visible, .accueil-bandeau :focus-visible {outline-color: var(--papier)}
-@media (prefers-reduced-motion: no-preference) {
-  .diapo-entrante {animation: fondu-diaporama var(--transition-volet)}
-}
-@keyframes fondu-diaporama {from {opacity: 0} to {opacity: 1}}
-
+.accueil-hero-image {position: absolute; z-index: -1; inset: 0; overflow: hidden}
+.accueil-hero-image img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover}
+.accueil-hero-image img {object-position: 50% 72%}
+.accueil-hero-contenu {align-self: center; padding-block: 3.15rem}
+.accueil-hero-carte {width: min(100%, 50rem); padding: 2.375rem 2.75rem; background: var(--site-panneau); border-radius: var(--site-rayon-panneau); box-shadow: var(--site-ombre)}
+.accueil-hero-carte .heading-page {font-size: clamp(2.125rem, 3.5vw, 3.625rem); font-weight: 550; line-height: 1.12; color: var(--papier);}
+.accueil-hero-carte p {max-width: 60ch; margin: 1rem 0 0; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.6}
+.accueil-hero-carte .action, .accueil-contact .action {background: var(--site-accent); color: var(--encre); margin-block-start: 1.625rem}
+.accueil-hero > .interventions-etiquette {inset: auto 3% .5rem auto; font-size: .78rem; border-radius: .15rem}
+.accueil-hero :focus-visible, .accueil-bandeau :focus-visible {outline-color: var(--papier)}
 .accueil-bandeau {padding: 3.75rem 0 4rem; background: var(--site-primaire); color: var(--papier)}
 .accueil-bandeau .accueil-trois {gap: clamp(2rem, 3.4vw, 3rem)}
 .accueil-bandeau .accueil-trois > div {display: flex; flex-direction: column; align-items: start}
 .accueil-bandeau .site-surtitre {color: var(--site-accent-clair); margin-bottom: 1rem}
-.accueil-bandeau .heading {max-width: 22rem; min-height: 5.5rem; font-size: 1.55rem; line-height: 1.3}
+.accueil-bandeau .heading {max-width: 22rem; min-height: 5.5rem; color: var(--papier)}
 .accueil-bandeau .site-lien {color: var(--papier); margin-top: auto; padding-top: .8rem}
 .accueil-bandeau .site-lien span {color: var(--site-accent-clair)}
 
@@ -43,22 +32,37 @@
   content: ''; position: absolute; inset-inline: 0; height: var(--site-decoupe); pointer-events: none;
 }
 .accueil-presentation::after, .accueil-domaines::after {bottom: -1px; background: var(--papier); clip-path: polygon(0 100%, 100% 0, 100% 100%)}
-.accueil-presentation .accueil-introduction {margin: 1.8rem 0 1.3rem; font-size: clamp(1.125rem, 1.5vw, 1.25rem)}
-.accueil-presentation p:not(.site-surtitre), .accueil-vie article > p, .accueil-approche article > p, .accueil-domaine-texte p {color: var(--site-texte-secondaire)}
+.accueil-tete > p:not(.site-surtitre), .accueil-section .liste-valeurs, .accueil-devise dd, .accueil-contact .site-partage > div > p, .accueil-ancrage p:not(.site-surtitre, .ap-pending), .accueil-presentation p:not(.site-surtitre), .accueil-vie article > p, .accueil-approche article > p, .accueil-domaine-texte p {color: var(--site-texte-secondaire)}
 .accueil-reperes {gap: .3rem 1.25rem; margin-top: 1.85rem; padding-top: .85rem; border-block-start: 1px solid var(--site-trait)}
 .accueil-reperes a {color: var(--site-primaire); font-weight: 550; font-size: .94rem; text-decoration: underline}
 .accueil-figure {margin: 0}
 .accueil-figure img {display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover}
 .accueil-vie article {display: flex; flex-direction: column; align-items: flex-start; padding: 2.2rem 1.75rem; background: var(--site-fond-doux); border-block-start: 3px solid var(--site-primaire)}
 .accueil-vie article .heading, .accueil-domaines article .heading {color: var(--site-primaire)}
-.accueil-vie article > p {margin: 1.5rem 0 2rem; font-size: .98rem; line-height: 1.75}
+.accueil-vie article > p {margin: .9rem 0 1.5rem}
+.accueil-vie .accueil-vision > p {margin: .9rem 0 .65rem}
+.accueil-vie .accueil-devise > p {margin: .9rem 0 1.25rem}
+.accueil-devise dl {display: grid; gap: .85rem; margin: 0 0 1.5rem}
+.accueil-devise dt {color: var(--site-primaire); font-weight: 650}
+.accueil-devise dd {margin: .15rem 0 0}
+.accueil-vision ul {
+  width: 100%; margin: 0 0 1.25rem; padding: 0; list-style: none;
+  color: var(--site-texte-secondaire);
+}
+.accueil-vision li {
+  display: grid; grid-template-columns: .4rem minmax(0, 1fr); gap: .75rem;
+  padding-block: .55rem;
+}
+.accueil-vision li + li {border-top: 1px solid var(--site-trait)}
+.accueil-vision li::before {
+  content: ''; width: .4rem; height: .4rem; margin-top: .55em;
+  border-radius: 50%; background: var(--site-accent);
+}
 .accueil-vie article .action, .accueil-domaines article .action {margin-top: auto; font-size: .875rem; gap: .65rem}
 
 .accueil-domaines {background: var(--site-fond-galerie); padding-block: calc(var(--site-espace) + 1.5rem)}
 .accueil-domaines::before {top: -1px; background: var(--papier); clip-path: polygon(0 0, 100% 0, 100% 100%)}
 .accueil-domaines::after {background: var(--site-fond-doux)}
-.accueil-domaines .accueil-tete {text-align: center}
-.accueil-domaines .accueil-tete .heading {max-width: 22ch; margin-inline: auto}
 .accueil-domaines .accueil-tete .site-lien {margin-top: .65rem}
 .accueil-galerie {display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(1.5rem, 3.4vw, 3rem)}
 .accueil-galerie > article {flex: 0 1 calc((100% - 2 * clamp(1.5rem, 3.4vw, 3rem)) / 3); min-width: 0; display: flex; flex-direction: column; padding: .75rem .75rem 1.3rem; border: 1px solid var(--site-trait); border-radius: .375rem}
@@ -70,14 +74,14 @@
   .accueil-galerie .interventions-photo figcaption {min-height: 4.5em}
 }
 .accueil-domaine-texte {display: flex; flex-direction: column; align-items: center; flex: 1; padding: 1.6rem .75rem 0; text-align: center}
-.accueil-domaine-texte p {font-size: .98rem; line-height: 1.75; margin: 1rem 0 1.3rem}
+.accueil-domaine-texte p {margin: 1rem 0 1.3rem}
 .accueil-approche {background: var(--site-fond-doux)}
 .accueil-approche article {padding: 1.75rem 1.125rem; border: 1px solid var(--site-trait); border-radius: .75rem; text-align: center}
 .accueil-approche article .heading {
   display: grid; place-items: center; width: min(100%, 16.25rem); aspect-ratio: 1; margin: 0 auto 1.6rem; padding: 1.1em;
-  border-radius: 50%; background: var(--site-primaire); color: var(--papier); font-weight: 500; font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.25; text-wrap: balance;
+  border-radius: 50%; background: var(--site-primaire); color: var(--papier); text-wrap: balance;
 }
-.accueil-approche article > p {max-width: 22.5rem; margin: 0 auto; font-size: 1rem; line-height: 1.8}
+.accueil-approche article > p {max-width: 22.5rem; margin: 0 auto}
 .accueil-ancrage {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; background: var(--site-fond-doux)}
 .accueil-ancrage figure {position: relative; margin: 0; min-height: 31rem; overflow: hidden}
 .accueil-ancrage figure img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%}
@@ -90,11 +94,10 @@
 .accueil-contact #titre-faq {margin-bottom: 1.3rem}
 .accueil-contact .faq-question button {padding-inline-start: 1.75rem; font: inherit; font-weight: 550}
 .accueil-contact .faq-question button::before, .accueil-contact .faq-question button::after {inset-inline-start: 0}
-.accueil-contact .faq-question p {margin-inline-start: 1.75rem; color: var(--site-texte-secondaire); font-size: 1rem}
+.accueil-contact .faq-question p {margin-inline-start: 1.75rem; color: var(--site-texte-secondaire)}
 
 @media (hover: hover) {
-  .accueil-diapo-commandes button:hover {background: var(--encre); color: var(--papier)}
-  .accueil-diapo-carte .action:hover, .accueil-contact .action:hover {background: var(--site-accent-clair); color: var(--encre)}
+  .accueil-hero-carte .action:hover, .accueil-contact .action:hover {background: var(--site-accent-clair); color: var(--encre)}
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .accueil-vie article {transition: transform var(--transition-interaction), box-shadow var(--transition-interaction), background-color var(--transition-interaction)}
@@ -109,9 +112,9 @@
   .accueil-ancrage > div {width: var(--site-largeur); margin-inline: auto; padding-inline: 0}
 }
 @media (min-width: 36.01rem) and (max-width: 62rem) {
-  .accueil-diaporama {min-height: min(47.5rem, 92svh)}
-  .accueil-diapo-carte {max-width: 43.75rem}
-  .accueil-diapo-carte .heading-page {font-size: 2.8125rem}
+  .accueil-hero {min-height: min(47.5rem, 92svh)}
+  .accueil-hero-carte {max-width: 43.75rem}
+  .accueil-hero-carte .heading-page {font-size: 2.8125rem}
 }
 @media (max-width: 47.999rem) {
   .accueil-bandeau .accueil-trois {grid-template-columns: minmax(0, 1fr); gap: 2.25rem}
@@ -119,30 +122,22 @@
   .accueil-bandeau .site-lien {padding-top: .3rem}
 }
 @media (max-width: 36rem) {
-  .accueil-diaporama {min-height: min(37.5rem, 87svh)}
-  .accueil-diapos-images [data-photo="0"] {height: 120%; top: auto; bottom: 0; object-position: 44% center}
-  .accueil-diapo-contenu {padding-block: 1.25rem .5rem}
-  .accueil-diapo-carte {padding: 1.625rem 1.375rem; border-radius: var(--site-rayon-panneau)}
-  .accueil-diapo-carte .heading-page {font-size: 2rem; line-height: 1.14}
-  .accueil-diapo-carte .action {font-size: .875rem; gap: 1rem; padding: .625rem .8rem}
-  .accueil-diapo-commandes {padding-bottom: 2.125rem; padding-top: .5rem}
-  .diapo-fleches {gap: 1.125rem}
-  .accueil-diapo-commandes button {width: var(--cible-interactive); height: var(--cible-interactive); font-size: 1.5rem}
-  .accueil-diapo-commandes .diapo-lecture {font-size: 1rem}
-  .accueil-diaporama > .interventions-etiquette {inset: auto 6% .3rem auto}
+  .accueil-hero {min-height: min(37.5rem, 87svh)}
+  .accueil-hero-image img {height: 120%; top: auto; bottom: 0; object-position: 44% center}
+  .accueil-hero-contenu {padding-block: 2.5rem}
+  .accueil-hero-carte {padding: 1.625rem 1.375rem; border-radius: var(--site-rayon-panneau)}
+  .accueil-hero-carte .heading-page {font-size: 2rem; line-height: 1.14}
+  .accueil-hero-carte .action {font-size: .875rem; gap: 1rem; padding: .625rem .8rem}
+  .accueil-hero > .interventions-etiquette {inset: auto 6% .3rem auto}
   .accueil-bandeau {padding-block: 2.8rem}
   .accueil-galerie > article {flex-basis: 100%}
   .accueil-vie article {padding: 1.75rem 1.5rem}
   .accueil-approche article .heading {width: min(100%, 15rem)}
 }
 @media (max-width: 22.49rem) {
-  .accueil-diaporama {min-height: min(40.625rem, 90svh)}
-}
-@media (max-width: 19rem) {
-  .accueil-diapo-commandes {column-gap: .3rem}
-  .diapo-fleches {gap: .4rem}
+  .accueil-hero {min-height: min(40.625rem, 90svh)}
 }
 @media (max-width: 16rem) {
-  .accueil-diapo-carte {padding: 1rem 3vw}
-  .accueil-diapo-carte .heading-page {font-size: 1.5rem; hyphens: auto}
+  .accueil-hero-carte {padding: 1rem 3vw}
+  .accueil-hero-carte .heading-page {font-size: 1.5rem; hyphens: auto}
 }

@@ -1,4 +1,4 @@
-.site-public {font: 1.0625rem/1.65 var(--police); color: var(--encre)}
+.site-public {font: var(--site-corps)/var(--site-interligne) var(--police); color: var(--encre)}
 .site-public .site-sample, .site-public .contenu-public {max-width: none; padding: 0}
 .site-public .planche-styles {width: var(--site-largeur); margin-inline: auto}
 .site-largeur {width: var(--site-largeur); margin-inline: auto}
@@ -54,8 +54,8 @@
 
 .contenu-public .heading {color: inherit; letter-spacing: normal; font-weight: 400}
 .contenu-public .heading-page {font-size: var(--site-titre-page); line-height: 1.12}
-.contenu-public .heading-section {font-size: var(--site-titre-section); line-height: 1.13}
-.contenu-public .heading-subsection {font-size: var(--site-sous-titre); line-height: 1.23}
+.contenu-public .heading-section {color: var(--site-primaire); font-weight: 500; font-size: var(--site-titre-section); line-height: 1.13}
+.contenu-public .heading-subsection {color: var(--site-primaire); font-weight: 550; font-size: var(--site-sous-titre); line-height: 1.23}
 .contenu-public .action {
   justify-content: center; gap: 1.3rem; width: fit-content; max-width: 100%; min-height: var(--cible-interactive);
   padding: .72rem 1.2rem; background: var(--site-primaire); color: var(--papier); border-radius: .2rem;
@@ -99,7 +99,6 @@
   .site-public .footer-rubriques {grid-template-columns: repeat(2, minmax(0, 1fr))}
 }
 @media (max-width: 36rem) {
-  .site-public {font-size: 1rem}
   .site-public .mock-head {gap: .5rem}
   .site-public .signature {gap: .35rem}
   .site-public .signature .logo-window {width: 1.9rem; height: 1.9rem}
