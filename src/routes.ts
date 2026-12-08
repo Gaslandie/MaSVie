@@ -12,10 +12,19 @@ export const presentationRubriques = [
   ['valeurs-fondamentales', 'Valeurs fondamentales'],
 ] as const
 
-export type RubriqueId = typeof rubriques[number][0]
+export const menuClient = [
+  ['accueil', 'Accueil'], ['organisation', 'Qui sommes-nous'], ['domaines', 'Nos actions'],
+  ['approche', 'Notre approche'], ['perspectives', 'Perspectives'], ['soutien', 'Nous soutenir'], ['contact', 'Contact'],
+] as const
+
+export type PageClient = typeof menuClient[number][0]
+
+export const pagesPubliques = [...menuClient, ...rubriques, ...presentationRubriques] as const
+export type RubriqueId = typeof pagesPubliques[number][0]
+export type RepereId = typeof presentationRubriques[number][0]
 
 export function titreRubrique(id: RubriqueId) {
-  return rubriques.find(([key]) => key === id)![1]
+  return pagesPubliques.find(([key]) => key === id)![1]
 }
 
 export function rubriqueHref(id: string) {

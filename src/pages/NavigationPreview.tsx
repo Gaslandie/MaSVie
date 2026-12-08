@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { organisation as ong } from '../content/organisation'
-import { lectureActualite } from '../content/actualites'
 import { Heading } from '../components/ui'
 import { SiteFooter } from '../components/SiteFooter'
 import { AboutPage, aboutPageOptions } from '../components/AboutPage'
@@ -11,7 +10,7 @@ import { PagePublique } from '../components/RubriquePages'
 import { SiteNavigation } from '../components/SiteNavigation'
 import { HomeSections, sectionOptions } from '../components/HomeSections'
 import { PreviewChooser, previewNumber } from '../components/PreviewChooser'
-import { rubriques, rubriqueHref, scrollToPageAnchor } from '../routes'
+import { menuClient, rubriques, rubriqueHref, scrollToPageAnchor } from '../routes'
 import { useSectionReveal } from '../hooks/useSectionReveal'
 import '../styles/navigation.css'
 
@@ -21,6 +20,7 @@ import terrain from '../assets/terrain.webp'
 
 import { homeEdition, homeOptions } from '../components/HomeEditions'
 
+const titreSite = document.title
 const options = ['Terrain', 'Carnet', 'Signature']
 const comparatifs = {
   accueil: { titre: 'Comparer les cinq accueils', choix: homeOptions, ancre: '' },
@@ -39,7 +39,9 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const selection = comparatif ? previewNumber(params, comparatif.choix) : 1
   const version = preview === 'navigation' ? selection : 1
   const rubrique = preview === 'presentation' ? 'organisation' : params.get('rubrique')
-  const current = rubriques.find(([id]) => id === rubrique) ?? rubriques[0]
+  const destination = rubrique === 'projets' || rubrique === 'actualites' ? 'domaines' : rubrique
+  const pageClient = menuClient.find(([id]) => id === destination) ?? menuClient[0]
+  const current = !preview ? pageClient : rubriques.find(([id]) => id === rubrique) ?? rubriques[0]
   const isHome = current[0] === 'accueil'
   const publicSite = !preview
   const isDomain = current[0] === 'domaines'
@@ -48,10 +50,9 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
   const accueilHero = preview === 'hero' ? heroOptions[selection-1] : 'Reportage'
   const hero = isHome && preview !== 'navigation' ? accueilHero : null
   const withHomeSections = !preview || preview === 'sections' || preview === 'accueil'
-  const lecture = publicSite && current[0] === 'actualites' ? lectureActualite(params) : undefined
   const pageTitle = comparatif
     ? `${current[1]} · Maquette ${comparatif.choix[selection-1]} · ${ong.nom}`
-    : `${lecture?.titre ?? current[1]} · ${ong.nom}`
+    : isHome ? titreSite : `${current[1]} · ${ong.nom}`
   const [open, setOpen] = useState(false)
   const main = useSectionReveal(pageTitle, preview !== 'sections')
   const trigger = useRef<HTMLButtonElement>(null)
@@ -141,11 +142,11 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
         <span className="menu-icone" aria-hidden="true"><span /></span>
       </button>
       <nav ref={navigation} onClick={publicSite ? undefined : selectLink} id="navigation" aria-label="Rubriques" className={open?'opened':''}>
-        {publicSite ? <SiteNavigation current={current[0]} /> : links('header')}
+        {publicSite ? <SiteNavigation current={pageClient[0]} /> : links('header')}
       </nav>
     </header>
     <main ref={main} className={publicSite ? 'contenu-public ' + (isHome ? 'accueil-contenu' : 'rubrique-contenu') : isDomain ? 'interventions' : isAbout ? 'about-page' : hero ? 'hero-stage' : isHome ? 'mock-body' : 'page-en-construction'} id="contenu" tabIndex={-1}>
-      {publicSite ? <PagePublique id={current[0]} lecture={lecture} /> : isDomain ? <DomainPage /> : isAbout ? <AboutPage variant={aboutVariant} /> : hero ? <>
+      {publicSite ? <PagePublique id={pageClient[0]} /> : isDomain ? <DomainPage /> : isAbout ? <AboutPage variant={aboutVariant} /> : hero ? <>
         <HomeHero variant={hero} actionsHref={url('projets')} contactHref={url('contact')} />
         {withHomeSections && <HomeSections
           previewVariant={preview === 'sections' ? sectionOptions[selection-1] : undefined}

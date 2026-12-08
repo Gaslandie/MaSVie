@@ -1,0 +1,14 @@
+.client-section {padding-block: clamp(2rem, 5vw, 4rem)}
+.client-section:nth-of-type(even) {background: var(--site-fond-doux)}
+.client-section .heading-section {color: var(--site-primaire)}
+.client-section :is(p, ul, table), .accueil-contact p {max-width: 75ch}
+.client-section li + li {margin-top: .5rem}
+.client-section table {border-collapse: collapse; width: 100%; margin-top: 1.5rem}
+.client-section :is(td, th) {padding: .75rem; border-bottom: 1px solid var(--site-trait); text-align: start; vertical-align: top; overflow-wrap: anywhere}
+.client-section thead {color: var(--papier); background: var(--site-primaire)}
+.client-section tbody th {width: 35%}
+.client-actions {display: flex; flex-wrap: wrap; gap: .75rem}
+.client-chiffres {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem}
+.contact-infos {width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; text-align: left}
+.contact-infos :is(th, td) {border-bottom: 1px solid var(--site-trait); padding: .65rem .35rem; vertical-align: top; overflow-wrap: anywhere}
+.contact-infos a {text-decoration: underline}

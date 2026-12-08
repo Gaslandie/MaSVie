@@ -1,3 +1,4 @@
+import { siteClient } from '../content/site-client'
 import { domainesIntervention, organisation } from '../content/organisation'
 import { presentationRubriques, rubriqueHref } from '../routes'
 import '../styles/footer.css'
@@ -9,6 +10,13 @@ const reseaux = [
 ]
 
 export function SiteFooter({ showDomains = false }: {showDomains?: boolean}) {
+  if (showDomains) return <footer className="site-footer" id="pied-de-page"><div className="suite-interieur">
+    <div className="footer-social">
+      <a className="footer-logo" href={rubriqueHref('accueil')} aria-label="Ma Santé Ma Vie — Accueil"><img src={organisation.logo} alt="" /></a>
+      <p>{siteClient.footer}</p>
+    </div>
+    <div className="footer-bas"><a href="#haut" aria-label="Retour en haut de page">↑</a></div>
+  </div></footer>
   return <footer id="pied-de-page" className="site-footer">
     <div className="suite-interieur">
       <div className="footer-social">
