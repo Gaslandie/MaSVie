@@ -171,7 +171,7 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
         <nav aria-label="Pied de page">{links('footer')}</nav>
         <div className="address"><strong>Siège social</strong><p>{siege}</p></div>
       </div>
-    </footer> : <SiteFooter showDomains={publicSite} />}
+    </footer> : <SiteFooter />}
     </div>
   </div>
 }

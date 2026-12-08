@@ -1,19 +1,47 @@
-.site-footer {background: var(--bleu); color: var(--papier); padding-top: clamp(2.4rem, 5vw, 5rem)}
-.footer-social {display: grid; justify-items: center; text-align: center}
-.footer-social .footer-logo {width: 5.5rem; border-radius: 50%; aspect-ratio: 1}
-.footer-social p {margin: 1.4rem 0 1rem; font-weight: 600}
-.footer-social ul {display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; padding: 0; margin: 0; list-style: none}
-.footer-social li {display: grid; justify-items: center; gap: .3rem; font-size: var(--petit)}
-.social-icone {display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--papier); color: var(--bleu)}
-.social-icone svg {display: block; width: 1.45rem; height: 1.45rem; fill: currentColor}
-.footer-rubriques {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 2rem; margin-block: clamp(2.4rem, 5vw, 4.5rem)}
-.footer-rubriques nav {display: flex; flex-direction: column; align-items: start; gap: 0; font-size: var(--libelle-compact)}
-.footer-rubriques strong {margin-bottom: .5rem}
-.footer-rubriques a {text-decoration-line: underline; min-block-size: 2rem; padding-block: .25rem}
-.footer-bas {border-top: 1px solid var(--ciel); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem}
-.footer-bas a {display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; width: var(--cible-interactive); height: var(--cible-interactive); text-decoration: none; font-size: var(--sous-titre)}
-.site-footer :focus-visible {outline-color: var(--papier)}
-.footer-bas a:active {background-color: var(--encre)}
-@media (hover: hover) {
-  .footer-bas a:hover {background-color: var(--encre)}
+.site-footer {
+  background: var(--site-primaire, var(--couleur-action));
+  color: var(--couleur-sur-action);
+  font-size: var(--libelle-compact);
+  overflow-wrap: anywhere;
+}
+.footer-interieur {width: var(--site-largeur, min(90%, var(--largeur))); margin-inline: auto}
+.footer-colonnes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, .85fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem clamp(1.75rem, 4vw, 4.5rem);
+  padding-block: clamp(2.25rem, 4.25vw, 4rem);
+}
+.footer-marque {display: inline-flex; align-items: center; gap: .9rem; max-width: 100%; text-decoration: none}
+.site-footer .footer-marque .footer-logo {width: clamp(3rem, 5vw, 3.75rem); aspect-ratio: 1; border-radius: 50%; flex: none}
+.footer-marque strong {font-size: clamp(1.25rem, 1.7vw, 1.65rem); line-height: 1.25}
+.footer-identite p {max-width: 46ch; margin: .75rem 0 0}
+.footer-identite .footer-devise {
+  border-inline-start: .2rem solid var(--site-accent, var(--vert));
+  padding-inline-start: .75rem;
+  font-size: var(--petit);
+}
+.site-footer .heading {margin: 0 0 .75rem; font-size: 1.15rem; font-weight: 650; line-height: 1.4; color: inherit}
+.footer-contact address {font-style: normal}
+.footer-contact address a, .footer-lien {
+  display: inline-flex; align-items: center; min-height: var(--cible-interactive); gap: .65rem;
+  color: inherit; text-decoration: underline; text-underline-offset: .22em;
+}
+.footer-reseaux p {margin: 0}
+.footer-reseaux ul {display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; list-style: none; margin: 1rem 0 0; padding: 0}
+.footer-reseaux li {display: grid; justify-items: center; gap: .25rem; font-size: var(--petit)}
+.footer-reseaux svg {display: block; width: 1.5rem; height: 1.5rem}
+.footer-bas {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1.25rem;
+  border-block-start: 1px solid var(--ciel);
+  padding-block: .75rem; font-size: var(--petit);
+}
+.site-footer :focus-visible {outline-color: var(--couleur-sur-action)}
+@media (max-width: 58rem) {
+  .footer-colonnes {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .footer-identite {grid-column: 1 / -1}
+}
+@media (max-width: 36rem) {
+  .footer-colonnes {grid-template-columns: minmax(0, 1fr); gap: 1.5rem}
+  .footer-identite {grid-column: auto}
 }

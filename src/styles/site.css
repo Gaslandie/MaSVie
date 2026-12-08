@@ -8,6 +8,7 @@
 
 /* L’en-tête conserve sa hauteur quand on ouvre le menu. */
 .site-public .mock-head {
+  container: entete-site / inline-size;
   position: sticky; top: 0; z-index: 10; flex-wrap: nowrap; gap: 1.5rem;
   min-height: var(--site-hauteur-entete); padding: .75rem calc((100% - var(--site-largeur)) / 2);
   background: var(--papier); color: var(--site-primaire);
@@ -19,7 +20,7 @@
 .site-public .mock-head .toggle {display: none; color: var(--site-primaire)}
 .site-public #navigation {display: block; width: auto; margin: 0}
 .site-menu, .site-menu ul {margin: 0; padding: 0; list-style: none}
-.site-menu {display: flex; align-items: center; gap: clamp(1.1rem, 2.3vw, 2.4rem)}
+.site-menu {display: flex; align-items: center; gap: clamp(.8rem, 1.4vw, 1.6rem)}
 .site-menu > li {position: relative}
 .site-menu > li > :is(a, button) {
   display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 0;
@@ -27,6 +28,10 @@
 }
 .site-menu-groupe > button::after {content: ''; border-inline: .23rem solid transparent; border-top: .29rem solid currentColor}
 .site-menu > li > .action {color: var(--papier); background: var(--site-primaire); border-radius: .2rem; padding: .7rem 1.2rem; gap: 1.4rem}
+.site-menu > li > .menu-contact {
+  min-height: var(--cible-interactive); border: 1px solid currentColor;
+  color: var(--site-primaire); background: var(--papier); font-weight: 600;
+}
 .site-menu-groupe ul {
   position: absolute; top: 100%; inset-inline-start: 0; width: max-content; min-width: 18rem; max-width: 23rem;
   padding: .55rem; background: var(--papier); border: 1px solid var(--site-trait); border-block-start: 3px solid var(--site-primaire);
@@ -38,9 +43,13 @@
 @media (hover: hover) {
   .site-menu > li > :is(a, button):hover {text-decoration: underline; text-underline-offset: .3em}
   .site-menu > li > .action:hover {background: var(--encre)}
+  .site-menu > li > .menu-contact:hover {background: var(--brume); text-decoration: underline}
   .site-menu-groupe li a:hover {background: var(--brume)}
 }
-@media (max-width: 87.499rem) {
+@container entete-site (width > 72rem) {
+  .site-public .signature, .site-menu {white-space: nowrap}
+}
+@container entete-site (width <= 72rem) {
   .site-public .mock-head .toggle {display: inline-grid; place-items: center; flex: none; margin-inline-start: auto; width: var(--cible-interactive); height: var(--cible-interactive); padding: 0; border: 0; background: transparent}
   .site-public .menu-icone {display: grid; place-items: center; width: 1.5rem; height: 1.15rem}
   .site-public #navigation {display: none; position: absolute; top: 100%; inset-inline: 0; width: 100%; padding: .75rem calc((100% - var(--site-largeur)) / 2) 1rem; background: var(--papier); border-block-start: 1px solid var(--site-trait); box-shadow: var(--site-ombre)}
@@ -68,16 +77,6 @@
 .contenu-public .ap-pending strong {font-weight: 500}
 .contenu-public .ap-pending span {font-size: .875rem}
 
-.site-public .site-footer {background: var(--site-primaire); padding: clamp(3.4rem, 6.5vw, 6rem) 0 1rem}
-.site-public .site-footer > .suite-interieur {display: flex; flex-direction: column; width: var(--site-largeur); max-width: none; padding: 0}
-.site-public .footer-rubriques {order: -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: 0}
-.site-public .footer-rubriques strong {min-height: 3.5rem; font-size: 1.2rem; font-weight: 600; line-height: 1.5}
-.site-public .footer-rubriques a {min-block-size: 2.3rem; font-size: .94rem; line-height: 1.55; text-decoration: none}
-.site-public .footer-social {display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-top: clamp(2.75rem, 5vw, 4.7rem); text-align: left}
-.site-public .footer-social p {margin: 0; flex: 1 1 14rem; font-size: .94rem; font-weight: 500}
-.site-public .footer-social ul {justify-content: flex-start}
-.site-public .footer-bas {margin-top: 2rem}
-
 .site-menu [aria-current="page"], .site-menu-groupe[data-courant] > button {
   text-decoration: underline;
   text-underline-offset: .32em;
@@ -96,7 +95,6 @@
 }
 @media (max-width: 62rem) {
   .site-partage {grid-template-columns: minmax(0, 1fr)}
-  .site-public .footer-rubriques {grid-template-columns: repeat(2, minmax(0, 1fr))}
 }
 @media (max-width: 36rem) {
   .site-public .mock-head {gap: .5rem}
@@ -107,7 +105,6 @@
 }
 @media (max-width: 19rem) {
   .site-signature {display: none}
-  .site-public .footer-rubriques {grid-template-columns: minmax(0, 1fr)}
 }
 @media (max-width: 16rem) {
   .site-public {--site-largeur: 94%; --site-hauteur-entete: calc(var(--cible-interactive) + .8rem)}

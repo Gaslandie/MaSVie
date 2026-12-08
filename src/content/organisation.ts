@@ -54,10 +54,9 @@ export const organisation = {
     beneficiaires: 'Populations guinéennes, notamment les enfants, les femmes, les personnes vulnérables et les communautés rurales.',
     representationLegale: 'Mme Djeinabou Konkola Barry et M. Saliou Diallo',
     courriels: ['djeinaboukonkola@gmail.com', 'saliou.diallo.oury@gmail.com'],
-    telephones: [
-      { libelle: '+224 628 991 669', lien: 'tel:+224628991669' },
-      { libelle: '624 80 80 02', lien: 'tel:+224624808002' },
-    ],
+    telephones: ['+224 628 99 16 69', '+224 624 80 80 02'].map(libelle => ({
+      libelle, lien: 'tel:' + libelle.replaceAll(' ', ''),
+    })),
   },
   vision: {
     introduction: 'La vision de MaSVie est de contribuer à l’émergence d’une Guinée dans laquelle toutes les populations, sans distinction d’origine sociale, de religion, d’ethnie, de sexe, d’âge ou de situation de handicap, bénéficient :',

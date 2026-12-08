@@ -117,9 +117,9 @@ export function ContactPage() {
         <table className="contact-infos" id="titre-coordonnees">
           <thead><tr>{contact.headers.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
           <tbody>{contact.rows.map(([label, value]) => <tr key={label}><th scope="row">{label}</th>
-            <td>{label === 'Téléphone' || label === 'E-mail' ? value.split(' / ').map((v, i) => <span key={v}>
-              {i > 0 && ' / '}<a href={label === 'Téléphone' ? 'tel:' + v.replaceAll(' ', '') : 'mailto:' + v}>{v}</a>
-            </span>) : value}</td></tr>)}</tbody>
+            <td>{typeof value === 'string' ? value : value.map(({ libelle, lien }, i) => <span key={lien}>
+              {i > 0 && ' / '}<a href={lien}>{libelle}</a>
+            </span>)}</td></tr>)}</tbody>
         </table>
         <CarteQuartier />
       </aside>

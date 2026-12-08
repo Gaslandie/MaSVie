@@ -1,9 +1,13 @@
+import { organisation } from './organisation'
+
+const { siege, coordonnees } = organisation
+
 // Contenu fourni par la cliente pour les sept pages du site.
 export const siteClient = {
   "accueil": {
-    "titre": "Ma Santé Ma Vie",
+    "titre": organisation.nom,
     "sousTitre": "Ensemble pour la santé, l’éducation et la dignité des communautés guinéennes",
-    "devise": "Hygiène – Éducation – Humanisme – Développement",
+    "devise": organisation.devise,
     "bienvenue": {
       "title": "Bienvenue chez MaSVie",
       "paragraphs": [
@@ -119,7 +123,7 @@ export const siteClient = {
       {
         "title": "Notre devise",
         "paragraphs": [
-          "Hygiène – Éducation – Humanisme – Développement"
+          organisation.devise
         ],
         "id": "devise"
       },
@@ -332,15 +336,15 @@ export const siteClient = {
     "rows": [
       [
         "Siège social",
-        "Quartier Kagbelen Plateau, Commune de Kagbelen, Conakry, République de Guinée"
+        `Quartier ${siege.quartier}, Commune de ${siege.commune}, ${siege.ville}, ${siege.pays}`
       ],
       [
         "Téléphone",
-        "+224 628 99 16 69 / +224 624 80 80 02"
+        coordonnees.telephones
       ],
       [
         "E-mail",
-        "djeinaboukonkola@gmail.com / saliou.diallo.oury@gmail.com"
+        coordonnees.courriels.map(libelle => ({ libelle, lien: 'mailto:' + libelle }))
       ],
       [
         "Représentation légale",
@@ -352,5 +356,10 @@ export const siteClient = {
       ]
     ]
   },
-  "footer": "Ma Santé Ma Vie (MaSVie) — ONG guinéenne pour la santé, l’éducation, l’environnement et la solidarité. Hygiène – Éducation – Humanisme – Développement. Kagbelen Plateau, Conakry · +224 628 99 16 69 · © 2026 MaSVie. Tous droits réservés."
+  "footer": {
+    "identite": `${organisation.nom} (MaSVie)`,
+    "presentation": "ONG guinéenne pour la santé, l’éducation, l’environnement et la solidarité.",
+    "adresseCourte": `${siege.quartier}, ${siege.ville}`,
+    "droits": "© 2026 MaSVie. Tous droits réservés."
+  }
 } as const
