@@ -40,6 +40,7 @@ export function HomePage() {
     </div></section>
     <section className="client-section"><div className="site-largeur">
       <Heading level={2} role="section">{accueil.chiffres.title}</Heading>
+      {accueil.chiffres.paragraphs.map(text => <p key={text}>{text}</p>)}
       <div className="client-chiffres">{accueil.chiffres.items.map(item => <Pending key={item} subject={item} />)}</div>
     </div></section>
     <section className="accueil-section accueil-contact"><div className="site-largeur">

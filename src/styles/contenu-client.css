@@ -12,3 +12,12 @@
 .contact-infos {width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; text-align: left}
 .contact-infos :is(th, td) {border-bottom: 1px solid var(--site-trait); padding: .65rem .35rem; vertical-align: top; overflow-wrap: anywhere}
 .contact-infos a {text-decoration: underline}
+
+.liste-activites {padding-inline-start: 1.6rem}
+.liste-activites > li + li {margin-top: 2.5rem}
+.photos-activite {display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start}
+.photos-activite img {width: min(100%, 28rem); height: auto; max-height: 23rem; object-fit: contain; object-position: left top}
+.portraits-equipe {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1rem}
+.portraits-equipe img {width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 25%}
+.recit-activite {max-width: 75ch; margin-block: 1rem}
+.recit-activite summary {padding-block: .6rem; color: var(--site-primaire); font-weight: bold; cursor: pointer}

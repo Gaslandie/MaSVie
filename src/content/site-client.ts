@@ -1,3 +1,4 @@
+import { bilanActivites, synthese } from './activites-client'
 import { organisation } from './organisation'
 
 const { siege, coordonnees } = organisation
@@ -18,7 +19,7 @@ export const siteClient = {
     "domaines": "Nos domaines d’action en bref",
     "chiffres": {
       "title": "MaSVie en chiffres",
-      "paragraphs": [],
+      "paragraphs": [synthese],
       "items": [
         "[Nombre] bénéficiaires touchés",
         "[Nombre] projets réalisés",
@@ -71,13 +72,7 @@ export const siteClient = {
   "actions": {
     "title": "Nos domaines d’intervention",
     "intro": "MaSVie agit dans cinq domaines complémentaires, au service des communautés guinéennes.",
-    "sections": [
-      {
-        "title": "Nos réalisations",
-        "paragraphs": [],
-        "pending": "[Pour chaque projet réalisé : titre, localité, période, partenaire, nombre de bénéficiaires, principaux résultats et une ou deux photos.]"
-      }
-    ]
+    "sections": bilanActivites
   },
   "organisation": {
     "title": "Qui sommes-nous",
@@ -176,10 +171,9 @@ export const siteClient = {
       },
       {
         "title": "Notre équipe",
-        "paragraphs": [
-          "MaSVie est représentée légalement par Mme Djeinabou Konkola Barry et M. Saliou Diallo."
-        ],
-        "pending": "[Ajouter une photo et une courte présentation de chaque responsable.]",
+        "paragraphs": [],
+        "portraits": Object.values(import.meta.glob<string>('../../selection-photos/equipe/portrait-*.webp', { eager: true, import: 'default' })),
+        "pending": "Noms et fonctions des membres",
         "id": "equipe"
       }
     ]
