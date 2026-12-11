@@ -1,7 +1,6 @@
 import { photosTerrain, type PhotoLegendee } from '../content/photos-terrain'
 import { actionsTerrain, perspectives, type ActionTerrain } from '../content/projets'
 import { rubriqueHref } from '../routes'
-import { EtiquetteImageTemporaire } from './InterventionPhoto'
 import { Pending } from './Pending'
 import { RubriqueHero } from './RubriqueHero'
 import { ActionLink, DateEnFrancais, Heading } from './ui'
@@ -71,7 +70,7 @@ export function ProjectsPage() {
         </div>
         {!actionVedette && <figure className="projet-photo">
           <img {...photosTerrain.carnet} sizes="(min-width: 52rem) 42vw, 90vw" />
-          <figcaption><EtiquetteImageTemporaire /></figcaption>
+
         </figure>}
       </div>
     </section>

@@ -16,17 +16,6 @@
 .interventions figure {position: relative; margin: 0; min-width: 0}
 .interventions-photo-hero {min-height: 19rem}
 .interventions-photo-hero img {position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%}
-.interventions-etiquette {
-  position: absolute;
-  inset: .65rem auto auto .65rem;
-  max-width: calc(100% - 1.3rem);
-  padding: .2rem .6rem;
-  background: var(--fond-a-fournir);
-  color: var(--texte-a-fournir);
-  font-size: var(--petit);
-  line-height: 1.35;
-  font-weight: 600;
-}
 .interventions-textes section {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -42,9 +31,10 @@
 .interventions-textes p {margin: .8rem 0 0; max-width: 50ch}
 .interventions-image {position: relative; overflow: hidden}
 .interventions-photo img {display: block; width: 100%; height: auto; object-fit: cover}
-.interventions-textes section:not(#environnement) img {aspect-ratio: 3 / 2}
+.interventions-textes .interventions-photo img {aspect-ratio: 3 / 2}
+.client-section .site-partage > .interventions-photo {min-width: 0; margin: 0}
+.client-section .interventions-photo img {aspect-ratio: 16 / 9}
 #education .interventions-photo img {object-position: center 31%}
-#environnement .interventions-photo {width: min(100%, 17.5rem); justify-self: center}
 .interventions-photo figcaption {font-size: var(--petit); line-height: 1.4; margin-top: .55rem}
 .interventions-photo figcaption span {display: block; font-weight: 600}
 .interventions-terrain {background: var(--brume); padding-block: var(--espace-section)}

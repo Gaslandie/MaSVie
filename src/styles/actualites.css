@@ -20,8 +20,7 @@
 .actu-photo img {display: block; width: 100%; height: auto}
 .actu-manchette .actu-photo img {aspect-ratio: 3 / 2; object-fit: cover; border-radius: .4rem}
 .actu-photo figcaption {font-size: var(--petit); color: var(--site-texte-secondaire)}
-.actu-manchette .actu-photo figcaption:not(:has(.interventions-etiquette)) {padding: .5rem 1rem}
-.actu-photo .interventions-etiquette {inset: auto auto .8rem .8rem}
+.actu-manchette .actu-photo figcaption {padding: .5rem 1rem}
 .actu-reperes {margin: .85rem 0; font-size: var(--petit); color: var(--site-texte-secondaire)}
 
 .actu-archives {border-top: 1px solid var(--site-trait)}

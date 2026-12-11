@@ -2,7 +2,7 @@ import { siteClient } from '../content/site-client'
 import { rubriqueHref } from '../routes'
 import { ActionLink, Heading } from './ui'
 import { photosTerrain } from '../content/photos-terrain'
-import { EtiquetteImageTemporaire, InterventionPhoto } from './InterventionPhoto'
+import { InterventionPhoto } from './InterventionPhoto'
 import { ClientSection } from './ClientSection'
 import { Chiffres } from './Chiffres'
 import '../styles/accueil.css'
@@ -25,7 +25,7 @@ export function HomePage() {
           </div>
         </div>
       </div>
-      <EtiquetteImageTemporaire />
+
     </section>
     <ClientSection section={accueil.bienvenue} />
     <section className="accueil-section accueil-domaines"><div className="site-largeur">

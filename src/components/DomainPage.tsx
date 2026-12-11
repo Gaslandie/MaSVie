@@ -3,7 +3,7 @@ import { photosTerrain } from '../content/photos-terrain'
 import { rubriqueHref } from '../routes'
 import { ActionLink, Heading } from './ui'
 import { Pending } from './Pending'
-import { EtiquetteImageTemporaire, InterventionPhoto } from './InterventionPhoto'
+import { InterventionPhoto } from './InterventionPhoto'
 import { RubriqueHero } from './RubriqueHero'
 import '../styles/domaines.css'
 
@@ -18,7 +18,7 @@ export function DomainPage({ publicSite = false }: {publicSite?: boolean}) {
       </div>
       <figure className="interventions-photo-hero">
         <img {...photosTerrain.equipe} sizes="(min-width: 48rem) 52vw, 100vw" />
-        <figcaption><EtiquetteImageTemporaire /></figcaption>
+
       </figure>
     </header>}
     <div className="interventions-cadre interventions-textes">

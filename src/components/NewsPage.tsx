@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { actualiteALaUne, actualites, uneAFournir, type Actualite, type LectureActualite } from '../content/actualites'
 import { photosTerrain, type PhotoLegendee } from '../content/photos-terrain'
 import { actualiteHref, rubriqueHref } from '../routes'
-import { EtiquetteImageTemporaire } from './InterventionPhoto'
 import { Pending } from './Pending'
 import { RubriqueHero } from './RubriqueHero'
 import { ActionLink, DateEnFrancais, Heading } from './ui'
@@ -19,7 +18,7 @@ function ReperesArticle({ article }: { article: Actualite }) {
 function PhotoArticle({ photo }: { photo?: PhotoLegendee }) {
   return <figure className="actu-photo">
     <img {...photosTerrain[photo?.image ?? 'equipe']} sizes="(min-width: 52rem) 48vw, 92vw" />
-    <figcaption>{photo ? photo.legende : <EtiquetteImageTemporaire />}</figcaption>
+    {photo && <figcaption>{photo.legende}</figcaption>}
   </figure>
 }
 

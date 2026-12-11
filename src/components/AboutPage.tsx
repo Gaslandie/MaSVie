@@ -5,7 +5,6 @@ import { photosTerrain } from '../content/photos-terrain'
 import { rubriqueHref } from '../routes'
 import { ActionLink, Heading } from './ui'
 import { RubriqueHero } from './RubriqueHero'
-import { EtiquetteImageTemporaire } from './InterventionPhoto'
 import equipe from '../assets/equipe.webp'
 import collecte from '../assets/collecte.webp'
 import duo from '../assets/duo.webp'
@@ -88,7 +87,7 @@ export function AboutPage({ variant }: {variant?: AboutVariant}) {
         </section>}
         <Chapter index={2} title={variant ? undefined : 'Approche d’intervention'}><div className="ap-method-grid">{variant
           ? <img src={collecte} loading="lazy" alt={photosTerrain.collecte.alt} />
-          : <div className="interventions-image"><img {...photosTerrain.collecte} loading="lazy" sizes="(min-width: 62rem) 36vw, 90vw" /><EtiquetteImageTemporaire /></div>}
+          : <div className="interventions-image"><img {...photosTerrain.collecte} loading="lazy" sizes="(min-width: 62rem) 36vw, 90vw" /></div>}
           {variant ? <div><h3>{ong.accueil.approche}</h3><p>{ong.accueil.approcheCourte}</p><p>{ong.accueil.approcheInclusive}</p></div> :
             <div>
               <p>MaSVie privilégie une approche&nbsp;:</p>
@@ -102,8 +101,8 @@ export function AboutPage({ variant }: {variant?: AboutVariant}) {
         <Chapter index={5}><Pending subject="Noms, fonctions et portraits des membres"/>
           <figure className="ap-team"><div>{(['portrait', 'duo', 'carnet'] as const).map(nom =>
             variant ? <img src={photosTerrain[nom].src} key={nom} alt="" loading="lazy" />
-              : <div key={nom} className="interventions-image"><img {...photosTerrain[nom]} alt="" loading="lazy" sizes="(min-width: 48rem) 27vw, 90vw" /><EtiquetteImageTemporaire /></div>
-          )}</div><figcaption>Photos provisoires en attendant les portraits des membres.</figcaption></figure>
+              : <div key={nom} className="interventions-image"><img {...photosTerrain[nom]} alt="" loading="lazy" sizes="(min-width: 48rem) 27vw, 90vw" /></div>
+          )}</div></figure>
           {!variant && <ActionLink href={rubriqueHref('contact')}>{ong.contact}</ActionLink>}</Chapter>
       </div>
     </div>
