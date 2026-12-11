@@ -4,7 +4,7 @@ import { ActionLink, Heading } from './ui'
 import { photosTerrain } from '../content/photos-terrain'
 import { EtiquetteImageTemporaire, InterventionPhoto } from './InterventionPhoto'
 import { ClientSection } from './ClientSection'
-import { Pending } from './Pending'
+import { Chiffres } from './Chiffres'
 import '../styles/accueil.css'
 
 const { accueil, domaines } = siteClient
@@ -40,8 +40,7 @@ export function HomePage() {
     </div></section>
     <section className="client-section"><div className="site-largeur">
       <Heading level={2} role="section">{accueil.chiffres.title}</Heading>
-      {accueil.chiffres.paragraphs.map(text => <p key={text}>{text}</p>)}
-      <div className="client-chiffres">{accueil.chiffres.items.map(item => <Pending key={item} subject={item} />)}</div>
+      <Chiffres items={accueil.chiffres.items} />
     </div></section>
     <section className="accueil-section accueil-contact"><div className="site-largeur">
       <p>{accueil.appel[0]}</p><ActionLink href={rubriqueHref('soutien')}>{accueil.appel[1]}</ActionLink>

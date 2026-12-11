@@ -1,12 +1,13 @@
 import { rubriqueHref } from '../routes'
 import { Heading, ActionLink } from './ui'
 import { Pending } from './Pending'
-
+import { ListeActivites } from './ListeActivites'
 import type { Activite } from '../content/activites-client'
+import type { Membre } from '../content/equipe'
 
 type Section = {
   activites?: readonly Activite[]
-  portraits?: readonly string[]
+  membres?: readonly Membre[]
   title: string
   paragraphs: readonly string[]
   id?: string
@@ -23,20 +24,16 @@ export function ClientSection({ section }: {section: Section}) {
     <div className="site-largeur">
       <Heading level={2} role="section">{section.title}</Heading>
       {section.paragraphs.map(text => <p key={text}>{text}</p>)}
-      {section.activites && <ol className="liste-activites">{section.activites.map(activite => <li key={activite.titre}>
-        <Heading level={3} role="subsection">{activite.titre}</Heading>
-        <p>{activite.texte}</p>
-        {activite.recit && <details className="recit-activite">
-          <summary>{activite.recit.titre}</summary>
-          <p><em>{activite.recit.accroche}</em></p>
-          <p>{activite.recit.paragraphe}</p>
-        </details>}
-        {activite.photos && <div className="photos-activite">{activite.photos.map(photo =>
-          <img key={photo.src} {...photo} loading="lazy" />
-        )}</div>}
-      </li>)}</ol>}
-      {section.portraits && <div className="portraits-equipe">{section.portraits.map(src =>
-        <img key={src} src={src} alt="Portrait d’un membre de MaSVie" loading="lazy" />
+      {section.activites && <ListeActivites activites={section.activites} />}
+      {section.membres && <div className="portraits-equipe">{section.membres.map(membre =>
+        <figure className="membre-equipe" key={membre.id}>
+          <img src={membre.portrait} alt={membre.nom ? `Portrait de ${membre.nom}` : 'Portrait d’un membre de MaSVie'}
+            width="220" height="220" loading="lazy" style={{ objectPosition: membre.position }} />
+          {(membre.nom || membre.fonction) && <figcaption>
+            {membre.nom && <Heading level={3} role="subsection">{membre.nom}</Heading>}
+            {membre.fonction && <p>{membre.fonction}</p>}
+          </figcaption>}
+        </figure>
       )}</div>}
       {section.items && <ul>{section.items.map(item => <li key={item}>{item}</li>)}</ul>}
       {section.rows && <table><thead><tr>{section.headers?.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>

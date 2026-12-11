@@ -9,10 +9,22 @@ import salle from '../../selection-photos/activite-05-formation-jeunes/atelier-e
 export type PhotoActivite = { src: string; alt: string; width: number; height: number }
 export type Activite = { titre: string; texte: string; recit?: { titre: string; accroche: string; paragraphe: string }; photos?: readonly PhotoActivite[] }
 
+const resultats = { personnes: 5000, menages: 2500, quartiers: 13, communes: 8 } as const
+export const formatNombre = new Intl.NumberFormat('fr-FR')
+const personnes = formatNombre.format(resultats.personnes)
+const menages = formatNombre.format(resultats.menages)
+
+export const indicateurs = [
+  { valeur: resultats.personnes, minimum: true, libelle: 'Personnes sensibilisées à Kagbelen' },
+  { valeur: resultats.menages, minimum: true, libelle: 'Ménages touchés par l’assainissement' },
+  { valeur: resultats.quartiers, minimum: false, libelle: 'Quartiers représentés à la formation des jeunes' },
+  { valeur: resultats.communes, minimum: false, libelle: 'Communes représentées à cette formation' },
+] as const
+
 const activites: readonly Activite[] = [
   {
     titre: 'Sensibilisation des femmes du marché de Kagbelen Plateau',
-    texte: 'Une journée sur l’hygiène et la salubrité avec les commerçantes du marché, dans la commune de Kagbelen, suivie de l’assainissement des lieux publics. Plus de 500 personnes ont été touchées.',
+    texte: `Une journée sur l’hygiène et la salubrité avec les commerçantes du marché, dans la commune de Kagbelen, suivie de l’assainissement des lieux publics. Plus de ${personnes} personnes ont été touchées.`,
     recit: {
       titre: "Les femmes du marché de Kagbelen Plateau, actrices de leur santé",
       accroche: "Quand la propreté du marché devient l'affaire de toutes.",
@@ -25,7 +37,7 @@ const activites: readonly Activite[] = [
   },
   {
     titre: 'Assainissement des quartiers de Kagbelen Plateau et de Basfonds',
-    texte: 'Une opération de salubrité menée avec les habitants pour enlever les déchets et nettoyer les espaces communs. Elle a touché plus de 250 ménages.',
+    texte: `Une opération de salubrité menée avec les habitants pour enlever les déchets et nettoyer les espaces communs. Elle a touché plus de ${menages} ménages.`,
     recit: {
       titre: "Kagbelen Plateau et Basfonds : un quartier propre, une population en meilleure santé",
       accroche: "Ensemble, nous redonnons à nos quartiers le visage qu'ils méritent.",
@@ -49,11 +61,11 @@ const activites: readonly Activite[] = [
   },
   {
     titre: 'Formation des jeunes à la collecte et à la transformation des déchets',
-    texte: 'Un atelier de renforcement des capacités pour des jeunes de 13 quartiers répartis dans 8 communes.',
+    texte: `Un atelier de renforcement des capacités pour des jeunes de ${resultats.quartiers} quartiers répartis dans ${resultats.communes} communes.`,
     recit: {
-      titre: "Les jeunes de 13 quartiers formés à la collecte et à la valorisation des déchets",
+      titre: `Les jeunes de ${resultats.quartiers} quartiers formés à la collecte et à la valorisation des déchets`,
       accroche: "Transformer les déchets en opportunités, c'est possible !",
-      paragraphe: "MaSVie a réuni des jeunes de 13 quartiers répartis dans 8 communes pour un atelier de formation pratique. Ils y ont appris les techniques de collecte, de tri et de transformation des déchets. Ces jeunes deviennent ainsi de véritables acteurs de la salubrité dans leurs quartiers. Ils repartent aussi avec des compétences qui peuvent devenir une source de revenus. Notre conviction : la jeunesse guinéenne est une force pour bâtir des villes plus propres et plus durables.",
+      paragraphe: `MaSVie a réuni des jeunes de ${resultats.quartiers} quartiers répartis dans ${resultats.communes} communes pour un atelier de formation pratique. Ils y ont appris les techniques de collecte, de tri et de transformation des déchets. Ces jeunes deviennent ainsi de véritables acteurs de la salubrité dans leurs quartiers. Ils repartent aussi avec des compétences qui peuvent devenir une source de revenus. Notre conviction : la jeunesse guinéenne est une force pour bâtir des villes plus propres et plus durables.`,
     },
     photos: [
       { src: salle, alt: 'Des participants assis dans une salle regardent une présentation projetée.', width: 1080, height: 607 },
@@ -62,7 +74,7 @@ const activites: readonly Activite[] = [
   },
 ]
 
-export const synthese = 'Les actions de MaSVie ont touché plus de 500 personnes et plus de 250 ménages dans la commune de Kagbelen. Elles ont aussi permis de former des jeunes venus de 13 quartiers et de 8 communes.'
+const synthese = `Les actions de MaSVie ont touché plus de ${personnes} personnes et plus de ${menages} ménages dans la commune de Kagbelen. Elles ont aussi permis de former des jeunes venus de ${resultats.quartiers} quartiers et de ${resultats.communes} communes.`
 
 export const bilanActivites = [
   { id: 'activites', title: 'Activités réalisées par l’ONG MaSVie', paragraphs: [], activites },
@@ -70,20 +82,20 @@ export const bilanActivites = [
   {
     title: 'Personnes touchées', paragraphs: [], headers: ['Activités', 'Personnes touchées'],
     rows: [
-      [activites[0].titre, 'Plus de 500 personnes'],
-      ['Assainissement de Kagbelen Plateau et de Basfonds', 'Plus de 250 ménages'],
+      [activites[0].titre, `Plus de ${personnes} personnes`],
+      ['Assainissement de Kagbelen Plateau et de Basfonds', `Plus de ${menages} ménages`],
       ['Formation Enabel', 'Cadres du secteur de l’assainissement, dont l’équipe de MaSVie'],
-      ['Formation des jeunes', 'Jeunes de 13 quartiers et de 8 communes'],
+      ['Formation des jeunes', `Jeunes de ${resultats.quartiers} quartiers et de ${resultats.communes} communes`],
     ],
   },
   {
     title: 'Principaux résultats', paragraphs: [],
     items: [
-      'Changement des comportements : plus de 500 personnes, surtout des femmes commerçantes du marché de Kagbelen Plateau, connaissent mieux les règles d’hygiène et le lien entre la salubrité et la santé des familles.',
-      'Cadre de vie plus sain : les lieux publics de Kagbelen Plateau et de Basfonds ont été assainis, au bénéfice de plus de 250 ménages. Les risques de maladies liées à l’insalubrité ont ainsi diminué.',
+      `Changement des comportements : plus de ${personnes} personnes, surtout des femmes commerçantes du marché de Kagbelen Plateau, connaissent mieux les règles d’hygiène et le lien entre la salubrité et la santé des familles.`,
+      `Cadre de vie plus sain : les lieux publics de Kagbelen Plateau et de Basfonds ont été assainis, au bénéfice de plus de ${menages} ménages. Les risques de maladies liées à l’insalubrité ont ainsi diminué.`,
       'Implication des communautés : les habitants ont participé directement aux opérations de nettoyage et se sont engagés à garder leur environnement propre.',
       'Capacités de l’ONG renforcées : la participation à l’atelier d’Enabel a apporté de nouvelles compétences à l’équipe de MaSVie et l’a rapprochée des acteurs du secteur de l’assainissement.',
-      'Jeunes formés : les jeunes de 13 quartiers et de 8 communes maîtrisent désormais les techniques de collecte et de transformation des déchets. Ces compétences peuvent leur procurer des revenus.',
+      `Jeunes formés : les jeunes de ${resultats.quartiers} quartiers et de ${resultats.communes} communes maîtrisent désormais les techniques de collecte et de transformation des déchets. Ces compétences peuvent leur procurer des revenus.`,
       'Reconnaissance de l’ONG : la distinction de la présidente renforce la visibilité et la crédibilité de MaSVie.',
     ],
   },

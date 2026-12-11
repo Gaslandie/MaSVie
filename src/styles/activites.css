@@ -1,0 +1,71 @@
+.liste-activites {
+  margin: clamp(1.5rem, 2.2vw, 2.25rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.liste-activites > li {
+  padding-block: clamp(2rem, 3.6vw, 3.75rem);
+  border-block-start: 1px solid var(--site-trait);
+}
+.liste-activites > li:first-child {padding-block-start: clamp(1.5rem, 2.5vw, 2.75rem)}
+.liste-activites > li:last-child {padding-block-end: 0}
+.liste-activites .heading {text-wrap: balance}
+.activite-intro > .heading {margin-block-end: 1rem}
+.activite-description {max-width: var(--lecture)}
+.activite-description > p {margin: 0}
+.activite-sans-photo {align-items: baseline}
+
+.recit-activite {margin-block-start: .85rem}
+.recit-activite summary {cursor: pointer; list-style: none}
+.recit-activite summary::-webkit-details-marker {display: none}
+.recit-activite summary::after {
+  content: '';
+  width: .45em;
+  height: .45em;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-.12em) rotate(45deg);
+}
+.recit-activite[open] summary::after {transform: translateY(.12em) rotate(225deg)}
+.recit-texte {
+  margin-block-start: .5rem;
+  padding-inline-start: clamp(.875rem, 1.6vw, 1.5rem);
+  border-inline-start: 2px solid var(--site-trait);
+}
+.recit-texte .heading-subsection {font-size: 1.125rem; line-height: 1.45}
+.recit-texte p:last-child {margin-block-end: 0}
+
+.photos-activite {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  align-items: center;
+  gap: clamp(.65rem, 1vw, 1rem);
+}
+.photos-activite img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.photos-activite img:only-child {max-width: min(100%, 42rem); justify-self: center}
+.photos-activite img.photo-verticale {
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  max-height: 24rem;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+@media (width > 62rem) {
+  .liste-activites .site-partage {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+@media (max-width: 62rem) {
+  .liste-activites .site-partage {row-gap: 1.25rem}
+}
+@media (max-width: 30rem) {
+  .photos-activite img {aspect-ratio: auto}
+}

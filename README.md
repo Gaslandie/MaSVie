@@ -57,3 +57,13 @@ Pour les prochaines rubriques, placer `data-apparition=""` sur chaque grande sec
 Les titres utilisent le composant `Heading`. Le niveau HTML suit la structure du document. Les styles de référence pour les titres et les alignements ont été consultés le 30 novembre 2026. [GOV.UK, Headings](https://design-system.service.gov.uk/styles/headings/) · [USWDS, Typography](https://designsystem.digital.gov/components/typography/)
 
 Chaque push sur `main` lance la compilation et la publication de `dist/` sur GitHub Pages. Pour reproduire localement le build du dépôt, utiliser `npm run build -- --base /MaSVie/`.
+
+### Portraits de l’équipe — 11 décembre 2026
+
+Les portraits et informations transmis par Gassama sont associés explicitement dans `src/content/equipe.ts`. Les identités manquantes ne sont pas déduites des photos. Les fichiers sources restent préservés ; les trois nouvelles photos sont intégrées en WebP, sans envoi externe.
+
+Référence vérifiée dans le navigateur : [équipe de Global EcoAction](https://globalecoaction.org/fr/equipe/), portraits circulaires de 220 px, grille espacée, nom et fonction sous la photo. Ce principe est repris avec les couleurs et titres existants de MaSVie. La description des images suit les recommandations du [W3C pour les images informatives](https://www.w3.org/WAI/tutorials/images/informative/).
+
+Les portraits retirés de la galerie (`portrait-3.webp` et `portrait-6.webp`) restent conservés dans les fichiers sources.
+
+Contrôles locaux : images chargées, bonne association des informations fournies, absence de débordement horizontal à 320, 390 et 1440 px ; légendes sans débordement avec texte à 200 % sur ordinateur. Contrastes du nom et du poste sur le fond de section : 6,21:1 et 12,87:1. Compilation avec la base `/MaSVie/` réussie. Limite hors de cette retouche : à 320 px et texte à 200 %, l’en-tête existant devient trop haut et coupe le nom du site sur plusieurs lignes.

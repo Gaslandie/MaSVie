@@ -11,8 +11,8 @@ export function DateEnFrancais({ date }: { date: string }) {
 }
 
 type TitleRole = 'page' | 'section' | 'subsection'
-export function Heading({ level, role, id, children }: {level: 1 | 2 | 3, role: TitleRole, id?: string, children: ReactNode}) {
-  const Tag = ('h' + level) as 'h1' | 'h2' | 'h3'
+export function Heading({ level, role, id, children }: {level: 1 | 2 | 3 | 4, role: TitleRole, id?: string, children: ReactNode}) {
+  const Tag = ('h' + level) as 'h1' | 'h2' | 'h3' | 'h4'
   return <Tag id={id} className={'heading heading-' + role}>{children}</Tag>
 }
 export function ActionLink({ href, children, showArrow = true }: {href: string, children: ReactNode, showArrow?: boolean}) {

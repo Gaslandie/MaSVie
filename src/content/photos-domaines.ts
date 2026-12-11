@@ -1,54 +1,14 @@
-// Photographies d’illustration. Les fiches d’origine précisent le contexte et les droits.
-import sante from '../assets/domaine-sante.webp'
-import education from '../assets/domaine-education.webp'
-import assistance from '../assets/domaine-assistance.webp'
-import environnement from '../assets/domaine-environnement.webp'
-import participation from '../assets/domaine-participation.webp'
+// Photos transmises par MaSVie pour présenter ses activités et son équipe.
+import marche from '../../selection-photos/activite-01-kagbelen-plateau/01-femmes-au-marche.webp'
+import nettoyage from '../../selection-photos/activite-01-kagbelen-plateau/02-nettoyage-collectif.webp'
+import formation from '../../selection-photos/activite-05-formation-jeunes/atelier-en-salle.webp'
+import echanges from '../../selection-photos/activite-03-formation-enabel/01-echanges-en-atelier.webp'
+import actionSociale from '../../selection-photos/equipe/action-sociale.webp'
 
 export const photosDomaines = {
-  sante: {
-    src: sante, width: 960, height: 720,
-    alt: "Des bénévoles de la Croix-Rouge échangent avec des habitants en Guinée.",
-    legende: "Sensibilisation communautaire en Guinée",
-    auteur: "CDC Global",
-    source: "https://commons.wikimedia.org/wiki/File:Guinea_Red_Cross_volunteers_(3).jpg",
-    licence: "CC BY 2.0",
-    droits: "https://creativecommons.org/licenses/by/2.0",
-  },
-  education: {
-    src: education, width: 500, height: 489,
-    alt: "Deux écolières tiennent des livres devant leurs camarades.",
-    legende: "Écolières à Conakry, Guinée",
-    auteur: "Laura Lartigue (USAID)",
-    source: "https://commons.wikimedia.org/wiki/File:Guinea_schoolgirls.jpg",
-    licence: "Domaine public",
-    droits: "",
-  },
-  assistance: {
-    src: assistance, width: 960, height: 540,
-    alt: "Des colis sont déposés près d’un véhicule pendant une distribution.",
-    legende: "Distribution de vivres à John Obey, Sierra Leone",
-    auteur: "JuliaBroska",
-    source: "https://commons.wikimedia.org/wiki/File:Food_Distribution_for_an_ebola_affected_family_John_Obey_Sierra_Leone.jpg",
-    licence: "CC BY-SA 4.0",
-    droits: "https://creativecommons.org/licenses/by-sa/4.0",
-  },
-  environnement: {
-    src: environnement, width: 297, height: 450,
-    alt: "Des enfants se tiennent derrière des rangs de jeunes plants.",
-    legende: "Pépinière de reboisement à Guéckédou, Guinée",
-    auteur: "Archives USAID",
-    source: "https://commons.wikimedia.org/wiki/File:Guinea_tree_nursery.jpg",
-    licence: "Domaine public",
-    droits: "",
-  },
-  participation: {
-    src: participation, width: 960, height: 540,
-    alt: "Un homme prend la parole au milieu d’une assemblée.",
-    legende: "Réunion sur la gestion d’une forêt en Sierra Leone",
-    auteur: "E. Benya / USAID",
-    source: "https://commons.wikimedia.org/wiki/File:Community_meeting_(8330375152).jpg",
-    licence: "Domaine public",
-    droits: "",
-  },
+  sante: { src: marche, width: 1280, height: 720, alt: 'Des commerçantes réunies devant les étals.', legende: 'Sensibilisation à l’hygiène au marché de Kagbelen Plateau' },
+  education: { src: formation, width: 1080, height: 607, alt: 'Des participants suivent une présentation en salle.', legende: 'Formation des jeunes à la gestion des déchets' },
+  environnement: { src: nettoyage, width: 1280, height: 720, alt: 'Des habitants nettoient la rue avec des balais et une brouette.', legende: 'Nettoyage collectif à Kagbelen Plateau' },
+  assistance: { src: actionSociale, width: 800, height: 803, alt: 'Portrait de Saliou Barry.', legende: 'Saliou Barry, secrétaire Action sociale et mobilisation des ressources' },
+  participation: { src: echanges, width: 1280, height: 963, alt: 'Des participants échangent autour des tables.', legende: 'Échanges en atelier sur l’assainissement' },
 }

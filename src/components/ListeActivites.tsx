@@ -1,0 +1,31 @@
+import type { Activite } from '../content/activites-client'
+import { Heading } from './ui'
+import '../styles/activites.css'
+
+export function ListeActivites({ activites }: { activites: readonly Activite[] }) {
+  return <ol className="liste-activites" role="list">
+    {activites.map(({ titre, texte, recit, photos = [] }, index) => {
+      const avecPhotos = photos.length > 0
+      return <li key={titre} className={avecPhotos ? 'site-partage' : undefined}>
+        <div className={avecPhotos ? 'activite-intro' : 'site-partage activite-sans-photo'}>
+          <Heading level={3} role="subsection">{index + 1}. {titre}</Heading>
+          <div className="activite-description">
+            <p>{texte}</p>
+            {recit && <details className="recit-activite">
+              <summary className="site-lien">Le récit de l’activité<span className="lecteur-seul"> : {titre}</span></summary>
+              <div className="recit-texte">
+                <Heading level={4} role="subsection">{recit.titre}</Heading>
+                <p><em>{recit.accroche}</em></p>
+                <p>{recit.paragraphe}</p>
+              </div>
+            </details>}
+          </div>
+        </div>
+        {avecPhotos && <div className="photos-activite">
+          {photos.map(photo => <img key={photo.src} {...photo} loading="lazy"
+            className={photo.height > photo.width ? 'photo-verticale' : undefined} />)}
+        </div>}
+      </li>
+    })}
+  </ol>
+}

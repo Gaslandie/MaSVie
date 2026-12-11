@@ -9,13 +9,7 @@ export function InterventionPhoto({ id }: {id: keyof typeof photosDomaines}) {
   return <figure className="interventions-photo">
     <div className="interventions-image">
       <img src={photo.src} width={photo.width} height={photo.height} loading="lazy" alt={photo.alt} />
-      <EtiquetteImageTemporaire />
     </div>
-    <figcaption>
-      <span>Illustration · {photo.legende}</span>
-      <a href={photo.source}>{photo.auteur}</a> · {photo.droits
-        ? <a href={photo.droits}>{photo.licence}</a> : photo.licence}
-      {photo.droits && ' · Format WebP adapté'}
-    </figcaption>
+    <figcaption>{photo.legende}</figcaption>
   </figure>
 }

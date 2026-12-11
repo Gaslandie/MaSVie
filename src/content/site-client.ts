@@ -1,5 +1,6 @@
-import { bilanActivites, synthese } from './activites-client'
+import { bilanActivites, indicateurs } from './activites-client'
 import { organisation } from './organisation'
+import { membres } from './equipe'
 
 const { siege, coordonnees } = organisation
 
@@ -19,13 +20,7 @@ export const siteClient = {
     "domaines": "Nos domaines d’action en bref",
     "chiffres": {
       "title": "MaSVie en chiffres",
-      "paragraphs": [synthese],
-      "items": [
-        "[Nombre] bénéficiaires touchés",
-        "[Nombre] projets réalisés",
-        "[Nombre] localités ou préfectures couvertes",
-        "[Nombre] bénévoles engagés"
-      ]
+      "items": indicateurs
     },
     "appel": [
       "Chaque geste compte. Rejoignez-nous comme partenaire, bénévole ou donateur, et contribuez à une Guinée plus saine, plus instruite et plus solidaire.",
@@ -172,8 +167,7 @@ export const siteClient = {
       {
         "title": "Notre équipe",
         "paragraphs": [],
-        "portraits": Object.values(import.meta.glob<string>('../../selection-photos/equipe/portrait-*.webp', { eager: true, import: 'default' })),
-        "pending": "Noms et fonctions des membres",
+        "membres": membres,
         "id": "equipe"
       }
     ]
