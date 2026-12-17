@@ -25,24 +25,27 @@ export function HomePage() {
           </div>
         </div>
       </div>
-
     </section>
-    <ClientSection section={accueil.bienvenue} />
-    <section className="accueil-section accueil-domaines"><div className="site-largeur">
+    <ClientSection section={accueil.bienvenue}>
+      <a className="site-lien" href={rubriqueHref('organisation')}>Qui sommes-nous <span aria-hidden="true">→</span></a>
+    </ClientSection>
+    <section className="accueil-section accueil-domaines" data-apparition=""><div className="site-largeur">
       <Heading level={2} role="section">{accueil.domaines}</Heading>
       <div className="accueil-galerie">{domaines.map(d => <article key={d.id}>
         <InterventionPhoto id={d.id} />
         <div className="accueil-domaine-texte">
-          <Heading level={3} role="subsection"><a href={rubriqueHref('domaines') + '#' + d.id}>{d.court}</a></Heading>
+          <Heading level={3} role="subsection">
+            <a href={rubriqueHref('domaines') + '#' + d.id}>{d.court} <span aria-hidden="true">↗</span></a>
+          </Heading>
           <p>{d.resume}</p>
         </div>
       </article>)}</div>
     </div></section>
-    <section className="client-section"><div className="site-largeur">
+    <section className="client-section" data-apparition=""><div className="site-largeur">
       <Heading level={2} role="section">{accueil.chiffres.title}</Heading>
       <Chiffres items={accueil.chiffres.items} />
     </div></section>
-    <section className="accueil-section accueil-contact"><div className="site-largeur">
+    <section className="accueil-section accueil-contact" data-apparition=""><div className="site-largeur">
       <p>{accueil.appel[0]}</p><ActionLink href={rubriqueHref('soutien')}>{accueil.appel[1]}</ActionLink>
     </div></section>
   </>

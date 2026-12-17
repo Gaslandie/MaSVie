@@ -4,6 +4,8 @@
 .site-largeur {width: var(--site-largeur); margin-inline: auto}
 .site-public .skip {position: fixed; z-index: 30; padding-inline: 1rem}
 .site-public .site-sample :is(main, main [id]) {scroll-margin-block-start: calc(var(--site-hauteur-entete) + .8rem)}
+.site-public .site-sample :is(a, button, input, select, textarea, summary) {scroll-margin-block: calc(var(--site-hauteur-entete) + .75rem) .75rem}
+.site-public .contenu-public :is(p, li, dd, td) {text-wrap: pretty}
 .site-public .lecteur-seul {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
 
 /* L’en-tête conserve sa hauteur quand on ouvre le menu. */
@@ -97,11 +99,19 @@
   .site-partage {grid-template-columns: minmax(0, 1fr)}
 }
 @media (max-width: 36rem) {
-  .site-public .mock-head {gap: .5rem}
+  .site-public {--site-hauteur-entete: min(5.375rem, 28vw)}
+  .site-public .mock-head {gap: .5rem; padding-block: min(.75rem, 3vw)}
   .site-public .signature {gap: .35rem}
   .site-public .signature .logo-window {width: 1.9rem; height: 1.9rem}
   .site-public .signature strong {font-size: 1.78rem}
   .site-signature {padding-inline-start: .55rem}
+}
+/* Le nom abrégé reste sur une ligne quand le visiteur agrandit le texte seul. */
+@container entete-site (width < 17rem) {
+  .site-signature {display: none}
+  .site-public .signature {gap: .25rem}
+  .site-public .signature strong {font-size: min(1.7rem, 14cqi); white-space: nowrap}
+  .site-public .signature .logo-window {width: min(1.8rem, 14cqi); height: auto; aspect-ratio: 1}
 }
 @media (max-width: 19rem) {
   .site-signature {display: none}

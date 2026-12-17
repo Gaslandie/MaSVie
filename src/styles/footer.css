@@ -22,7 +22,7 @@
   font-size: var(--petit);
 }
 .site-footer .heading {margin: 0 0 .75rem; font-size: 1.15rem; font-weight: 650; line-height: 1.4; color: inherit}
-.footer-contact address {font-style: normal}
+.footer-contact address {display: grid; justify-items: start; font-style: normal}
 .footer-contact address a, .footer-lien {
   display: inline-flex; align-items: center; min-height: var(--cible-interactive); gap: .65rem;
   color: inherit; text-decoration: underline; text-underline-offset: .22em;
@@ -42,6 +42,10 @@
   .footer-identite {grid-column: 1 / -1}
 }
 @media (max-width: 36rem) {
-  .footer-colonnes {grid-template-columns: minmax(0, 1fr); gap: 1.5rem}
+  .footer-colonnes {grid-template-columns: minmax(0, 1fr); gap: 1.5rem; text-align: center}
   .footer-identite {grid-column: auto}
+  .footer-identite p {margin-inline: auto}
+  .footer-identite .footer-devise {padding: 0; border: 0}
+  .footer-contact address {justify-items: center}
+  .footer-reseaux ul, .footer-bas {justify-content: center}
 }

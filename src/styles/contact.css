@@ -1,12 +1,29 @@
 .contact-disposition {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 2.5rem clamp(2rem, 5.5vw, 6rem);
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start; gap: 1.25rem clamp(2rem, 5vw, 5rem); border: 0;
+  padding-block: clamp(2rem, 4vw, 4rem);
 }
-.contact-disposition section {padding: 0; border: 0}
-.contact-disposition .heading {color: var(--site-primaire)}
+.contact-disposition address {margin-top: 1rem; font-style: normal; max-width: 44ch; text-wrap: pretty}
+.contact-carte {margin: 0; grid-area: 1 / 2 / 3; align-self: stretch; display: flex; flex-direction: column}
+.contact-carte iframe {
+  display: block; flex: 1; width: 100%; min-height: 21rem;
+  border: 1px solid var(--site-trait); border-radius: var(--site-rayon-panneau); background: var(--brume);
+}
+.contact-carte figcaption {
+  display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: center; justify-content: space-between;
+  margin-top: .65rem; font-size: var(--petit); color: var(--site-texte-secondaire);
+}
+.contact-carte .site-lien {gap: .45rem; text-decoration: underline}
+.contact-direct {display: grid; gap: 1rem; margin: 0}
+.contact-direct > div {min-width: 0; border-top: 1px solid var(--site-trait); padding-block-start: .85rem}
+.contact-direct dt {font-weight: 650; color: var(--site-primaire)}
+.contact-direct dd {margin: .25rem 0 0; display: flex; gap: 0 1.7rem; flex-wrap: wrap}
+.contact-direct a {
+  display: inline-flex; align-items: center; min-height: var(--cible-interactive);
+  max-width: 100%; color: var(--encre); font-size: 1rem; overflow-wrap: anywhere;
+}
+.contact-ecrire {background: var(--site-fond-doux); border: 0; padding-block: clamp(2.5rem, 5vw, 5rem)}
+.contact-ecrire > div {max-width: 52rem}
 .contact-formulaire {display: grid; gap: 1.35rem; margin-top: 1.5rem}
 .contact-formulaire .contact-note {
   margin: 0;
@@ -32,26 +49,11 @@
 .contact-aide, .contact-retour {margin: 0}
 .contact-retour:not(:empty) {padding: .75rem 1rem; background: var(--feuille-pale); color: var(--foret)}
 .contact-retour:empty {margin-top: -1.35rem}
-.contact-siege {padding: clamp(1.2rem, 2.6vw, 2.35rem); background: var(--site-fond-doux); border-top: .2rem solid var(--site-primaire)}
-.contact-siege address {margin: .75rem 0 1.1rem; font-style: normal}
-.contact-carte iframe {
-  display: block; margin-top: .8rem; border: 0; width: 100%; height: auto; min-height: 16rem;
-  aspect-ratio: 900 / 550; border-radius: .25rem;
-}
-.contact-carte button {border-radius: .25rem; font-size: 1rem; text-align: start}
-.contact-carte .site-lien {display: flex; width: fit-content}
-.contact-partenariats {margin-top: 1.3rem; padding-top: 1.3rem; border-top: 1px solid var(--site-trait)}
-.contact-direct {display: grid; gap: .8rem; margin: 1rem 0 0}
-.contact-direct > div {min-width: 0}
-.contact-direct dt {font-size: var(--petit); font-weight: 650; color: var(--site-texte-secondaire)}
-.contact-direct dd {margin: 0}
-.contact-direct a {
-  display: flex; align-items: center; width: fit-content; max-width: 100%; min-height: var(--cible-interactive);
-  padding-block: .25rem; color: var(--site-primaire); font-size: 1rem; line-height: 1.45; overflow-wrap: anywhere;
-}
-.contact-partenariats .site-lien {margin-top: .65rem}
+.contact-formulaire .contact-note {max-width: none}
 @media (max-width: 54rem) {
   .contact-disposition {grid-template-columns: minmax(0, 1fr)}
+  .contact-carte {grid-area: auto}
+  .contact-carte iframe {min-height: clamp(15rem, 55vw, 22rem)}
 }
 @media (max-width: 36rem) {
   .contact-identite {grid-template-columns: minmax(0, 1fr)}

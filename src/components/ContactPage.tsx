@@ -15,20 +15,17 @@ const carteInteractive = 'https://maps.google.com/maps?' + new URLSearchParams({
 })
 
 function CarteQuartier() {
-  const [ouverte, setOuverte] = useState(false)
-  return <div className="contact-carte">
-    <button type="button" aria-controls="carte-quartier" aria-expanded={ouverte} onClick={() => setOuverte(!ouverte)}>
-      {ouverte ? 'Masquer Google Maps' : 'Afficher Google Maps'}
-    </button>
-    <div id="carte-quartier" hidden={!ouverte}>
-      {ouverte && <iframe title={'Carte Google Maps du quartier de ' + siege.quartier}
-        src={carteInteractive} referrerPolicy="no-referrer"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />}
-    </div>
-    <a className="site-lien" href={vueQuartier} target="_blank" rel="noopener noreferrer">
-      Ouvrir dans Google Maps <span className="lecteur-seul">(nouvel onglet)</span><span aria-hidden="true">↗</span>
-    </a>
-  </div>
+  return <figure className="contact-carte" id="carte-quartier">
+    <iframe title={'Carte du quartier de ' + siege.quartier + ' sur Google Maps'}
+      src={carteInteractive} referrerPolicy="no-referrer"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />
+    <figcaption>
+      <span>Vue du quartier. L’emplacement exact du siège reste à confirmer.</span>
+      <a className="site-lien" href={vueQuartier} target="_blank" rel="noopener noreferrer">
+        Ouvrir dans Google Maps <span className="lecteur-seul">(nouvel onglet)</span><span aria-hidden="true">↗</span>
+      </a>
+    </figcaption>
+  </figure>
 }
 
 type Erreurs = { email?: string; message?: string }
@@ -76,7 +73,7 @@ function FormulaireContact() {
         <input id="contact-nom" autoComplete="name" maxLength={100} />
       </div>
       <div className="contact-champ">
-        <label htmlFor="contact-email">E-mail</label>
+        <label htmlFor="contact-email">E-mail <span>(obligatoire)</span></label>
         <input id="contact-email" type="email" autoComplete="email" required maxLength={254}
           aria-invalid={erreurs.email ? true : undefined} aria-describedby={erreurs.email ? 'contact-erreur-email' : undefined} />
         {erreurs.email && <p className="contact-erreur" id="contact-erreur-email">{erreurs.email}</p>}
@@ -93,7 +90,7 @@ function FormulaireContact() {
       </div>
     </div>
     <div className="contact-champ">
-      <label htmlFor="contact-message">Message</label>
+      <label htmlFor="contact-message">Message <span>(obligatoire)</span></label>
       <p className="contact-aide" id="contact-longueur">3 000 caractères maximum.</p>
       <textarea id="contact-message" rows={6} required maxLength={limiteMessage}
         aria-invalid={erreurs.message ? true : undefined}
@@ -107,22 +104,27 @@ function FormulaireContact() {
 
 export function ContactPage() {
   return <article className="rubrique-contact">
-    <RubriqueHero id="contact" titre={contact.title} introduction={contact.intro} />
-    <div className="site-largeur contact-disposition">
-      <section data-apparition="">
+    <RubriqueHero id="contact" titre={contact.title} introduction={contact.intro}
+      raccourci={{ cible: 'titre-formulaire', libelle: 'Écrire un message' }} />
+    <section className="site-largeur contact-disposition" aria-labelledby="titre-coordonnees" data-apparition="">
+      <div>
+        <Heading level={2} role="section" id="titre-coordonnees">{contact.siege.title}</Heading>
+        <address>{contact.siege.adresse}</address>
+      </div>
+      <CarteQuartier />
+      <dl className="contact-direct">
+        {contact.coordonnees.map(([label, value]) => <div key={label}>
+          <dt>{label}</dt>
+          <dd>{typeof value === 'string' ? value : value.map(({ libelle, lien }) =>
+            <a key={lien} href={lien}>{libelle}</a>)}</dd>
+        </div>)}
+      </dl>
+    </section>
+    <section className="contact-ecrire" data-apparition="">
+      <div className="site-largeur">
         <Heading level={2} role="section" id="titre-formulaire">Formulaire de contact</Heading>
         <FormulaireContact />
-      </section>
-      <aside className="contact-siege" aria-label="Coordonnées de MaSVie" data-apparition="">
-        <table className="contact-infos" id="titre-coordonnees">
-          <thead><tr>{contact.headers.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
-          <tbody>{contact.rows.map(([label, value]) => <tr key={label}><th scope="row">{label}</th>
-            <td>{typeof value === 'string' ? value : value.map(({ libelle, lien }, i) => <span key={lien}>
-              {i > 0 && ' / '}<a href={lien}>{libelle}</a>
-            </span>)}</td></tr>)}</tbody>
-        </table>
-        <CarteQuartier />
-      </aside>
-    </div>
+      </div>
+    </section>
   </article>
 }

@@ -1,0 +1,17 @@
+.organisation .client-section {background: var(--papier)}
+.organisation #histoire p {margin: 1.15rem 0 0}
+.organisation-engagements, .organisation #equipe {background: var(--site-fond-doux)}
+.organisation-engagements > div {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7%}
+.organisation-engagements .client-section {background: transparent}
+.organisation-engagements .client-section .site-largeur {width: 100%}
+.organisation-engagements p {margin: 1.35rem 0}
+.organisation-engagements ul {margin: 0; padding-left: 1.2rem}
+.organisation-engagements li {padding-inline-start: .5rem}
+.organisation #devise {background: var(--site-primaire); text-align: center; color: var(--papier)}
+.organisation #devise .heading {color: var(--site-accent-clair); font-size: var(--site-corps); font-weight: 650}
+.organisation #devise p {margin: .75rem auto 0; font-size: clamp(1.45rem, 2.6vw, 2.65rem); line-height: 1.4; text-wrap: balance}
+.organisation #equipe:focus-visible {outline-offset: -3px}
+@media (max-width: 56rem) {
+  .organisation-engagements > div {grid-template-columns: minmax(0, 1fr); gap: 0}
+  .organisation #mission {border-top: 1px solid var(--site-trait)}
+}

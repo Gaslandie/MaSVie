@@ -6,7 +6,7 @@ export function ListeActivites({ activites }: { activites: readonly Activite[] }
   return <ol className="liste-activites" role="list">
     {activites.map(({ titre, texte, recit, photos = [] }, index) => {
       const avecPhotos = photos.length > 0
-      return <li key={titre} className={avecPhotos ? 'site-partage' : undefined}>
+      return <li key={titre} data-apparition="" className={avecPhotos ? 'site-partage' : undefined}>
         <div className={avecPhotos ? 'activite-intro' : 'site-partage activite-sans-photo'}>
           <Heading level={3} role="subsection">{index + 1}. {titre}</Heading>
           <div className="activite-description">

@@ -1,5 +1,6 @@
 // Présentation de l’ONG, sections 2 et 17.
 const anneeCreation = 2020
+const numeroDons = '+224 624 80 80 02'
 const siege = {
   quartier: 'Kagbelen Plateau', commune: 'Kagbelen', ville: 'Conakry', pays: 'République de Guinée',
   // Centre du quartier pour Google Maps. L’entrée du siège reste à préciser.
@@ -54,7 +55,8 @@ export const organisation = {
     beneficiaires: 'Populations guinéennes, notamment les enfants, les femmes, les personnes vulnérables et les communautés rurales.',
     representationLegale: 'Mme Djeinabou Konkola Barry et M. Saliou Diallo',
     courriels: ['djeinaboukonkola@gmail.com', 'saliou.diallo.oury@gmail.com'],
-    telephones: ['+224 628 99 16 69', '+224 624 80 80 02'].map(libelle => ({
+    numeroDons,
+    telephones: ['+224 628 99 16 69', numeroDons].map(libelle => ({
       libelle, lien: 'tel:' + libelle.replaceAll(' ', ''),
     })),
   },

@@ -16,7 +16,7 @@
 .activite-sans-photo {align-items: baseline}
 
 .recit-activite {margin-block-start: .85rem}
-.recit-activite summary {cursor: pointer; list-style: none}
+.recit-activite summary {cursor: pointer; list-style: none; max-width: 100%; padding-right: .2rem}
 .recit-activite summary::-webkit-details-marker {display: none}
 .recit-activite summary::after {
   content: '';

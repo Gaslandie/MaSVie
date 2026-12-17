@@ -12,7 +12,7 @@ const reseaux = [
 
 export function SiteFooter() {
   const { footer, contact } = siteClient
-  const telephone = organisation.coordonnees.telephones[0]
+  const { telephones } = organisation.coordonnees
   return <footer id="pied-de-page" className="site-footer">
     <div className="footer-interieur">
       <div className="footer-colonnes">
@@ -27,8 +27,8 @@ export function SiteFooter() {
         <div className="footer-contact">
           <Heading level={2} role="subsection">Contact</Heading>
           <address>
-            {footer.adresseCourte}<br />
-            <a href={telephone.lien}>{telephone.libelle}</a>
+            {footer.adresseCourte}
+            {telephones.map(({ lien, libelle }) => <a key={lien} href={lien}>{libelle}</a>)}
           </address>
           <a className="footer-lien" href={rubriqueHref('contact')}>{contact.title} <span aria-hidden="true">→</span></a>
         </div>

@@ -11,6 +11,7 @@ export const siteClient = {
     "sousTitre": "Ensemble pour la santé, l’éducation et la dignité des communautés guinéennes",
     "devise": organisation.devise,
     "bienvenue": {
+      "id": "bienvenue",
       "title": "Bienvenue chez MaSVie",
       "paragraphs": [
         "Ma Santé Ma Vie (MaSVie) est une organisation non gouvernementale guinéenne créée en 2020. Nous agissons pour améliorer durablement les conditions de vie des populations, en particulier des enfants, des femmes, des personnes vivant avec un handicap et des communautés rurales et périurbaines.",
@@ -71,16 +72,17 @@ export const siteClient = {
   },
   "organisation": {
     "title": "Qui sommes-nous",
-    "intro": "",
-    "sections": [
-      {
+    "intro": "Créée en 2020 et basée à Conakry, Ma Santé Ma Vie (MaSVie) est une ONG guinéenne engagée pour le bien-être des populations.",
+    "sections": {
+      "histoire": {
+        "id": "histoire",
         "title": "Notre histoire",
         "paragraphs": [
-          "Créée en 2020 et basée à Conakry, Ma Santé Ma Vie (MaSVie) est une ONG guinéenne engagée pour le bien-être des populations. Elle est née d’un constat : malgré les efforts réalisés, de nombreuses communautés restent confrontées à l’analphabétisme, à la pauvreté, aux difficultés d’accès à l’éducation et aux services sociaux de base, à la dégradation de l’environnement et à la vulnérabilité de certaines catégories de la population.",
+          "Elle est née d’un constat : malgré les efforts réalisés, de nombreuses communautés restent confrontées à l’analphabétisme, à la pauvreté, aux difficultés d’accès à l’éducation et aux services sociaux de base, à la dégradation de l’environnement et à la vulnérabilité de certaines catégories de la population.",
           "Face à ces défis, MaSVie mise sur l’éducation, la sensibilisation, la participation citoyenne et la mobilisation de l’ensemble des acteurs publics, privés et communautaires pour construire des solutions durables, adaptées aux réalités locales."
         ]
       },
-      {
+      "vision": {
         "title": "Notre vision",
         "paragraphs": [
           "Une Guinée où toutes les populations, sans distinction d’origine sociale, de religion, d’ethnie, de sexe, d’âge ou de situation de handicap, bénéficient :"
@@ -94,7 +96,7 @@ export const siteClient = {
         ],
         "id": "vision"
       },
-      {
+      "mission": {
         "title": "Notre mission",
         "paragraphs": [
           "Concevoir et mettre en œuvre des projets et programmes qui :"
@@ -110,14 +112,14 @@ export const siteClient = {
         ],
         "id": "mission"
       },
-      {
+      "devise": {
         "title": "Notre devise",
         "paragraphs": [
           organisation.devise
         ],
         "id": "devise"
       },
-      {
+      "valeurs": {
         "title": "Nos valeurs",
         "paragraphs": [],
         "headers": [
@@ -164,23 +166,21 @@ export const siteClient = {
         ],
         "id": "valeurs-fondamentales"
       },
-      {
+      "equipe": {
         "title": "Notre équipe",
         "paragraphs": [],
         "membres": membres,
         "id": "equipe"
       }
-    ]
+    }
   },
   "approche": {
     "title": "Notre approche et nos bénéficiaires",
-    "intro": "",
-    "sections": [
-      {
+    "intro": "MaSVie construit chaque intervention avec les communautés, pour des solutions adaptées aux réalités locales et durables.",
+    "sections": {
+      "approche": {
         "title": "Notre approche",
-        "paragraphs": [
-          "MaSVie construit chaque intervention avec les communautés, pour des solutions adaptées aux réalités locales et durables."
-        ],
+        "paragraphs": [],
         "headers": [
           "Approche",
           "Ce que nous faisons"
@@ -216,7 +216,7 @@ export const siteClient = {
           ]
         ]
       },
-      {
+      "beneficiaires": {
         "title": "Nos bénéficiaires",
         "paragraphs": [
           "Nos interventions s’adressent à la population guinéenne, sans distinction d’origine, de religion, d’ethnie, de sexe ou de situation sociale, et en particulier :"
@@ -230,13 +230,14 @@ export const siteClient = {
           "aux collectivités locales et aux services déconcentrés de l’État."
         ]
       },
-      {
+      "zone": {
+        "id": "zone-intervention",
         "title": "Notre zone d’intervention",
         "paragraphs": [
           "MaSVie intervient sur l’ensemble du territoire national, depuis son siège de Conakry, avec la possibilité d’ouvrir des antennes à l’extérieur de la Guinée."
         ]
       }
-    ]
+    }
   },
   "perspectives": {
     "title": "Nos objectifs et perspectives",
@@ -281,7 +282,7 @@ export const siteClient = {
   "soutien": {
     "title": "Nous soutenir",
     "intro": "Ensemble, nous allons plus loin. Il existe plusieurs façons de soutenir l’action de MaSVie.",
-    "sections": [
+    "engagements": [
       {
         "title": "Devenir partenaire",
         "paragraphs": [
@@ -297,35 +298,43 @@ export const siteClient = {
         ],
         "action": "Je m’engage",
         "objet": "Bénévolat"
-      },
-      {
-        "title": "Faire un don",
-        "paragraphs": [
-          "Votre contribution, même modeste, permet de scolariser un enfant, d’équiper une communauté en latrines ou d’apporter une aide à une personne vulnérable. MaSVie s’engage à rendre compte de l’utilisation de chaque don."
-        ],
-        "action": "Faire un don",
-        "objet": "Don",
-        "pending": "[Préciser les moyens de paiement : Orange Money, virement bancaire, etc.]"
-      },
-      {
-        "title": "Ils nous font confiance",
-        "paragraphs": [],
-        "pending": "[Logos des partenaires et des institutions avec lesquelles MaSVie a déjà collaboré.]"
       }
-    ]
+    ],
+    "don": {
+      "id": "faire-un-don",
+      "title": "Faire un don",
+      "paragraphs": [
+        "Votre contribution, même modeste, permet de scolariser un enfant, d’équiper une communauté en latrines ou d’apporter une aide à une personne vulnérable. MaSVie s’engage à rendre compte de l’utilisation de chaque don."
+      ],
+      "orangeMoney": {
+        "titre": "Orange Money",
+        "numero": coordonnees.numeroDons
+      },
+      "remise": {
+        "titre": "En main propre",
+        "detail": "Contactez MaSVie pour un don en espèces ou en nature."
+      },
+      "banque": {
+        "titre": "Compte bancaire",
+        "detail": "Demandez le numéro de compte à MaSVie sur WhatsApp.",
+        "whatsapp": coordonnees.numeroDons,
+        "message": "Bonjour MaSVie, je souhaite faire un don par virement bancaire. Pourriez-vous me communiquer le numéro de compte de l’ONG, s’il vous plaît ? Merci."
+      }
+    },
+    "partenaires": {
+      "title": "Ils nous font confiance",
+      "paragraphs": [],
+      "pending": "[Logos des partenaires et des institutions avec lesquelles MaSVie a déjà collaboré.]"
+    }
   },
   "contact": {
     "title": "Contactez-nous",
     "intro": "Une question, une proposition de partenariat, une envie de vous engager ? L’équipe de MaSVie est à votre écoute.",
-    "headers": [
-      "Rubrique",
-      "Information"
-    ],
-    "rows": [
-      [
-        "Siège social",
-        `Quartier ${siege.quartier}, Commune de ${siege.commune}, ${siege.ville}, ${siege.pays}`
-      ],
+    "siege": {
+      "title": "Siège social",
+      "adresse": `Quartier ${siege.quartier}, Commune de ${siege.commune}, ${siege.ville}, ${siege.pays}`
+    },
+    "coordonnees": [
       [
         "Téléphone",
         coordonnees.telephones
@@ -336,7 +345,7 @@ export const siteClient = {
       ],
       [
         "Représentation légale",
-        "Mme Djeinabou Konkola Barry et M. Saliou Diallo"
+        coordonnees.representationLegale
       ],
       [
         "Zone d’intervention",

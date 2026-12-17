@@ -12,6 +12,27 @@
 }
 .rubrique-ouverture .heading-page {font-weight: 550; text-wrap: balance}
 .rubrique-ouverture p {margin: 1rem 0 0; max-width: 47ch; line-height: 1.6}
+.rubrique-illustree {display: grid; align-items: center; min-height: min(32vw, 37rem)}
+.rubrique-illustree > img {
+  position: absolute; z-index: -1; right: 0; width: 53%; height: 100%;
+  object-fit: cover; object-position: 50% 53%; clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+}
+.rubrique-illustree > .site-largeur {padding-block: clamp(2rem, 4vw, 4rem) calc(clamp(2rem, 4vw, 4rem) + var(--site-decoupe))}
+.rubrique-illustree .site-largeur > * {max-width: 46%}
+.rubrique-illustree p {font-size: clamp(1rem, 1.32vw, 1.25rem); text-wrap: pretty}
+.rubrique-ouverture .action {margin-top: 1.5rem; background: var(--site-accent); color: var(--encre)}
+.rubrique-ouverture .action span {font-size: 1.25rem; line-height: 1}
+.rubrique-ouverture :focus-visible {outline-color: var(--papier)}
+@media (max-width: 56rem) {
+  .rubrique-illustree > img {
+    position: static; display: block; width: 100%; height: auto; aspect-ratio: 1.62; max-height: 24rem;
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+  }
+  .rubrique-illustree > .site-largeur {padding-block: 1.25rem calc(2rem + var(--site-decoupe))}
+  .rubrique-illustree .site-largeur > * {max-width: 100%}
+  .rubrique-illustree .heading-page {font-size: clamp(1.9rem, 9.5vw, var(--site-titre-page))}
+  .rubrique-ouverture .action {margin-top: 1.1rem}
+}
 .rubrique-contenu .ap-pending {margin-block: 1.2rem 0}
 
 .rubrique-lecture {
@@ -112,4 +133,14 @@
   .rubrique-ouverture .heading-page, .rubrique-contenu .heading-section {font-size: clamp(1.2rem, 12.8vw, 1.45rem); hyphens: auto}
   .rubrique-renvoi, .rubrique-reperes {padding: .8rem 3vw}
   .fil-ariane {font-size: .8rem}
+}
+
+:is(.rubrique-contact, .page-actions) .rubrique-ouverture .site-largeur {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem;
+  padding-block: clamp(1.75rem, 3vw, 3rem) calc(clamp(1.75rem, 3vw, 3rem) + var(--site-decoupe));
+}
+:is(.rubrique-contact, .page-actions) .rubrique-ouverture .action {grid-area: 1 / 2 / 3; align-self: center; margin: 0}
+@media (max-width: 54rem) {
+  :is(.rubrique-contact, .page-actions) .rubrique-ouverture .site-largeur {display: block}
+  :is(.rubrique-contact, .page-actions) .rubrique-ouverture .action {margin-top: 1.1rem}
 }

@@ -9,13 +9,14 @@
   background: var(--encre); color: var(--papier);
 }
 .accueil-hero-image {position: absolute; z-index: -1; inset: 0; overflow: hidden}
-.accueil-hero-image img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover}
-.accueil-hero-image img {object-position: 50% 72%}
-.accueil-hero-contenu {align-self: center; padding-block: 3.15rem}
-.accueil-hero-carte {width: min(100%, 50rem); padding: 2.375rem 2.75rem; background: var(--site-panneau); border-radius: var(--site-rayon-panneau); box-shadow: var(--site-ombre)}
+.accueil-hero-image img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%}
+.accueil-hero-contenu {align-self: end; padding-block: 3.15rem clamp(3rem, 6vw, 6rem)}
+.accueil-hero-carte {width: min(100%, 44rem); padding: 2.375rem 2.75rem; background: var(--site-panneau); border-radius: var(--site-rayon-panneau); box-shadow: var(--site-ombre)}
 .accueil-hero-carte .heading-page {font-size: clamp(2.125rem, 3.5vw, 3.625rem); font-weight: 550; line-height: 1.12; color: var(--papier);}
 .accueil-hero-carte p {max-width: 60ch; margin: 1rem 0 0; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.6}
-.accueil-hero-carte .action, .accueil-contact .action {background: var(--site-accent); color: var(--encre); margin-block-start: 1.625rem}
+.accueil-hero-carte .client-actions {margin-top: 1.625rem}
+.accueil-hero-carte .action, .accueil-contact .action {background: var(--site-accent); color: var(--encre)}
+.accueil-hero-carte .action + .action {background: transparent; color: var(--papier); border: 1px solid currentColor}
 .accueil-hero :focus-visible, .accueil-bandeau :focus-visible {outline-color: var(--papier)}
 .accueil-bandeau {padding: 3.75rem 0 4rem; background: var(--site-primaire); color: var(--papier)}
 .accueil-bandeau .accueil-trois {gap: clamp(2rem, 3.4vw, 3rem)}
@@ -59,21 +60,51 @@
 }
 .accueil-vie article .action, .accueil-domaines article .action {margin-top: auto; font-size: .875rem; gap: .65rem}
 
-.accueil-domaines {background: var(--site-fond-galerie); padding-block: calc(var(--site-espace) + 1.5rem)}
+.accueil-domaines {background: var(--site-fond-galerie); padding-block: var(--site-espace)}
 .accueil-domaines::before {top: -1px; background: var(--papier); clip-path: polygon(0 0, 100% 0, 100% 100%)}
 .accueil-domaines::after {background: var(--site-fond-doux)}
 .accueil-domaines .accueil-tete .site-lien {margin-top: .65rem}
-.accueil-galerie {display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(1.5rem, 3.4vw, 3rem)}
-.accueil-galerie > article {flex: 0 1 calc((100% - 2 * clamp(1.5rem, 3.4vw, 3rem)) / 3); min-width: 0; display: flex; flex-direction: column; padding: .75rem .75rem 1.3rem; border: 1px solid var(--site-trait); border-radius: .375rem}
+/* Deux pistes par domaine pour centrer la dernière ligne. Les légendes partagent leur hauteur. */
+.accueil-galerie {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.25vw, 2.25rem); margin-top: 2rem;
+}
+.accueil-galerie > article {
+  position: relative; min-width: 0; grid-column: span 2; grid-row: span 2;
+  display: grid; grid-template-rows: subgrid; row-gap: 0;
+  background: var(--papier); border-radius: var(--site-rayon-panneau);
+}
+@media (width > 62rem) {
+  .accueil-galerie article:nth-child(3n+1):nth-last-child(2) {grid-column: 2 / span 2}
+}
+@media (36rem < width <= 62rem) {
+  .accueil-galerie {grid-template-columns: repeat(4, minmax(0, 1fr))}
+  .accueil-galerie article:last-child:nth-child(odd) {grid-column: 2 / span 2}
+}
+.accueil-galerie .interventions-image {border-radius: var(--site-rayon-panneau) var(--site-rayon-panneau) 0 0}
+.accueil-galerie .heading a {display: flex; justify-content: space-between; gap: .5rem; text-decoration: none}
+.accueil-galerie .heading a span {font-size: .85em}
+.accueil-galerie .heading a::after {content: ''; position: absolute; inset: 0; border-radius: var(--site-rayon-panneau)}
+.accueil-galerie .heading a:focus-visible {outline: none}
+.accueil-galerie .heading a:focus-visible::after {outline: 3px solid var(--couleur-focus); outline-offset: 4px}
 .accueil-galerie figure {margin: 0}
 .accueil-galerie .interventions-image img {aspect-ratio: 3 / 2; object-position: 50% 40%}
-.accueil-galerie .interventions-photo figcaption {font-size: .78rem; line-height: 1.5; color: var(--site-texte-secondaire)}
-.accueil-galerie .interventions-photo figcaption span {font-weight: 500}
-@media (min-width: 62rem) {
-  .accueil-galerie .interventions-photo figcaption {min-height: 4.5em}
+.accueil-galerie .interventions-photo figcaption {font-size: .84rem; line-height: 1.5; color: var(--site-texte-secondaire); padding-inline: 1.4rem}
+.accueil-domaine-texte {padding: 1.2rem 1.4rem 1.65rem}
+.accueil-domaine-texte p {margin: .85rem 0 0}
+.accueil-domaine-texte .heading {text-wrap: balance}
+.accueil-contenu .accueil-contact > div {display: flex; align-items: center; gap: 1.5rem 4rem; justify-content: space-between}
+.accueil-contenu .accueil-contact .action {flex: none}
+.accueil-contenu .accueil-contact p {margin: 0; font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1.5; text-wrap: pretty}
+@media (min-width: 56.01rem) {
+  #bienvenue .site-largeur {
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  #bienvenue .heading {grid-row: 1 / 3}
+  #bienvenue p {margin: 0 0 1rem}
+  #bienvenue .site-lien {grid-column: 2; justify-self: start}
 }
-.accueil-domaine-texte {display: flex; flex-direction: column; align-items: center; flex: 1; padding: 1.6rem .75rem 0; text-align: center}
-.accueil-domaine-texte p {margin: 1rem 0 1.3rem}
 .accueil-approche {background: var(--site-fond-doux)}
 .accueil-approche article {padding: 1.75rem 1.125rem; border: 1px solid var(--site-trait); border-radius: .75rem; text-align: center}
 .accueil-approche article .heading {
@@ -96,6 +127,7 @@
 
 @media (hover: hover) {
   .accueil-hero-carte .action:hover, .accueil-contact .action:hover {background: var(--site-accent-clair); color: var(--encre)}
+  .accueil-galerie .heading a:hover {text-decoration: underline}
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .accueil-vie article {transition: transform var(--transition-interaction), box-shadow var(--transition-interaction), background-color var(--transition-interaction)}
@@ -105,7 +137,7 @@
 @media (max-width: 62rem) {
   .accueil-ancrage {grid-template-columns: minmax(0, 1fr)}
   .accueil-vie .accueil-trois, .accueil-approche .accueil-trois {grid-template-columns: minmax(0, 1fr)}
-  .accueil-galerie > article {flex-basis: calc((100% - clamp(1.5rem, 3.4vw, 3rem)) / 2)}
+  .accueil-contenu .accueil-contact > div {flex-direction: column; align-items: start}
   .accueil-ancrage figure {min-height: 0; aspect-ratio: 1.9}
   .accueil-ancrage > div {width: var(--site-largeur); margin-inline: auto; padding-inline: 0}
 }
@@ -121,13 +153,14 @@
 }
 @media (max-width: 36rem) {
   .accueil-hero {min-height: min(37.5rem, 87svh)}
-  .accueil-hero-image img {height: 120%; top: auto; bottom: 0; object-position: 44% center}
-  .accueil-hero-contenu {padding-block: 2.5rem}
+  .accueil-hero-image img {height: 110%; top: auto; bottom: 0; object-position: 35% center}
+  .accueil-hero-contenu {padding-block: 14.5rem 1.5rem}
   .accueil-hero-carte {padding: 1.625rem 1.375rem; border-radius: var(--site-rayon-panneau)}
-  .accueil-hero-carte .heading-page {font-size: 2rem; line-height: 1.14}
-  .accueil-hero-carte .action {font-size: .875rem; gap: 1rem; padding: .625rem .8rem}
+  .accueil-hero-carte .heading-page {font-size: clamp(1.75rem, 8.5vw, 2rem); line-height: 1.14}
+  .accueil-hero-carte .client-actions {margin-top: 1.1rem}
+  .accueil-hero-carte .action {width: 100%; justify-content: space-between; font-size: .94rem; gap: .5rem; padding: .625rem 1rem}
   .accueil-bandeau {padding-block: 2.8rem}
-  .accueil-galerie > article {flex-basis: 100%}
+  .accueil-galerie {grid-template-columns: repeat(2, minmax(0, 1fr))}
   .accueil-vie article {padding: 1.75rem 1.5rem}
   .accueil-approche article .heading {width: min(100%, 15rem)}
 }

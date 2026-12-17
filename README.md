@@ -2,9 +2,9 @@
 
 Maquette du site institutionnel de l’ONG guinéenne Ma Santé Ma Vie, réalisée avec React, TypeScript et Vite.
 
-L’accueil reprend la composition de CC2II observée le 4 décembre 2026 sur ordinateur et mobile. La photographie pleine largeur, le panneau translucide, la typographie Plus Jakarta Sans et les découpes obliques sont adaptés au bleu et au vert de MaSVie. Les commandes du diaporama permettent de changer d’image et de suspendre la lecture. Le réglage de mouvement réduit donne la main au visiteur. [Accueil de référence](https://gaslandie.github.io/cc2ii/index.html) · [Diaporamas accessibles, W3C](https://www.w3.org/WAI/tutorials/carousels/)
+L’accueil reprend la composition de CC2II observée le 4 décembre 2026 sur ordinateur et mobile. La photographie pleine largeur, le panneau translucide, la typographie Plus Jakarta Sans et les découpes obliques sont adaptés au bleu et au vert de MaSVie. L’accueil actif utilise une photographie fixe. Les variantes du diaporama restent dans les maquettes. [Accueil de référence](https://gaslandie.github.io/cc2ii/index.html) · [Diaporamas accessibles, W3C](https://www.w3.org/WAI/tutorials/carousels/)
 
-L’accueil est la référence visuelle de toutes les rubriques du site. Elles partagent son en-tête, ses menus, sa typographie, ses boutons et son pied de page. Les pages intérieures ont un fil d’Ariane et une entrée plus courte. « Qui sommes-nous ? » et « Domaines d’intervention » s’ouvrent sur une photo. Les mentions violettes identifient les informations à fournir par la cliente.
+L’accueil est la référence visuelle de toutes les rubriques du site. Elles partagent son en-tête, ses menus, sa typographie, ses boutons et son pied de page. Les pages intérieures ont un fil d’Ariane et une entrée plus courte. Les mentions violettes identifient les informations à fournir par la cliente.
 
 Le 4 décembre 2026, la navigation de CC2II et la présentation des domaines d’Action contre la Faim ont servi à vérifier deux choix pour MaSVie. Le menu conserve le même ordre sur toutes les pages et chaque domaine possède un lien direct. [Navigation cohérente, W3C](https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html) · [Domaines d’expertise, Action contre la Faim](https://www.actioncontrelafaim.org/notre-expertise/)
 
@@ -12,9 +12,19 @@ Le 6 décembre 2026, la liste de projets d’Action contre la Faim et la fiche I
 
 Pour « Actualités », les articles mis en avant par Action contre la Faim et le compte rendu de Solthis à Conakry ont été consultés le 6 décembre 2026. MaSVie reprend la mise en avant d’une nouvelle et les repères de date et de lieu qui permettent de situer un récit. [À la une, Action contre la Faim](https://www.actioncontrelafaim.org/actualites/a-la-une/) · [Compte rendu de Solthis](https://solthis.org/fr/sante-afrique-actu/cloture-projet-ruche/)
 
-Le 6 décembre 2026, la page de contact de Solthis et les conseils de validation du W3C ont servi à situer le siège et à relier chaque erreur au champ concerné. Google Maps se charge à la demande, au niveau du quartier. [Contact de Solthis](https://solthis.org/fr/lecontact/) · [Validation des formulaires, W3C](https://www.w3.org/WAI/tutorials/forms/validation/)
+Le 6 décembre 2026, la page de contact de Solthis et les conseils de validation du W3C ont servi à situer le siège et à relier chaque erreur au champ concerné. [Contact de Solthis](https://solthis.org/fr/lecontact/) · [Validation des formulaires, W3C](https://www.w3.org/WAI/tutorials/forms/validation/)
 
 Les adresses e-mail et les numéros de téléphone proviennent de la section 17 de la présentation de MaSVie. Les liens ouvrent la messagerie ou l’application d’appel du visiteur, avec l’indicatif international pour les numéros. Ces formats ont été vérifiés le 6 décembre 2026. [Liens de contact, MDN](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/a) · [Format des liens téléphoniques, RFC 3966](https://www.rfc-editor.org/rfc/rfc3966)
+
+## Choix du 14 décembre 2026
+
+Sur ordinateur et téléphone simulé, [ALIMA](https://alima.ngo/fr/decouvrir/qui-sommes-nous/) montre son équipe dès le titre et [Action contre la Faim](https://www.actioncontrelafaim.org/nous-decouvrir/) donne un accès direct aux parties de la page. Sur MaSVie, la première phrase fournie par la cliente accompagne la photo du groupe. La découpe oblique permet de lire le texte sans masquer les visages. Un lien mène aux portraits de l’équipe. Le huitième portrait, celui de Modi Macka Barry, reprend la photo et la fonction fournies par Gassama. Le cadrage circulaire se fait à l’affichage.
+
+Comme [Agir avec ALIMA](https://alima.ngo/fr/agir/), « Nous soutenir » distingue les façons de s’engager. Le raccourci « Faire un don » mène au numéro Orange Money, aux contacts pour une remise en espèces ou en nature et à la demande de coordonnées bancaires. Le [lien WhatsApp](https://faq.whatsapp.com/5913398998672934) prépare le message. Le donateur choisit de l’envoyer et l’ONG lui répond directement. Le site ne collecte aucun paiement. Avant publication, Gassama pourra confirmer avec l’ONG que le numéro Orange Money reçoit aussi les demandes WhatsApp.
+
+La [page de contact de Solthis](https://solthis.org/fr/lecontact/) associe adresse, formulaire et carte. À la demande de Gassama, le pied de page reprend les deux numéros de Contact. Dès l’ouverture de Contact, le navigateur charge Google Maps. La [vue du quartier](https://mapcarta.com/fr/N8887918108) situe Kagbelen Plateau. Gassama pourra préciser le point avec la cliente lorsqu’elle aura confirmé l’entrée du siège. Le [lien Google Maps](https://developers.google.com/maps/documentation/urls/get-started#map-action) ouvre la même zone sans indiquer de bâtiment. Le formulaire reste une démonstration locale.
+
+Pour les contrôles, vérifier les [niveaux des titres](https://design-system.service.gov.uk/styles/headings/), le [contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), la [lecture à 320 px](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) et la [réduction des animations](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html). Le clavier doit permettre d’atteindre chaque raccourci, de lire un récit et de corriger les champs obligatoires.
 
 [Voir le site sur GitHub Pages](https://gaslandie.github.io/MaSVie/)
 
@@ -34,12 +44,14 @@ Ouvrir l’adresse locale affichée dans le terminal. La maquette fonctionne san
 | Chemin | Contenu |
 | --- | --- |
 | `/` | Accueil retenu et accès aux rubriques |
-| `/?rubrique=organisation` | Page « Qui sommes-nous ? » accessible depuis le menu et le pied de page |
-| `/?rubrique=domaines` | Les cinq domaines d’intervention, leurs objectifs et les informations de terrain à fournir par la cliente |
-| `/?rubrique=vision`, `mission`, `devise`, `valeurs-fondamentales` | Les quatre rubriques de présentation accessibles depuis « Qui sommes-nous ? » |
-| `/?rubrique=projets` | Une action à découvrir, les fiches de terrain et le contact pour les projets. Les actions documentées sont regroupées dans `src/content/projets.ts`. |
-| `/?rubrique=actualites` | À la une, dernières actualités et modèle d’article. Les publications validées dans `src/content/actualites.ts` alimentent aussi l’accueil. Chaque article s’ouvre et se partage avec `?rubrique=actualites&article=identifiant`. |
-| `/?rubrique=contact` | E-mails et téléphones de MaSVie, formulaire de démonstration, adresse du siège et accès à Google Maps. Les saisies du formulaire sont vérifiées dans le navigateur. |
+| `/?rubrique=organisation` | Qui sommes-nous, histoire, vision, mission, devise, valeurs et accès direct à l’équipe |
+| `/?rubrique=domaines` | Nos actions, avec les cinq domaines, les activités et le bilan |
+| `/?rubrique=approche` | Méthode, bénéficiaires et zone d’intervention |
+| `/?rubrique=perspectives` | Objectifs et perspectives |
+| `/?rubrique=soutien` | Partenariat, bénévolat, modalités de don (`#faire-un-don`) et partenaires |
+| `/?rubrique=contact` | Coordonnées, carte du quartier et formulaire de démonstration |
+| `/?rubrique=vision`, `mission`, `devise`, `valeurs-fondamentales` | Accès aux sections correspondantes de « Qui sommes-nous » |
+| `/?rubrique=projets`, `actualites` | Anciennes adresses affichant désormais « Nos actions » |
 | `/styles` | Couleurs, typographie et composants |
 | `/maquettes` | Comparatif des navigations et pieds de page |
 | `/maquettes/accueil` | Cinq compositions antérieures de l’accueil |
@@ -50,7 +62,7 @@ Ouvrir l’adresse locale affichée dans le terminal. La maquette fonctionne san
 
 ## Vérifier et compiler
 
-`npm run build` contrôle les styles et les types, puis génère les fichiers du site dans `dist/`. Les textes de l’ONG sont regroupés dans `src/content/organisation.ts`. Le thème visuel est défini dans `src/styles/theme.css`, les éléments partagés dans `src/styles/site.css` et l’ouverture des rubriques dans `RubriqueHero`.
+`npm run build` contrôle les styles et les types, puis génère les fichiers du site dans `dist/`. Le contenu actif se trouve dans `src/content/site-client.ts`. Les coordonnées sont centralisées dans `src/content/organisation.ts`. Le thème visuel est défini dans `src/styles/theme.css`, les éléments partagés dans `src/styles/site.css` et l’ouverture des rubriques dans `RubriqueHero`.
 
 Pour les prochaines rubriques, placer `data-apparition=""` sur chaque grande section qui suit l’ouverture. Le bloc entier s’anime une fois pendant la lecture. Le visiteur qui active « Réduire les animations » voit directement son état final.
 
@@ -66,4 +78,4 @@ Référence vérifiée dans le navigateur : [équipe de Global EcoAction](https:
 
 Les portraits retirés de la galerie (`portrait-3.webp` et `portrait-6.webp`) restent conservés dans les fichiers sources.
 
-Contrôles locaux : images chargées, bonne association des informations fournies, absence de débordement horizontal à 320, 390 et 1440 px ; légendes sans débordement avec texte à 200 % sur ordinateur. Contrastes du nom et du poste sur le fond de section : 6,21:1 et 12,87:1. Compilation avec la base `/MaSVie/` réussie. Limite hors de cette retouche : à 320 px et texte à 200 %, l’en-tête existant devient trop haut et coupe le nom du site sur plusieurs lignes.
+Contrôles locaux : images chargées, bonne association des informations fournies, absence de débordement horizontal à 320, 390 et 1440 px ; légendes sans débordement avec texte à 200 % sur ordinateur. Contrastes du nom et du poste sur le fond de section : 6,21:1 et 12,87:1. Compilation avec la base `/MaSVie/` réussie. Le défaut de l’en-tête observé à 320 px avec texte à 200 % a été corrigé le 14 décembre. La signature se réduit au logo et au nom MaSVie sur une ligne lorsque l’espace manque.
