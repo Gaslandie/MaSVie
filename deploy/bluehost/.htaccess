@@ -1,0 +1,31 @@
+# MaSVie - HTTPS pour les deux noms publics. Laisser les validations SSL accessibles.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{REQUEST_URI} !^/\.well-known/(?:acme-challenge|pki-validation)(?:/|$) [NC]
+RewriteCond %{HTTP_HOST} ^((?:www\.)?masvie\.org)(?::80)?$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+
+# MaSVie release __VERSION__
+# Les anciennes adresses partagées et les liens avec objet gardent leur URL.
+RewriteCond %{QUERY_STRING} (?:^|&)rubrique=(organisation|domaines|approche|perspectives|soutien|contact)(?:&|$)
+RewriteRule ^(?:index\.html)?$ versions/__VERSION__/%1.html [END]
+RewriteCond %{QUERY_STRING} (?:^|&)rubrique=(vision|mission|devise|valeurs-fondamentales)(?:&|$)
+RewriteRule ^(?:index\.html)?$ versions/__VERSION__/organisation.html [END]
+RewriteCond %{QUERY_STRING} (?:^|&)rubrique=(projets|actualites)(?:&|$)
+RewriteRule ^(?:index\.html)?$ versions/__VERSION__/domaines.html [END]
+RewriteRule ^(?:index\.html)?$ versions/__VERSION__/index.html [END]
+RewriteRule ^(logo-masvie\.jpg|robots\.txt|fonts/[a-zA-Z0-9.-]+\.(?:woff2|txt))$ versions/__VERSION__/$1 [END]
+RewriteRule ^versions(?:/|$) - [F,END]
+
+<IfModule mod_headers.c>
+  # Seuls les fichiers dont le nom contient l'empreinte Vite sont immuables.
+  <FilesMatch "-[a-zA-Z0-9_-]{8}\.(?:js|css|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(?:woff2|jpg)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  <FilesMatch "\.(?:html|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

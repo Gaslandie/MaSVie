@@ -1,11 +1,11 @@
-import portrait1 from '../../selection-photos/equipe/portrait-1.webp'
-import portrait2 from '../../selection-photos/equipe/portrait-2.webp'
-import portrait4 from '../../selection-photos/equipe/portrait-4.webp'
-import portrait5 from '../../selection-photos/equipe/portrait-5.webp'
-import barryAlhassane from '../../selection-photos/equipe/barry-alhassane.webp'
-import actionSociale from '../../selection-photos/equipe/action-sociale.webp'
-import affairesExterieures from '../../selection-photos/equipe/affaires-exterieures-hygiene.webp'
-import modiMackaBarry from '../../selection-photos/equipe/modi-macka-barry.webp'
+import portrait1 from '../assets/optimisees/portrait-1.webp'
+import portrait2 from '../assets/optimisees/portrait-2.webp'
+import portrait4 from '../assets/optimisees/portrait-4.webp'
+import portrait5 from '../assets/optimisees/portrait-5.webp'
+import barryAlhassane from '../assets/optimisees/barry-alhassane.webp'
+import actionSociale from '../assets/optimisees/action-sociale.webp'
+import affairesExterieures from '../assets/optimisees/affaires-exterieures-hygiene.webp'
+import modiMackaBarry from '../assets/optimisees/modi-macka-barry.webp'
 
 export type Membre = {
   id: string

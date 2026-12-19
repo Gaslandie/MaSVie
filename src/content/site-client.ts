@@ -329,7 +329,7 @@ export const siteClient = {
   },
   "contact": {
     "title": "Contactez-nous",
-    "intro": "Une question, une proposition de partenariat, une envie de vous engager ? L’équipe de MaSVie est à votre écoute.",
+    "intro": "Une question, une proposition de partenariat, une envie de vous engager ? L’équipe de MaSVie est à votre écoute.",
     "siege": {
       "title": "Siège social",
       "adresse": `Quartier ${siege.quartier}, Commune de ${siege.commune}, ${siege.ville}, ${siege.pays}`

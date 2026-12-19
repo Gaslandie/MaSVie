@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { rubriqueHref, type PageClient } from '../routes'
 import { siteClient } from '../content/site-client'
 import { photosDomaines } from '../content/photos-domaines'
@@ -50,6 +50,8 @@ function PerspectivesPage() {
 
 function NumeroDon({ numero }: { numero: string }) {
   const [retour, setRetour] = useState('')
+  const [copieDisponible, setCopieDisponible] = useState(false)
+  useEffect(() => setCopieDisponible(Boolean(navigator.clipboard)), [])
   async function copier() {
     try {
       await navigator.clipboard.writeText(numero.replaceAll(' ', ''))
@@ -61,7 +63,7 @@ function NumeroDon({ numero }: { numero: string }) {
 
   return <div className="copie-don">
     <span className="numero-don">{numero}</span>
-    {navigator.clipboard && <button type="button" onClick={copier} onBlur={() => setRetour('')}>
+    {copieDisponible && <button type="button" onClick={copier} onBlur={() => setRetour('')}>
       Copier<span className="lecteur-seul"> le numéro Orange Money</span>
     </button>}
     <span role="status">{retour}</span>

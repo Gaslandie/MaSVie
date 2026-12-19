@@ -1,12 +1,6 @@
-import marche from '../../selection-photos/activite-01-kagbelen-plateau/01-femmes-au-marche.webp'
-import nettoyage from '../../selection-photos/activite-01-kagbelen-plateau/02-nettoyage-collectif.webp'
-import atelier from '../../selection-photos/activite-03-formation-enabel/01-echanges-en-atelier.webp'
-import prix from '../../selection-photos/activite-04-distinction-presidente/01-presidente-prix-special-du-jury.webp'
-import jeunes from '../../selection-photos/activite-05-formation-jeunes/prise-de-vue.webp'
+import { photosActivites } from './photos-activites'
 
-import salle from '../../selection-photos/activite-05-formation-jeunes/atelier-en-salle.webp'
-
-export type PhotoActivite = { src: string; alt: string; width: number; height: number }
+export type PhotoActivite = { src: string; srcSet: string; alt: string; width: number; height: number }
 export type Activite = { titre: string; texte: string; recit?: { titre: string; accroche: string; paragraphe: string }; photos?: readonly PhotoActivite[] }
 
 const resultats = { personnes: 5000, menages: 2500, quartiers: 13, communes: 8 } as const
@@ -31,8 +25,8 @@ const activites: readonly Activite[] = [
       paragraphe: "Le marché est le cœur de la vie de Kagbelen, et ce sont les femmes qui le font vivre. MaSVie y a organisé une journée de sensibilisation avec les commerçantes du marché de Kagbelen Plateau. Au programme : l'hygiène, la salubrité et le lien direct entre un cadre de vie propre et la santé des familles. La journée s'est terminée par une grande opération d'assainissement des lieux publics, menée main dans la main avec les participantes. Mieux informées, ces femmes peuvent désormais porter le changement dans leurs foyers et dans toute la communauté.",
     },
     photos: [
-      { src: marche, alt: 'Des femmes réunies devant les étals du marché.', width: 1280, height: 720 },
-      { src: nettoyage, alt: 'Des participants nettoient la rue avec des balais et une brouette.', width: 1280, height: 720 },
+      { ...photosActivites.marche, alt: 'Des femmes réunies devant les étals du marché.' },
+      { ...photosActivites.nettoyage, alt: 'Des participants nettoient la rue avec des balais et une brouette.' },
     ],
   },
   {
@@ -52,12 +46,12 @@ const activites: readonly Activite[] = [
       accroche: "Se former pour mieux agir.",
       paragraphe: "MaSVie a pris part à l'atelier de formation organisé par ENABEL, l'Agence belge de développement, pour les cadres du secteur de l'assainissement. Pendant cet atelier, notre équipe a échangé avec des professionnels et des partenaires techniques sur les bonnes pratiques, les approches innovantes et les défis du secteur en Guinée. Nous en revenons avec de nouveaux outils et des partenariats plus solides. Cette expérience rendra nos actions de terrain encore plus efficaces au service des communautés.",
     },
-    photos: [{ src: atelier, alt: 'Des participants échangent autour des tables de l’atelier.', width: 1280, height: 963 }],
+    photos: [{ ...photosActivites.atelier, alt: 'Des participants échangent autour des tables de l’atelier.' }],
   },
   {
     titre: 'Distinction de la présidente de l’ONG',
     texte: 'La présidente a reçu le Prix spécial du jury 2026 pour le meilleur leadership féminin de la commune de Kagbelen.',
-    photos: [{ src: prix, alt: 'La présidente présente son diplôme du Prix spécial du jury 2026.', width: 810, height: 1080 }],
+    photos: [{ ...photosActivites.prix, alt: 'La présidente présente son diplôme du Prix spécial du jury 2026.' }],
   },
   {
     titre: 'Formation des jeunes à la collecte et à la transformation des déchets',
@@ -68,8 +62,8 @@ const activites: readonly Activite[] = [
       paragraphe: `MaSVie a réuni des jeunes de ${resultats.quartiers} quartiers répartis dans ${resultats.communes} communes pour un atelier de formation pratique. Ils y ont appris les techniques de collecte, de tri et de transformation des déchets. Ces jeunes deviennent ainsi de véritables acteurs de la salubrité dans leurs quartiers. Ils repartent aussi avec des compétences qui peuvent devenir une source de revenus. Notre conviction : la jeunesse guinéenne est une force pour bâtir des villes plus propres et plus durables.`,
     },
     photos: [
-      { src: salle, alt: 'Des participants assis dans une salle regardent une présentation projetée.', width: 1080, height: 607 },
-      { src: jeunes, alt: 'Une femme se tient à côté d’un homme qui utilise une caméra sur trépied dans une rue.', width: 1280, height: 960 },
+      { ...photosActivites.salle, alt: 'Des participants assis dans une salle regardent une présentation projetée.' },
+      { ...photosActivites.jeunes, alt: 'Une femme se tient à côté d’un homme qui utilise une caméra sur trépied dans une rue.' },
     ],
   },
 ]

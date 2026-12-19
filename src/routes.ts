@@ -1,4 +1,4 @@
-import type { PreviewKind } from './pages/NavigationPreview'
+import type { PreviewKind } from './pages/Variantes'
 
 export const rubriques = [
   ['accueil', 'Accueil'], ['organisation', 'Qui sommes-nous ?'], ['domaines', 'Domaines d’intervention'],
@@ -25,6 +25,12 @@ export type RepereId = typeof presentationRubriques[number][0]
 
 export function titreRubrique(id: RubriqueId) {
   return pagesPubliques.find(([key]) => key === id)![1]
+}
+
+export function pagePourRecherche(search: string) {
+  const rubrique = new URLSearchParams(search).get('rubrique')
+  const destination = rubrique === 'projets' || rubrique === 'actualites' ? 'domaines' : rubrique
+  return menuClient.find(([id]) => id === destination) ?? menuClient[0]
 }
 
 export function rubriqueHref(id: string) {

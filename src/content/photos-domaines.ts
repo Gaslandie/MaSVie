@@ -1,14 +1,11 @@
 // Photos des activités transmises par MaSVie, et illustration de l’assistance choisie par Gassama.
-import marche from '../../selection-photos/activite-01-kagbelen-plateau/01-femmes-au-marche.webp'
-import nettoyage from '../../selection-photos/activite-01-kagbelen-plateau/02-nettoyage-collectif.webp'
-import formation from '../../selection-photos/activite-05-formation-jeunes/atelier-en-salle.webp'
-import echanges from '../../selection-photos/activite-03-formation-enabel/01-echanges-en-atelier.webp'
+import { photosActivites } from './photos-activites'
 import assistance from '../assets/assistance-enfants.webp'
 
 export const photosDomaines = {
-  sante: { src: marche, width: 1280, height: 720, alt: 'Des commerçantes réunies devant les étals.', legende: 'Sensibilisation à l’hygiène au marché de Kagbelen Plateau' },
-  education: { src: formation, width: 1080, height: 607, alt: 'Des participants suivent une présentation en salle.', legende: 'Formation des jeunes à la gestion des déchets' },
-  environnement: { src: nettoyage, width: 1280, height: 720, alt: 'Des habitants nettoient la rue avec des balais et une brouette.', legende: 'Nettoyage collectif à Kagbelen Plateau' },
-  assistance: { src: assistance, width: 566, height: 354, alt: 'Un groupe d’enfants sourit face à l’objectif.', legende: '' },
-  participation: { src: echanges, width: 1280, height: 963, alt: 'Des participants échangent autour des tables.', legende: 'Échanges en atelier sur l’assainissement' },
+  sante: { ...photosActivites.marche, alt: 'Des commerçantes réunies devant les étals.', legende: 'Sensibilisation à l’hygiène au marché de Kagbelen Plateau' },
+  education: { ...photosActivites.salle, alt: 'Des participants suivent une présentation en salle.', legende: 'Formation des jeunes à la gestion des déchets' },
+  environnement: { ...photosActivites.nettoyage, alt: 'Des habitants nettoient la rue avec des balais et une brouette.', legende: 'Nettoyage collectif à Kagbelen Plateau' },
+  assistance: { src: assistance, srcSet: undefined, width: 566, height: 354, alt: 'Un groupe d’enfants sourit face à l’objectif.', legende: '' },
+  participation: { ...photosActivites.atelier, alt: 'Des participants échangent autour des tables.', legende: 'Échanges en atelier sur l’assainissement' },
 }

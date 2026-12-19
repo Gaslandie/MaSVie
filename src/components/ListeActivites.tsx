@@ -1,3 +1,4 @@
+import { PhotoDifferee } from './PhotoDifferee'
 import type { Activite } from '../content/activites-client'
 import { Heading } from './ui'
 import '../styles/activites.css'
@@ -22,7 +23,7 @@ export function ListeActivites({ activites }: { activites: readonly Activite[] }
           </div>
         </div>
         {avecPhotos && <div className="photos-activite">
-          {photos.map(photo => <img key={photo.src} {...photo} loading="lazy"
+          {photos.map(photo => <PhotoDifferee key={photo.src} {...photo} sizes="auto, (max-width: 62rem) 90vw, 48vw"
             className={photo.height > photo.width ? 'photo-verticale' : undefined} />)}
         </div>}
       </li>

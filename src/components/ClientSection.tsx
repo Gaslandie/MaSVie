@@ -1,3 +1,4 @@
+import { PhotoDifferee } from './PhotoDifferee'
 import type { ReactNode } from 'react'
 import { rubriqueHref } from '../routes'
 import { Heading, ActionLink } from './ui'
@@ -31,8 +32,8 @@ export function ClientSection({ section, children, illustration }: Props) {
     {section.membres && <div className="portraits-equipe">{section.membres.map(membre =>
       <figure className="membre-equipe" id={membre.id} key={membre.id}>
         <div className="portrait-equipe">
-          <img src={membre.portrait} alt={membre.nom ? `Portrait de ${membre.nom}` : 'Portrait d’un membre de MaSVie'}
-            width="220" height="220" loading="lazy" style={{ objectPosition: membre.position, transform: membre.cadrage }} />
+          <PhotoDifferee src={membre.portrait} alt={membre.nom ? `Portrait de ${membre.nom}` : 'Portrait d’un membre de MaSVie'}
+            width={220} height={220} style={{ objectPosition: membre.position, transform: membre.cadrage }} />
         </div>
         {(membre.nom || membre.fonction) && <figcaption>
           {membre.nom && <Heading level={3} role="subsection">{membre.nom}</Heading>}

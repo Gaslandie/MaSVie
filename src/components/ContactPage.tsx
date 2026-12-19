@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { organisation } from '../content/organisation'
 import { RubriqueHero } from './RubriqueHero'
 import { siteClient } from '../content/site-client'
@@ -15,10 +15,22 @@ const carteInteractive = 'https://maps.google.com/maps?' + new URLSearchParams({
 })
 
 function CarteQuartier() {
+  const [visible, afficher] = useState(false)
   return <figure className="contact-carte" id="carte-quartier">
-    <iframe title={'Carte du quartier de ' + siege.quartier + ' sur Google Maps'}
-      src={carteInteractive} referrerPolicy="no-referrer"
-      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />
+    <div className="carte-commande">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg>
+      <strong>{siege.quartier}</strong>
+      <button type="button" aria-expanded={visible} aria-controls="carte-google"
+        onClick={() => afficher(!visible)}>{visible ? 'Masquer la carte' : 'Afficher la carte'}</button>
+    </div>
+    <div id="carte-google" hidden={!visible}>
+      {visible && <iframe title={'Carte du quartier de ' + siege.quartier + ' sur Google Maps'}
+        src={carteInteractive} referrerPolicy="no-referrer"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />}
+    </div>
     <figcaption>
       <span>Vue du quartier. L’emplacement exact du siège reste à confirmer.</span>
       <a className="site-lien" href={vueQuartier} target="_blank" rel="noopener noreferrer">
@@ -34,8 +46,14 @@ const limiteMessage = 3000
 const motifs = ['Partenariat', 'Bénévolat', 'Don', 'Autre']
 
 function FormulaireContact() {
-  const demande = new URLSearchParams(location.search).get('objet') ?? ''
+  const demande = import.meta.env.SSR ? '' : new URLSearchParams(location.search).get('objet') ?? ''
   const objet = motifs.includes(demande) ? demande : 'Autre'
+  const motif = useRef<HTMLSelectElement>(null)
+  useLayoutEffect(() => {
+    // Le HTML commun à tous les liens Contact a « Autre » comme valeur initiale.
+    // Respecter aussi un choix effectué avant l'arrivée du script.
+    if (motif.current?.value === 'Autre') motif.current.value = objet
+  }, [objet])
   const [erreurs, setErreurs] = useState<Erreurs>({})
   const [verifie, setVerifie] = useState(false)
 
@@ -84,7 +102,7 @@ function FormulaireContact() {
         <input id="contact-tel" type="tel" autoComplete="tel" maxLength={32} />
       </div>
       <div className="contact-champ"><label htmlFor="contact-motif">Objet</label>
-        <select id="contact-motif" defaultValue={objet}>
+        <select ref={motif} id="contact-motif" defaultValue="Autre">
           {motifs.map(motif => <option key={motif}>{motif}</option>)}
         </select>
       </div>

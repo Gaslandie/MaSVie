@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "check:styles": "node scripts/check-styles.mjs",
+    "build:bluehost": "npm run build -- --mode bluehost --base / --outDir dist-bluehost && node scripts/export-bluehost.mjs",
     "build": "npm run check:styles && tsc --noEmit && vite build"
   },
   "dependencies": {"react": "19.2.8", "react-dom": "19.2.8"},

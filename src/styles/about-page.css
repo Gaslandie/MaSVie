@@ -13,17 +13,6 @@
 .ap-history-note {grid-column:1/-1;display:flex;align-items:center;gap:clamp(2rem,8vw,8rem);padding:1.4rem var(--inset);background:var(--ivoire);color:var(--encre)}
 .ap-history-note > div {display:flex;align-items:center;gap:1rem}
 .ap-history-note > div strong {font-size:2.6rem;letter-spacing:-.06em}
-.ap-pending {padding-inline-start:.8rem;border-inline-start:.23rem solid var(--couleur-titre);font-size:1rem;line-height:1.45}
-.ap-pending > * {display:block}
-.ap-pending > span {
-  width:fit-content;
-  max-width:100%;
-  margin-top:.25em;
-  padding:.12em .5em;
-  color:var(--texte-a-fournir);
-  background:var(--fond-a-fournir);
-  font-weight:700;
-}
 .ap-chapter {padding:clamp(2.2rem,4vw,4rem) var(--inset);border:0}
 .ap h3 {margin:0 0 .5rem;font-size:1.4rem;line-height:1.15}
 .ap-columns,.ap-method-grid {display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,5vw,5rem)}

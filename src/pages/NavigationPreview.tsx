@@ -1,65 +1,49 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { organisation as ong } from '../content/organisation'
-import { Heading } from '../components/ui'
 import { SiteFooter } from '../components/SiteFooter'
-import { AboutPage, aboutPageOptions } from '../components/AboutPage'
-import { DomainPage } from '../components/DomainPage'
-import { HomeHero, heroOptions } from '../components/HomeHero'
 import { PagePublique } from '../components/RubriquePages'
 import { SiteNavigation } from '../components/SiteNavigation'
-import { HomeSections, sectionOptions } from '../components/HomeSections'
 import { PreviewChooser, previewNumber } from '../components/PreviewChooser'
-import { menuClient, rubriques, rubriqueHref, scrollToPageAnchor } from '../routes'
+import { pagePourRecherche, rubriques, rubriqueHref, scrollToPageAnchor } from '../routes'
+import { referencement } from '../content/referencement'
+import type { PreviewKind } from './Variantes'
 import { useSectionReveal } from '../hooks/useSectionReveal'
 import '../styles/navigation.css'
 
-import equipe from '../assets/equipe.webp'
-import carnet from '../assets/carnet.webp'
-import terrain from '../assets/terrain.webp'
-
-import { homeEdition, homeOptions } from '../components/HomeEditions'
-
-const titreSite = document.title
-const options = ['Terrain', 'Carnet', 'Signature']
-const comparatifs = {
-  accueil: { titre: 'Comparer les cinq accueils', choix: homeOptions, ancre: '' },
-  presentation: { titre: 'Comparer les pages À propos', choix: aboutPageOptions, ancre: '' },
-  navigation: { titre: 'Maquettes MaSVie', choix: options, ancre: '' },
-  hero: { titre: 'Comparer les trois accueils', choix: heroOptions, ancre: '' },
-  sections: { titre: 'Comparer les deux sections', choix: sectionOptions, ancre: '#sections' },
+type Props = {
+  initialSearch: string
+  apercu?: { type: PreviewKind; composants: typeof import('./Variantes') }
 }
-export type PreviewKind = keyof typeof comparatifs
-const photos = [equipe, carnet, terrain]
+
 const siege = [ong.siege.quartier, ong.siege.ville, ong.siege.pays].join(', ')
-export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
-  const [search, setSearch] = useState(location.search)
+export function NavigationPreview({ initialSearch, apercu }: Props) {
+  const [search, setSearch] = useState(initialSearch)
+  const preview = apercu?.type
   const params = new URLSearchParams(search)
-  const comparatif = preview && comparatifs[preview]
+  const comparatif = apercu && apercu.composants.comparatifs[apercu.type]
   const selection = comparatif ? previewNumber(params, comparatif.choix) : 1
   const version = preview === 'navigation' ? selection : 1
   const rubrique = preview === 'presentation' ? 'organisation' : params.get('rubrique')
-  const destination = rubrique === 'projets' || rubrique === 'actualites' ? 'domaines' : rubrique
-  const pageClient = menuClient.find(([id]) => id === destination) ?? menuClient[0]
+  const pageClient = pagePourRecherche(search)
   const current = !preview ? pageClient : rubriques.find(([id]) => id === rubrique) ?? rubriques[0]
   const isHome = current[0] === 'accueil'
   const publicSite = !preview
-  const isDomain = current[0] === 'domaines'
-  const isAbout = current[0] === 'organisation'
-  const aboutVariant = preview === 'presentation' ? aboutPageOptions[selection - 1] : 'Album de terrain'
-  const accueilHero = preview === 'hero' ? heroOptions[selection-1] : 'Reportage'
-  const hero = isHome && preview !== 'navigation' ? accueilHero : null
-  const withHomeSections = !preview || preview === 'sections' || preview === 'accueil'
+  const { titre, description, url: canonique } = referencement(pageClient[0])
   const pageTitle = comparatif
     ? `${current[1]} · Maquette ${comparatif.choix[selection-1]} · ${ong.nom}`
-    : isHome ? titreSite : `${current[1]} · ${ong.nom}`
+    : titre
   const [open, setOpen] = useState(false)
   const main = useSectionReveal(pageTitle, preview !== 'sections')
   const trigger = useRef<HTMLButtonElement>(null)
   const navigation = useRef<HTMLElement>(null)
   useEffect(() => {
     document.title = pageTitle
-  }, [pageTitle])
+    if (!publicSite) return
+    document.querySelector<HTMLMetaElement>('meta[name="description"]')!.content = description
+    const lien = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (lien) lien.href = canonique
+  }, [pageTitle, publicSite, description, canonique])
   useEffect(scrollToPageAnchor, [])
 
   const previousSearch = useRef(search)
@@ -145,21 +129,14 @@ export function NavigationPreview({ preview }: { preview?: PreviewKind }) {
         {publicSite ? <SiteNavigation current={pageClient[0]} /> : links('header')}
       </nav>
     </header>
-    <main ref={main} className={publicSite ? 'contenu-public ' + (isHome ? 'accueil-contenu' : 'rubrique-contenu') : isDomain ? 'interventions' : isAbout ? 'about-page' : hero ? 'hero-stage' : isHome ? 'mock-body' : 'page-en-construction'} id="contenu" tabIndex={-1}>
-      {publicSite ? <PagePublique id={pageClient[0]} /> : isDomain ? <DomainPage /> : isAbout ? <AboutPage variant={aboutVariant} /> : hero ? <>
-        <HomeHero variant={hero} actionsHref={url('projets')} contactHref={url('contact')} />
-        {withHomeSections && <HomeSections
-          previewVariant={preview === 'sections' ? sectionOptions[selection-1] : undefined}
-          edition={preview === 'sections' ? undefined : homeEdition(selection)}
-          domainsHref={url('domaines')} aboutHref={url('organisation')}
-        />}
-      </> : <Heading level={1} role="subsection">
-        {isHome ? current[1] : 'Cette page est en cours de construction.'}
-      </Heading>}
+    <main ref={main} className={publicSite ? 'contenu-public ' + (isHome ? 'accueil-contenu' : 'rubrique-contenu') : current[0] === 'domaines' ? 'interventions' : current[0] === 'organisation' ? 'about-page' : isHome && preview !== 'navigation' ? 'hero-stage' : isHome ? 'mock-body' : 'page-en-construction'} id="contenu" tabIndex={-1}>
+      {apercu
+        ? <apercu.composants.Contenu preview={apercu.type} selection={selection} current={current} url={url} />
+        : <PagePublique id={pageClient[0]} />}
     </main>
-    {preview === 'navigation' ? <footer className="mock-foot">
+    {apercu?.type === 'navigation' ? <footer className="mock-foot">
       <div className="feature">
-        <img className="field-photo" src={photos[version-1]} alt="" />
+        <img className="field-photo" src={apercu.composants.photos[version-1]} alt="" />
         <div className="feature-copy">
           <p className="feature-name">{ong.nom}</p>
           <h2>{version===1?'Projets et actions':version===2?'Qui sommes-nous ?':'Contact et partenariats'}</h2>
