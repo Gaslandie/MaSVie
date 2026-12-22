@@ -1,15 +1,8 @@
-import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { sitePages } from './src/routes'
 
 export default defineConfig({
   plugins: [{
-    name: 'avis-maquette',
-    transformIndexHtml(html) {
-      const avis = readFileSync('src/components/WelcomeNotice.html', 'utf8')
-      return html.replace('<!-- avis-maquette -->', () => avis)
-    },
-  }, {
     name: 'pages-statiques',
     apply: (_, env) => env.command === 'build' && env.mode !== 'bluehost',
     generateBundle: {

@@ -58,6 +58,14 @@
   aspect-ratio: auto;
   object-fit: contain;
 }
+.photos-activite:has(> .photo-verticale + .photo-verticale) {
+  grid-template-columns: repeat(2, minmax(0, 13.5rem));
+  justify-content: center;
+}
+.photos-activite img.photo-verticale:not(:only-child) {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+}
 @media (width > 62rem) {
   .liste-activites .site-partage {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);

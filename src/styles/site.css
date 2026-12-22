@@ -85,7 +85,6 @@
   text-decoration-thickness: 2px;
 }
 .site-menu-groupe li a[aria-current="page"] {background: var(--brume)}
-.site-public .welcome-notice {font-family: var(--police)}
 @media (hover: hover) {
   .contenu-public .site-lien:hover, .site-public .site-footer a:hover {text-decoration: underline}
   .contenu-public .action:hover {background: var(--encre); color: var(--papier)}

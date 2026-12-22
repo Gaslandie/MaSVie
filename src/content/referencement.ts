@@ -12,8 +12,8 @@ const rubriques = {
     description: 'Créée en 2020, l’ONG Ma Santé Ma Vie accompagne les communautés en Guinée. Découvrez son histoire, son équipe et ses engagements pour l’inclusion.',
   },
   domaines: {
-    titre: 'Santé, éducation et assainissement à Kagbelen | MaSVie',
-    description: 'Hygiène au marché de Kagbelen Plateau, nettoyage des quartiers et formation des jeunes à la gestion des déchets. Consultez les actions et résultats de MaSVie.',
+    titre: 'Nos actions à Kagbelen et à Labé | MaSVie',
+    description: 'Découvrez les actions de MaSVie à Kagbelen et à Labé, de l’assainissement des quartiers à la distribution de vivres pendant le Ramadan.',
   },
   approche: {
     titre: 'Notre travail avec les communautés en Guinée | MaSVie',

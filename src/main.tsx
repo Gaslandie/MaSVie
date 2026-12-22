@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import './styles/welcome-notice.css'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './styles/theme.css'
 import './styles/board.css'

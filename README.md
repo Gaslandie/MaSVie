@@ -1,6 +1,6 @@
 # Ma Santé Ma Vie
 
-Maquette du site institutionnel de l’ONG guinéenne Ma Santé Ma Vie, réalisée avec React, TypeScript et Vite.
+Site institutionnel de l’ONG guinéenne Ma Santé Ma Vie, réalisée avec React, TypeScript et Vite.
 
 L’accueil reprend la composition de CC2II observée le 4 décembre 2026 sur ordinateur et mobile. La photographie pleine largeur, le panneau translucide, la typographie Plus Jakarta Sans et les découpes obliques sont adaptés au bleu et au vert de MaSVie. L’accueil actif utilise une photographie fixe. Les variantes du diaporama restent dans les maquettes. [Accueil de référence](https://gaslandie.github.io/cc2ii/index.html) · [Diaporamas accessibles, W3C](https://www.w3.org/WAI/tutorials/carousels/)
 
@@ -28,7 +28,7 @@ Pour les contrôles, vérifier les [niveaux des titres](https://design-system.se
 
 [Voir le site sur GitHub Pages](https://gaslandie.github.io/MaSVie/)
 
-## Lancer la maquette
+## Lancer le site
 
 Avec Node.js 24 et npm, exécuter ces commandes depuis la racine du projet.
 
@@ -37,7 +37,7 @@ npm ci
 npm run dev
 ```
 
-Ouvrir l’adresse locale affichée dans le terminal. La maquette fonctionne sans base de données.
+Ouvrir l’adresse locale affichée dans le terminal. Le site fonctionne sans base de données.
 
 ## Vues disponibles
 
@@ -92,4 +92,4 @@ Après validation de Gassama, chaque push sur `main` lance deux publications ind
 
 Le [guide de chargement de la photo principale](https://web.dev/articles/optimize-lcp?hl=fr) recommande de la rendre visible dans le HTML initial. La page est livrée avec son texte, ses styles et sa photo prioritaire. La galerie attend que le lecteur approche. Pour refaire les variantes WebP après changement des originaux, utiliser `node scripts/photos.mjs` avec FFmpeg et libwebp, puis vérifier les cadrages. La [carte sur demande](https://web.dev/articles/embed-best-practices) évite les transferts Google à l’ouverture et suit le [modèle de bouton dépliable du W3C](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/). Un clic est nécessaire pour la voir.
 
-Les [descriptions propres à chaque page](https://developers.google.com/search/docs/appearance/snippet?hl=fr) et leurs adresses de référence se trouvent dans `src/content/referencement.ts`. La version de relecture reste publique par lien, avec `noindex`, l’avis de maquette et le formulaire de démonstration. Le plan XML est généré dans `node_modules/.vite/masvie-ssr/sitemap.xml` hors publication. Au lancement validé par Gassama, réexaminer ces trois éléments, les assertions de contrôle, le plan du site et sa déclaration dans robots.txt. Garder la copie GitHub Pages hors index.
+Les [descriptions propres à chaque page](https://developers.google.com/search/docs/appearance/snippet?hl=fr) et leurs adresses de référence se trouvent dans `src/content/referencement.ts`. La version de relecture reste publique par lien, avec `noindex` et le formulaire de démonstration. Depuis le 22 décembre 2026, les pages s’ouvrent directement. L’export Bluehost vérifie l’absence de l’ancien avis. Le plan XML est généré dans `node_modules/.vite/masvie-ssr/sitemap.xml` hors publication. Au lancement validé par Gassama, réexaminer ces deux éléments, les assertions de contrôle, le plan du site et sa déclaration dans robots.txt. Garder la copie GitHub Pages hors index.

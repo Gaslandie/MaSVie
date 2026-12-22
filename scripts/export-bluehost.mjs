@@ -34,7 +34,7 @@ for (const { id, html, entete } of rubriques) {
   assert.equal(page.match(/<h1\b/g)?.length, 1, id)
   assert(!page.includes('/MaSVie/') && !page.includes('href="undefined"'))
   assert.match(page, /<meta name="robots" content="noindex">/)
-  assert.match(page, /Vous consultez une maquette/)
+  assert.doesNotMatch(page, /maquette|welcome-notice/i, id)
   assert.match(page, /rel="canonical" href="https:\/\/masvie\.org\//)
   assert(gzipSync(page).length < 32_000, 'HTML trop volumineux pour ' + id)
   await writeFile(dossier + (id === 'accueil' ? 'index' : id) + '.html', page)

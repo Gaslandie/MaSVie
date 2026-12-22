@@ -4,6 +4,8 @@ import atelier from '../../selection-photos/activite-03-formation-enabel/01-echa
 import prix from '../../selection-photos/activite-04-distinction-presidente/01-presidente-prix-special-du-jury.webp'
 import jeunes from '../../selection-photos/activite-05-formation-jeunes/prise-de-vue.webp'
 import salle from '../../selection-photos/activite-05-formation-jeunes/atelier-en-salle.webp'
+import vivres from '../../selection-photos/activite-06-ramadan-labe/vivres.webp'
+import colis from '../../selection-photos/activite-06-ramadan-labe/colis.webp'
 
 // Même fichier et mêmes dimensions pour la galerie, l'ouverture et les récits.
 const variantes = import.meta.glob<string>('../assets/optimisees/*-{480,800}.webp', { eager: true, import: 'default' })
@@ -24,4 +26,6 @@ export const photosActivites = {
   salle: photo('salle', salle, 1080, 607),
   jeunes: photo('jeunes', jeunes, 1280, 960),
   prix: photo('prix', prix, 810, 1080),
+  vivres: photo('vivres', vivres, 900, 1600),
+  colis: photo('colis', colis, 900, 1600),
 }

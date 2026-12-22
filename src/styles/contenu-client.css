@@ -57,7 +57,12 @@
 .soutien-choix .action {margin-top: auto}
 .soutien-choix p:last-of-type {margin-bottom: 1.75rem}
 .page-soutien #faire-un-don {background: var(--site-fond-doux)}
-.page-soutien > .client-section:last-child {background: var(--papier)}
+#partenaires {background: var(--papier)}
+#partenaires ul {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem 2rem; max-width: 54rem; margin-bottom: 0;
+}
+#partenaires li {margin: 0}
 #faire-un-don:focus-visible {outline-offset: -3px}
 #faire-un-don p {margin: 1.25rem 0 0}
 .client-section .moyens-don {list-style: none; margin: 1.5rem 0 0; padding: 0}

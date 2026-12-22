@@ -322,9 +322,20 @@ export const siteClient = {
       }
     },
     "partenaires": {
-      "title": "Ils nous font confiance",
+      "id": "partenaires",
+      "title": "Nos partenaires",
       "paragraphs": [],
-      "pending": "[Logos des partenaires et des institutions avec lesquelles MaSVie a déjà collaboré.]"
+      "items": [
+        "Enabel",
+        "GIZ",
+        "OIT",
+        "ONU Femmes",
+        "PNUD",
+        "UNESCO",
+        "UNFPA",
+        "UNICEF",
+        "Union européenne"
+      ]
     }
   },
   "contact": {

@@ -1,7 +1,7 @@
 import { photosActivites } from './photos-activites'
 
 export type PhotoActivite = { src: string; srcSet: string; alt: string; width: number; height: number }
-export type Activite = { titre: string; texte: string; recit?: { titre: string; accroche: string; paragraphe: string }; photos?: readonly PhotoActivite[] }
+export type Activite = { id?: string; titre: string; texte: string; recit?: { titre: string; accroche: string; paragraphe: string }; photos?: readonly PhotoActivite[] }
 
 const resultats = { personnes: 5000, menages: 2500, quartiers: 13, communes: 8 } as const
 export const formatNombre = new Intl.NumberFormat('fr-FR')
@@ -66,9 +66,23 @@ const activites: readonly Activite[] = [
       { ...photosActivites.jeunes, alt: 'Une femme se tient à côté d’un homme qui utilise une caméra sur trépied dans une rue.' },
     ],
   },
+  {
+    id: 'ramadan-labe',
+    titre: 'Ramadan solidaire à Labé (2022–2025)',
+    texte: 'Quatre années de suite, MaSVie a distribué des vivres aux familles de Labé pendant le Ramadan.',
+    recit: {
+      titre: 'La préparation des colis',
+      accroche: 'Dans la cour, les sacs verts, bleus et noirs s’alignent, prêts à être distribués.',
+      paragraphe: 'À Labé, notre équipe a rassemblé des denrées de première nécessité, dont du riz et des oignons, pour aider les familles à préparer les repas du Ramadan. Nous avons mené cette action en 2022, 2023, 2024 et 2025.',
+    },
+    photos: [
+      { ...photosActivites.vivres, alt: 'Des sacs de riz, des filets d’oignons et des bidons jaunes rassemblés avant la distribution.' },
+      { ...photosActivites.colis, alt: 'Des colis verts, bleus et noirs disposés dans la cour à Labé.' },
+    ],
+  },
 ]
 
-const synthese = `Les actions de MaSVie ont touché plus de ${personnes} personnes et plus de ${menages} ménages dans la commune de Kagbelen. Elles ont aussi permis de former des jeunes venus de ${resultats.quartiers} quartiers et de ${resultats.communes} communes.`
+const synthese = `Les actions de MaSVie ont touché plus de ${personnes} personnes et plus de ${menages} ménages dans la commune de Kagbelen. Elles ont aussi permis de former des jeunes venus de ${resultats.quartiers} quartiers et de ${resultats.communes} communes. À Labé, MaSVie a distribué des vivres pendant le Ramadan de 2022 à 2025.`
 
 export const bilanActivites = [
   { id: 'activites', title: 'Activités réalisées par l’ONG MaSVie', paragraphs: [], activites },

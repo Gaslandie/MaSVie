@@ -23,6 +23,8 @@ const activites = {
   prix: 'activite-04-distinction-presidente/01-presidente-prix-special-du-jury',
   salle: 'activite-05-formation-jeunes/atelier-en-salle',
   jeunes: 'activite-05-formation-jeunes/prise-de-vue',
+  vivres: 'activite-06-ramadan-labe/vivres',
+  colis: 'activite-06-ramadan-labe/colis',
 }
 for (const [nom, source] of Object.entries(activites)) {
   photo(source, nom + '-480', 480)
