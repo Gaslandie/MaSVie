@@ -53,7 +53,7 @@ export const siteClient = {
     {
       "id": "assistance",
       "titre": "4. Assistance sociale et humanitaire",
-      "description": "Nul ne doit être laissé pour compte. MaSVie apporte une assistance sociale et humanitaire aux personnes vulnérables et soutient les personnes vivant avec un handicap et les personnes en situation difficile.",
+      "description": "MaSVie œuvre pour que chaque personne vulnérable puisse vivre dans la dignité et préserver son autonomie. L’ONG apporte une assistance sociale et humanitaire aux personnes confrontées à des fragilités physiques, psychiques, sociales ou financières, notamment les personnes âgées, les personnes en situation de handicap, les personnes sans abri et les mineurs.",
       "resume": "Soutenir les personnes vulnérables et en situation difficile.",
       "court": "Assistance sociale et humanitaire"
     },
